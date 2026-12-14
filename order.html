@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pre-order & Team — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
+    <title>แพ็กเกจ & ทีมอ้ายมาสี่คน — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
     <meta
       name="description"
-      content="แพ็กเกจสินค้า BIOBOX ชุด DIY Workshop โครงการ Buy 1 Give 1 และทีมผู้จัดทำโครงการ Social Enterprise"
+      content="แพ็กเกจสินค้า BIOBOX ชุด DIY Workshop โครงการ Buy 1 Give 1 และทีมผู้จัดทำ อ้ายมาสี่คน โครงการ Social Enterprise"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
@@ -17,14 +17,70 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <span class="eyebrow" data-i18n="ord_eyebrow"></span>
+          <span class="spec-tag" data-i18n="ord_eyebrow"></span>
           <h1 data-i18n="ord_h1"></h1>
           <p class="lead" data-i18n="ord_lead"></p>
         </div>
       </section>
 
+      <!-- Crew Spotlight: อ้ายมาสี่คน -->
+      <section class="section" style="padding-top: 16px">
+        <div class="container">
+          <div class="team-banner">
+            <div>
+              <span class="spec-tag" data-i18n="team_banner_tag"></span>
+              <h2 class="team-banner-title" data-i18n="team_title"></h2>
+              <p class="lead" style="margin-top: 8px; max-width: 680px" data-i18n="team_sub"></p>
+            </div>
+            <a href="./exploded.html?present=1" class="btn btn-primary" data-i18n="cta_present"></a>
+          </div>
+
+          <div class="team-grid">
+            <article class="team-card">
+              <div class="team-id-row">
+                <div class="avatar-circle">01</div>
+                <span class="team-serial">UNIT-01 // 4BROS</span>
+              </div>
+              <h3 data-i18n="m1_name"></h3>
+              <span class="team-codename" data-i18n="m1_code"></span>
+              <p data-i18n="m1_role"></p>
+            </article>
+
+            <article class="team-card">
+              <div class="team-id-row">
+                <div class="avatar-circle">02</div>
+                <span class="team-serial">UNIT-02 // 4BROS</span>
+              </div>
+              <h3 data-i18n="m2_name"></h3>
+              <span class="team-codename" data-i18n="m2_code"></span>
+              <p data-i18n="m2_role"></p>
+            </article>
+
+            <article class="team-card">
+              <div class="team-id-row">
+                <div class="avatar-circle">03</div>
+                <span class="team-serial">UNIT-03 // 4BROS</span>
+              </div>
+              <h3 data-i18n="m3_name"></h3>
+              <span class="team-codename" data-i18n="m3_code"></span>
+              <p data-i18n="m3_role"></p>
+            </article>
+
+            <article class="team-card">
+              <div class="team-id-row">
+                <div class="avatar-circle">04</div>
+                <span class="team-serial">UNIT-04 // 4BROS</span>
+              </div>
+              <h3 data-i18n="m4_name"></h3>
+              <span class="team-codename" data-i18n="m4_code"></span>
+              <p data-i18n="m4_role"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Pricing Tiers -->
-      <section class="section" style="padding-top: 24px">
+      <section class="section">
         <div class="container">
           <div class="pricing-grid">
             <article class="price-card featured">
@@ -125,38 +181,6 @@
             <button type="submit" class="btn btn-primary" id="btn-submit-order" data-i18n="form_submit"></button>
             <div class="form-feedback" id="form-feedback" data-i18n="form_success"></div>
           </form>
-        </div>
-      </section>
-
-      <!-- Team Section -->
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="team_title"></h2>
-            <p data-i18n="team_sub"></p>
-          </div>
-          <div class="team-grid">
-            <article class="team-card">
-              <div class="avatar-circle">01</div>
-              <h3 data-i18n="m1_name"></h3>
-              <p data-i18n="m1_role"></p>
-            </article>
-            <article class="team-card">
-              <div class="avatar-circle">02</div>
-              <h3 data-i18n="m2_name"></h3>
-              <p data-i18n="m2_role"></p>
-            </article>
-            <article class="team-card">
-              <div class="avatar-circle">03</div>
-              <h3 data-i18n="m3_name"></h3>
-              <p data-i18n="m3_role"></p>
-            </article>
-            <article class="team-card">
-              <div class="avatar-circle">04</div>
-              <h3 data-i18n="m4_name"></h3>
-              <p data-i18n="m4_role"></p>
-            </article>
-          </div>
         </div>
       </section>
     </main>

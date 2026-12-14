@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BIOBOX — เตาเผาชีวมวลอัพไซเคิล 3D Exploded View | Social Enterprise</title>
+    <title>BIOBOX × อ้ายมาสี่คน — เตาเผาชีวมวลอัพไซเคิล 3D Exploded View</title>
     <meta
       name="description"
-      content="BIOBOX เตาเผาชีวมวลระบบ Gasifier จากถังปี๊บและถังสีอัพไซเคิล ลดควันและฝุ่น PM2.5 มากกว่า 80% พร้อมโมเดล 3D Exploded View สำหรับการนำเสนอโครงการ Social Enterprise"
+      content="BIOBOX โดยกลุ่มอ้ายมาสี่คน เตาเผาชีวมวลอัพไซเคิลระบบ Gasifier 2 ชั้น ลดควันและฝุ่น PM2.5 กว่า 80% พร้อมโมเดล 3D Exploded View, Thermal Vision และโหมดพรีเซนต์หน้าห้อง"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
@@ -15,26 +15,37 @@
     <header class="site-header" id="site-header"></header>
 
     <main>
+      <!-- Cinematic Hardware-Launch Hero -->
       <section class="hero">
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow" data-i18n="home_eyebrow"></span>
+              <span class="spec-tag" data-i18n="home_spec_tag"></span>
               <h1 data-i18n="home_h1"></h1>
               <p class="lead" data-i18n="home_lead"></p>
               <div class="hero-actions">
                 <a href="./exploded.html" class="btn btn-primary" id="cta-home-exploded" data-i18n="cta_explore3d"></a>
-                <a href="./impact.html" class="btn btn-secondary" id="cta-home-impact" data-i18n="cta_impact"></a>
+                <a href="./exploded.html?present=1" class="btn btn-secondary" id="cta-home-present" data-i18n="cta_present"></a>
+              </div>
+              <div class="hero-spec-strip">
+                <span>SPEC // <strong>24×24×35 CM</strong></span>
+                <span>CORE // <strong>720°C JET</strong></span>
+                <span>PM2.5 // <strong>-82% SMOKE</strong></span>
+                <span>TEAM // <strong>อ้ายมาสี่คน</strong></span>
               </div>
             </div>
 
             <div class="hero-stage">
+              <div class="hero-hud-top">
+                <span>BIOBOX-MK1 // LIVE 3D</span>
+                <span>HDRI PBR • 60 FPS</span>
+              </div>
               <div class="hero-canvas" id="hero-3d-canvas" aria-label="Interactive 3D Biomass Stove Preview"></div>
               <div class="hero-stage-bar">
                 <span class="stage-hint" data-i18n="home_hint_3d"></span>
                 <div class="mini-explode-wrap">
-                  <label for="hero-explode-range">Explode</label>
-                  <input type="range" id="hero-explode-range" min="0" max="100" value="20" />
+                  <label for="hero-explode-range">EXPLODE</label>
+                  <input type="range" id="hero-explode-range" min="0" max="100" value="18" />
                 </div>
               </div>
             </div>
@@ -61,6 +72,96 @@
         </div>
       </section>
 
+      <!-- Industrial Kinetic Marquee -->
+      <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+          <span><strong>BIOBOX MK-1</strong> // UPCYCLED GASIFIER</span>
+          <span><strong>อ้ายมาสี่คน LAB</strong> // SOCIAL ENTERPRISE</span>
+          <span><strong>SECONDARY AIR</strong> // ZERO SMOKE COMBUSTION</span>
+          <span><strong>720°C CORE</strong> // 82% LESS PM2.5</span>
+          <span><strong>BIOBOX MK-1</strong> // UPCYCLED GASIFIER</span>
+          <span><strong>อ้ายมาสี่คน LAB</strong> // SOCIAL ENTERPRISE</span>
+          <span><strong>SECONDARY AIR</strong> // ZERO SMOKE COMBUSTION</span>
+          <span><strong>720°C CORE</strong> // 82% LESS PM2.5</span>
+        </div>
+      </div>
+
+      <!-- Scroll-Driven 3D Hardware Launch Storytelling -->
+      <section class="section" id="scroll-story">
+        <div class="container">
+          <div class="section-header">
+            <span class="spec-tag" data-i18n="story_tag"></span>
+            <h2 data-i18n="story_title"></h2>
+            <p data-i18n="story_sub"></p>
+          </div>
+
+          <div class="scroll-story-grid">
+            <div class="story-steps">
+              <article class="story-step active" data-story-step="0" id="story-step-0">
+                <span class="story-step-idx">01 // ASSEMBLED SHELL</span>
+                <h3 data-i18n="st1_t"></h3>
+                <p data-i18n="st1_d"></p>
+              </article>
+
+              <article class="story-step" data-story-step="1" id="story-step-1">
+                <span class="story-step-idx">02 // EXPLODED VIEW</span>
+                <h3 data-i18n="st2_t"></h3>
+                <p data-i18n="st2_d"></p>
+              </article>
+
+              <article class="story-step" data-story-step="2" id="story-step-2">
+                <span class="story-step-idx">03 // CUTAWAY & AIRFLOW</span>
+                <h3 data-i18n="st3_t"></h3>
+                <p data-i18n="st3_d"></p>
+              </article>
+
+              <article class="story-step" data-story-step="3" id="story-step-3">
+                <span class="story-step-idx">04 // THERMAL 720°C</span>
+                <h3 data-i18n="st4_t"></h3>
+                <p data-i18n="st4_d"></p>
+              </article>
+            </div>
+
+            <div class="story-sticky-stage">
+              <span class="story-mode-badge" id="story-mode-badge">MODE // ASSEMBLED</span>
+              <div class="story-canvas" id="story-3d-canvas" aria-label="Scroll-driven 3D Exploded View"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Interactive Open Fire vs BIOBOX Smoke Comparison Slider -->
+      <section class="section" id="smoke-benchmark">
+        <div class="container">
+          <div class="section-header">
+            <span class="spec-tag" data-i18n="cmp_tag"></span>
+            <h2 data-i18n="cmp_title"></h2>
+            <p data-i18n="cmp_sub"></p>
+          </div>
+
+          <div class="smoke-compare-wrap" id="smoke-compare">
+            <canvas id="smoke-compare-canvas"></canvas>
+
+            <div class="smoke-hud left">
+              <div class="smoke-hud-title" data-i18n="cmp_left_title"></div>
+              <div class="smoke-hud-pm"><span id="pm-left-val">385</span> <small class="mono">µg/m³</small></div>
+              <div class="smoke-hud-sub" data-i18n="cmp_left_sub"></div>
+            </div>
+
+            <div class="smoke-hud right">
+              <div class="smoke-hud-title" data-i18n="cmp_right_title"></div>
+              <div class="smoke-hud-pm"><span id="pm-right-val">26</span> <small class="mono">µg/m³</small></div>
+              <div class="smoke-hud-sub" data-i18n="cmp_right_sub"></div>
+            </div>
+
+            <div class="smoke-divider" id="smoke-divider">
+              <button type="button" class="smoke-handle" id="smoke-handle" aria-label="Drag to compare smoke">⇄</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why อ้ายมาสี่คน Built This -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -69,17 +170,17 @@
           </div>
           <div class="cards-3">
             <article class="card">
-              <span class="card-num">01</span>
+              <span class="card-num">01 // HAZE</span>
               <h3 data-i18n="prob1_title"></h3>
               <p data-i18n="prob1_desc"></p>
             </article>
             <article class="card">
-              <span class="card-num">02</span>
+              <span class="card-num">02 // COST</span>
               <h3 data-i18n="prob2_title"></h3>
               <p data-i18n="prob2_desc"></p>
             </article>
             <article class="card">
-              <span class="card-num">03</span>
+              <span class="card-num">03 // UPCYCLE</span>
               <h3 data-i18n="prob3_title"></h3>
               <p data-i18n="prob3_desc"></p>
             </article>
@@ -87,36 +188,7 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="home_proto_title"></h2>
-            <p data-i18n="home_proto_sub"></p>
-          </div>
-          <div class="proto-grid">
-            <figure class="proto-card">
-              <div class="proto-img-wrap">
-                <img src="./images/prototype-burning.png" alt="BIOBOX real prototype burn test" loading="lazy" />
-              </div>
-              <figcaption class="proto-caption">
-                <h3 data-i18n="proto_cap1_title"></h3>
-                <p data-i18n="proto_cap1_desc"></p>
-              </figcaption>
-            </figure>
-
-            <figure class="proto-card">
-              <div class="proto-img-wrap contain">
-                <img src="./images/stove-infographic.png" alt="BIOBOX parts breakdown, assembly steps, and dimensions" loading="lazy" />
-              </div>
-              <figcaption class="proto-caption">
-                <h3 data-i18n="proto_cap2_title"></h3>
-                <p data-i18n="proto_cap2_desc"></p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
+      <!-- Presentation Mode CTA Banner -->
       <section class="section">
         <div class="container">
           <div class="cta-banner">
@@ -124,7 +196,7 @@
               <h2 data-i18n="home_cta_title"></h2>
               <p data-i18n="home_cta_desc"></p>
             </div>
-            <a href="./exploded.html" class="btn btn-primary" data-i18n="cta_explore3d"></a>
+            <a href="./exploded.html?present=1" class="btn btn-primary" data-i18n="cta_present"></a>
           </div>
         </div>
       </section>

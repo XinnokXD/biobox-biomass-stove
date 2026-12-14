@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D Exploded View — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
+    <title>3D Exploded Studio — BIOBOX × อ้ายมาสี่คน LAB</title>
     <meta
       name="description"
-      content="สำรวจโครงสร้างเตาเผาชีวมวล BIOBOX แบบ 3D Exploded View หมุนดู 360 องศา แยกชิ้นส่วน เปิดภาพตัดขวาง และจำลองทิศทางอากาศไหลเวียน"
+      content="3D Exploded Studio สำหรับนำเสนอเตาเผาชีวมวล BIOBOX โดยกลุ่มอ้ายมาสี่คน รองรับ Thermal Vision 720°C, Blueprint X-Ray, 3D Callout Pins และโหมดพรีเซนต์หน้าห้อง"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
@@ -17,13 +17,29 @@
     <main class="studio-page">
       <div class="container">
         <div class="studio-top">
-          <h1 data-i18n="exp_title"></h1>
-          <p data-i18n="exp_sub"></p>
+          <div>
+            <h1 data-i18n="exp_title"></h1>
+            <p data-i18n="exp_sub"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-enter-present" data-i18n="btn_present_mode"></button>
         </div>
 
         <div class="studio-layout">
           <div class="studio-viewport-card">
             <div class="studio-canvas" id="studio-3d-canvas" aria-label="Full Interactive 3D Biomass Stove Studio"></div>
+
+            <!-- Thermal Scale Overlay -->
+            <div class="thermal-scale" id="thermal-scale">
+              <span>THERMAL SENSOR // °C</span>
+              <div class="thermal-bar"></div>
+              <div class="thermal-labels">
+                <span>32°C</span>
+                <span>360°C</span>
+                <span>720°C</span>
+              </div>
+            </div>
+
+            <!-- Airflow Legend -->
             <div class="viewport-legend" id="airflow-legend">
               <div class="legend-row">
                 <span class="legend-dot dot-cool"></span>
@@ -38,10 +54,34 @@
                 <span data-i18n="airflow_legend_burn"></span>
               </div>
             </div>
+
+            <!-- Classroom Presentation Mode Floating HUD -->
+            <div class="present-hud" id="present-hud">
+              <div class="present-slide-info">
+                <span class="present-slide-kicker" id="present-kicker"></span>
+                <h2 id="present-title"></h2>
+                <p id="present-desc"></p>
+              </div>
+              <div class="present-controls">
+                <button type="button" class="btn btn-secondary" id="present-prev" aria-label="Previous slide">←</button>
+                <button type="button" class="btn btn-primary" id="present-next" aria-label="Next slide">→</button>
+                <button type="button" class="btn btn-secondary" id="btn-exit-present" data-i18n="btn_exit_present"></button>
+              </div>
+            </div>
           </div>
 
           <aside class="studio-panel">
-            <!-- Explode & Presets -->
+            <!-- Render Vision Mode -->
+            <div class="panel-box">
+              <div class="panel-title" data-i18n="ctrl_render_mode"></div>
+              <div class="btn-group-3" style="margin-top: 0">
+                <button type="button" class="chip-btn active" id="mode-standard" data-i18n="mode_std"></button>
+                <button type="button" class="chip-btn" id="mode-thermal" data-i18n="mode_thermal"></button>
+                <button type="button" class="chip-btn" id="mode-blueprint" data-i18n="mode_blueprint"></button>
+              </div>
+            </div>
+
+            <!-- Explode & Quick Views -->
             <div class="panel-box">
               <div class="range-header">
                 <label for="explode-slider" data-i18n="ctrl_explode"></label>
@@ -56,7 +96,17 @@
               </div>
             </div>
 
-            <!-- Simulation Toggles -->
+            <!-- Flame Throttle -->
+            <div class="panel-box">
+              <div class="panel-title" data-i18n="ctrl_flame"></div>
+              <div class="btn-group-3" style="margin-top: 0">
+                <button type="button" class="chip-btn" id="flame-off" data-i18n="flame_off"></button>
+                <button type="button" class="chip-btn" id="flame-med" data-i18n="flame_med"></button>
+                <button type="button" class="chip-btn active" id="flame-turbo" data-i18n="flame_turbo"></button>
+              </div>
+            </div>
+
+            <!-- Simulation & Callout Pins -->
             <div class="panel-box">
               <div class="panel-title">
                 <span data-i18n="ctrl_sim"></span>
@@ -71,16 +121,16 @@
                   </span>
                 </label>
                 <label class="toggle-row">
-                  <span data-i18n="toggle_fire"></span>
+                  <span data-i18n="toggle_airflow"></span>
                   <span class="switch">
-                    <input type="checkbox" id="toggle-fire" checked />
+                    <input type="checkbox" id="toggle-airflow" />
                     <span class="switch-track"></span>
                   </span>
                 </label>
                 <label class="toggle-row">
-                  <span data-i18n="toggle_airflow"></span>
+                  <span data-i18n="toggle_pins"></span>
                   <span class="switch">
-                    <input type="checkbox" id="toggle-airflow" />
+                    <input type="checkbox" id="toggle-pins" checked />
                     <span class="switch-track"></span>
                   </span>
                 </label>
@@ -97,7 +147,7 @@
             <!-- 3-Step Assembly -->
             <div class="panel-box">
               <div class="panel-title" data-i18n="ctrl_assembly"></div>
-              <div class="btn-group-3">
+              <div class="btn-group-3" style="margin-top: 0">
                 <button type="button" class="chip-btn" id="asm-step-1" data-i18n="step1_btn"></button>
                 <button type="button" class="chip-btn" id="asm-step-2" data-i18n="step2_btn"></button>
                 <button type="button" class="chip-btn" id="asm-step-3" data-i18n="step3_btn"></button>
@@ -108,10 +158,10 @@
             <div class="panel-box">
               <div class="panel-title" data-i18n="inspector_title"></div>
               <div class="part-tabs">
-                <button type="button" class="chip-btn active" data-part="outer" id="part-btn-outer">1. Outer Tin</button>
-                <button type="button" class="chip-btn" data-part="inner" id="part-btn-inner">2. Combustion Can</button>
-                <button type="button" class="chip-btn" data-part="lid" id="part-btn-lid">3. Top Lid & Ring</button>
-                <button type="button" class="chip-btn" data-part="intake" id="part-btn-intake">4. Air Intake</button>
+                <button type="button" class="chip-btn active" data-part="outer" id="part-btn-outer">01 Outer Tin</button>
+                <button type="button" class="chip-btn" data-part="inner" id="part-btn-inner">02 Gasifier Core</button>
+                <button type="button" class="chip-btn" data-part="lid" id="part-btn-lid">03 Top Ring</button>
+                <button type="button" class="chip-btn" data-part="intake" id="part-btn-intake">04 Air Intake</button>
               </div>
               <div class="inspector-body">
                 <h3 id="inspector-name"></h3>
