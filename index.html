@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIOBOX — เตาเผาชีวมวลอัพไซเคิล 3D Exploded View | Social Enterprise</title>
+    <meta
+      name="description"
+      content="BIOBOX เตาเผาชีวมวลระบบ Gasifier จากถังปี๊บและถังสีอัพไซเคิล ลดควันและฝุ่น PM2.5 มากกว่า 80% พร้อมโมเดล 3D Exploded View สำหรับการนำเสนอโครงการ Social Enterprise"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow" data-i18n="home_eyebrow"></span>
+              <h1 data-i18n="home_h1"></h1>
+              <p class="lead" data-i18n="home_lead"></p>
+              <div class="hero-actions">
+                <a href="./exploded.html" class="btn btn-primary" id="cta-home-exploded" data-i18n="cta_explore3d"></a>
+                <a href="./impact.html" class="btn btn-secondary" id="cta-home-impact" data-i18n="cta_impact"></a>
+              </div>
+            </div>
+
+            <div class="hero-stage">
+              <div class="hero-canvas" id="hero-3d-canvas" aria-label="Interactive 3D Biomass Stove Preview"></div>
+              <div class="hero-stage-bar">
+                <span class="stage-hint" data-i18n="home_hint_3d"></span>
+                <div class="mini-explode-wrap">
+                  <label for="hero-explode-range">Explode</label>
+                  <input type="range" id="hero-explode-range" min="0" max="100" value="20" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value accent-eco" data-i18n="home_stat1_val"></div>
+              <div class="stat-label" data-i18n="home_stat1_lbl"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value accent-ember" data-i18n="home_stat2_val"></div>
+              <div class="stat-label" data-i18n="home_stat2_lbl"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" data-i18n="home_stat3_val"></div>
+              <div class="stat-label" data-i18n="home_stat3_lbl"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value accent-eco" data-i18n="home_stat4_val"></div>
+              <div class="stat-label" data-i18n="home_stat4_lbl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="home_problem_title"></h2>
+            <p data-i18n="home_problem_sub"></p>
+          </div>
+          <div class="cards-3">
+            <article class="card">
+              <span class="card-num">01</span>
+              <h3 data-i18n="prob1_title"></h3>
+              <p data-i18n="prob1_desc"></p>
+            </article>
+            <article class="card">
+              <span class="card-num">02</span>
+              <h3 data-i18n="prob2_title"></h3>
+              <p data-i18n="prob2_desc"></p>
+            </article>
+            <article class="card">
+              <span class="card-num">03</span>
+              <h3 data-i18n="prob3_title"></h3>
+              <p data-i18n="prob3_desc"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="home_proto_title"></h2>
+            <p data-i18n="home_proto_sub"></p>
+          </div>
+          <div class="proto-grid">
+            <figure class="proto-card">
+              <div class="proto-img-wrap">
+                <img src="./images/prototype-burning.png" alt="BIOBOX real prototype burn test" loading="lazy" />
+              </div>
+              <figcaption class="proto-caption">
+                <h3 data-i18n="proto_cap1_title"></h3>
+                <p data-i18n="proto_cap1_desc"></p>
+              </figcaption>
+            </figure>
+
+            <figure class="proto-card">
+              <div class="proto-img-wrap contain">
+                <img src="./images/stove-infographic.png" alt="BIOBOX parts breakdown, assembly steps, and dimensions" loading="lazy" />
+              </div>
+              <figcaption class="proto-caption">
+                <h3 data-i18n="proto_cap2_title"></h3>
+                <p data-i18n="proto_cap2_desc"></p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2 data-i18n="home_cta_title"></h2>
+              <p data-i18n="home_cta_desc"></p>
+            </div>
+            <a href="./exploded.html" class="btn btn-primary" data-i18n="cta_explore3d"></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="./src/js/home.js"></script>
+  </body>
+</html>

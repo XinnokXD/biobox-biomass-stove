@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Exploded View — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
+    <meta
+      name="description"
+      content="สำรวจโครงสร้างเตาเผาชีวมวล BIOBOX แบบ 3D Exploded View หมุนดู 360 องศา แยกชิ้นส่วน เปิดภาพตัดขวาง และจำลองทิศทางอากาศไหลเวียน"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="studio-page">
+      <div class="container">
+        <div class="studio-top">
+          <h1 data-i18n="exp_title"></h1>
+          <p data-i18n="exp_sub"></p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-viewport-card">
+            <div class="studio-canvas" id="studio-3d-canvas" aria-label="Full Interactive 3D Biomass Stove Studio"></div>
+            <div class="viewport-legend" id="airflow-legend">
+              <div class="legend-row">
+                <span class="legend-dot dot-cool"></span>
+                <span data-i18n="airflow_legend_cool"></span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot dot-warm"></span>
+                <span data-i18n="airflow_legend_hot"></span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot dot-hot"></span>
+                <span data-i18n="airflow_legend_burn"></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="studio-panel">
+            <!-- Explode & Presets -->
+            <div class="panel-box">
+              <div class="range-header">
+                <label for="explode-slider" data-i18n="ctrl_explode"></label>
+                <span class="range-val" id="explode-val">0%</span>
+              </div>
+              <input type="range" id="explode-slider" min="0" max="100" value="0" />
+
+              <div class="btn-group-3">
+                <button type="button" class="chip-btn active" id="preset-assembled" data-i18n="btn_assembled"></button>
+                <button type="button" class="chip-btn" id="preset-exploded" data-i18n="btn_exploded"></button>
+                <button type="button" class="chip-btn" id="preset-cutaway" data-i18n="btn_cutaway"></button>
+              </div>
+            </div>
+
+            <!-- Simulation Toggles -->
+            <div class="panel-box">
+              <div class="panel-title">
+                <span data-i18n="ctrl_sim"></span>
+                <button type="button" class="chip-btn" id="btn-reset-camera" data-i18n="btn_reset_cam"></button>
+              </div>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span data-i18n="toggle_cutaway"></span>
+                  <span class="switch">
+                    <input type="checkbox" id="toggle-cutaway" />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle_fire"></span>
+                  <span class="switch">
+                    <input type="checkbox" id="toggle-fire" checked />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle_airflow"></span>
+                  <span class="switch">
+                    <input type="checkbox" id="toggle-airflow" />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle_rotate"></span>
+                  <span class="switch">
+                    <input type="checkbox" id="toggle-rotate" />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3-Step Assembly -->
+            <div class="panel-box">
+              <div class="panel-title" data-i18n="ctrl_assembly"></div>
+              <div class="btn-group-3">
+                <button type="button" class="chip-btn" id="asm-step-1" data-i18n="step1_btn"></button>
+                <button type="button" class="chip-btn" id="asm-step-2" data-i18n="step2_btn"></button>
+                <button type="button" class="chip-btn" id="asm-step-3" data-i18n="step3_btn"></button>
+              </div>
+            </div>
+
+            <!-- Part Inspector -->
+            <div class="panel-box">
+              <div class="panel-title" data-i18n="inspector_title"></div>
+              <div class="part-tabs">
+                <button type="button" class="chip-btn active" data-part="outer" id="part-btn-outer">1. Outer Tin</button>
+                <button type="button" class="chip-btn" data-part="inner" id="part-btn-inner">2. Combustion Can</button>
+                <button type="button" class="chip-btn" data-part="lid" id="part-btn-lid">3. Top Lid & Ring</button>
+                <button type="button" class="chip-btn" data-part="intake" id="part-btn-intake">4. Air Intake</button>
+              </div>
+              <div class="inspector-body">
+                <h3 id="inspector-name"></h3>
+                <span class="inspector-dim" id="inspector-dim"></span>
+                <p id="inspector-desc"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="./src/js/exploded.js"></script>
+  </body>
+</html>

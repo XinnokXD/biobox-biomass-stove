@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Enterprise & Impact — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
+    <meta
+      name="description"
+      content="โมเดลธุรกิจเพื่อสังคม (Social Business Model Canvas) เป้าหมาย UN SDGs และเครื่องคำนวณความคุ้มค่าและลดคาร์บอนของเตาชีวมวล BIOBOX"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow" data-i18n="imp_eyebrow"></span>
+          <h1 data-i18n="imp_h1"></h1>
+          <p class="lead" data-i18n="imp_lead"></p>
+        </div>
+      </section>
+
+      <!-- Interactive Savings & Carbon Calculator -->
+      <section class="section" style="padding-top: 24px">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="calc_title"></h2>
+            <p data-i18n="calc_sub"></p>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-controls">
+              <div>
+                <div class="range-header">
+                  <label for="calc-hours" data-i18n="calc_hours_lbl"></label>
+                  <span class="range-val" id="calc-hours-val">2.0</span>
+                </div>
+                <input type="range" id="calc-hours" min="0.5" max="6" step="0.5" value="2" />
+              </div>
+
+              <div>
+                <div class="range-header">
+                  <label for="calc-households" data-i18n="calc_households_lbl"></label>
+                  <span class="range-val" id="calc-households-val">10</span>
+                </div>
+                <input type="range" id="calc-households" min="1" max="200" step="1" value="10" />
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="result-tile">
+                <div class="result-num eco" id="res-money">฿36,500</div>
+                <div class="result-lbl" data-i18n="calc_save_money"></div>
+              </div>
+              <div class="result-tile">
+                <div class="result-num eco" id="res-co2">4,380</div>
+                <div class="result-lbl" data-i18n="calc_reduce_co2"></div>
+              </div>
+              <div class="result-tile">
+                <div class="result-num ember" id="res-cans">20</div>
+                <div class="result-lbl" data-i18n="calc_upcycle_cans"></div>
+              </div>
+              <div class="result-tile">
+                <div class="result-num ember">80%+</div>
+                <div class="result-lbl" data-i18n="calc_smoke_drop"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Business Model Canvas -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="canvas_title"></h2>
+            <p data-i18n="canvas_sub"></p>
+          </div>
+          <div class="canvas-grid">
+            <article class="card">
+              <span class="card-num">01</span>
+              <h3 data-i18n="c1_t"></h3>
+              <p data-i18n="c1_d"></p>
+            </article>
+            <article class="card">
+              <span class="card-num">02</span>
+              <h3 data-i18n="c2_t"></h3>
+              <p data-i18n="c2_d"></p>
+            </article>
+            <article class="card">
+              <span class="card-num">03</span>
+              <h3 data-i18n="c3_t"></h3>
+              <p data-i18n="c3_d"></p>
+            </article>
+            <article class="card">
+              <span class="card-num">04</span>
+              <h3 data-i18n="c4_t"></h3>
+              <p data-i18n="c4_d"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- UN SDGs -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="sdg_title"></h2>
+          </div>
+          <div class="sdg-grid">
+            <article class="sdg-card">
+              <span class="sdg-badge">SDG 7</span>
+              <h3 data-i18n="sdg7_t"></h3>
+              <p data-i18n="sdg7_d"></p>
+            </article>
+            <article class="sdg-card">
+              <span class="sdg-badge">SDG 11</span>
+              <h3 data-i18n="sdg11_t"></h3>
+              <p data-i18n="sdg11_d"></p>
+            </article>
+            <article class="sdg-card">
+              <span class="sdg-badge">SDG 12</span>
+              <h3 data-i18n="sdg12_t"></h3>
+              <p data-i18n="sdg12_d"></p>
+            </article>
+            <article class="sdg-card">
+              <span class="sdg-badge">SDG 13</span>
+              <h3 data-i18n="sdg13_t"></h3>
+              <p data-i18n="sdg13_d"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="./src/js/impact.js"></script>
+  </body>
+</html>
