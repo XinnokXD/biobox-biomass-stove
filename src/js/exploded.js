@@ -1,4 +1,4 @@
-import { initNavigation, getLang, TRANSLATIONS } from './i18n.js';
+import { initNavigation, getLang, TRANSLATIONS, translate } from './i18n.js';
 import { BiomassStoveViewer } from './stove3d.js';
 
 initNavigation('exploded');
@@ -44,6 +44,8 @@ const inspectorName = document.getElementById('inspector-name');
 const inspectorDim = document.getElementById('inspector-dim');
 const inspectorDesc = document.getElementById('inspector-desc');
 
+const popover = document.querySelector('.part-info');
+popover.querySelector('button').onclick = () => popover.hidden = true;
 let activePart = 'outer';
 let presentSlide = 0;
 
@@ -55,6 +57,9 @@ function renderPartInspector(partId) {
   inspectorDim.textContent = dict[`part_${activePart}_dim`] || '';
   inspectorDesc.textContent = dict[`part_${activePart}_desc`] || '';
 
+  popover.querySelector('b').textContent = inspectorName.textContent;
+  popover.querySelector('span').textContent = inspectorDim.textContent;
+  popover.querySelector('p').textContent = inspectorDesc.textContent;
   partButtons.forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.part === activePart);
   });
@@ -76,8 +81,22 @@ const viewer = new BiomassStoveViewer(canvasEl, {
   enablePins: true,
   onSelectPart: (partId) => {
     renderPartInspector(partId);
+    if (!document.body.classList.contains('present-mode')) popover.hidden = false;
   },
 });
+
+const topButtons = Array.from(document.querySelectorAll('[data-top]'));
+function chooseTop(top) {
+  viewer.setTop(top);
+  document.getElementById('top-desc').textContent = translate(top + '_desc');
+  topButtons.forEach(button => {
+    button.classList.toggle('active', button.dataset.top === top);
+    button.setAttribute('aria-pressed', button.dataset.top === top);
+  });
+}
+topButtons.forEach(button => button.onclick = () => chooseTop(button.dataset.top));
+const params = new URLSearchParams(location.search);
+chooseTop(['grill','boil'].includes(params.get('top')) ? params.get('top') : 'open');
 
 function setModeUI(mode) {
   viewer.setRenderMode(mode);
@@ -87,6 +106,7 @@ function setModeUI(mode) {
 }
 
 function setFlameUI(level) {
+  if (level && viewer.state.targetExplode>0) syncExplodeUI(0);
   viewer.setFlameLevel(level);
   const map = { 0: flameOff, 1: flameMed, 2: flameTurbo };
   setActiveGroup([flameOff, flameMed, flameTurbo], map[level]);
@@ -113,6 +133,12 @@ explodeSlider.addEventListener('input', (e) => {
   const pct = Number(e.target.value);
   explodeVal.textContent = `${pct}%`;
   viewer.setExplode(pct / 100);
+  if (pct>0) {
+    setFlameUI(0);
+    toggleAirflow.checked = false;
+    viewer.setAirflow(false);
+    airflowLegend.classList.remove('visible');
+  }
   setActiveGroup([presetAssembled, presetExploded, presetCutaway], null);
 });
 
@@ -120,36 +146,53 @@ presetAssembled.addEventListener('click', () => {
   syncExplodeUI(0);
   toggleCutaway.checked = false;
   viewer.setCutaway(false);
+  toggleAirflow.checked = false;
+  viewer.setAirflow(false);
+  airflowLegend.classList.remove('visible');
   setFlameUI(2);
   setActiveGroup([presetAssembled, presetExploded, presetCutaway], presetAssembled);
 });
 
 presetExploded.addEventListener('click', () => {
   syncExplodeUI(100);
+  setFlameUI(0);
   toggleCutaway.checked = false;
   viewer.setCutaway(false);
+  toggleAirflow.checked = false;
+  viewer.setAirflow(false);
+  airflowLegend.classList.remove('visible');
   setActiveGroup([presetAssembled, presetExploded, presetCutaway], presetExploded);
 });
 
 presetCutaway.addEventListener('click', () => {
   syncExplodeUI(0);
+  setFlameUI(1);
   toggleCutaway.checked = true;
   viewer.setCutaway(true);
   toggleAirflow.checked = true;
   viewer.setAirflow(true);
   airflowLegend.classList.add('visible');
   setActiveGroup([presetAssembled, presetExploded, presetCutaway], presetCutaway);
+  viewer.flyTo([2.75, 4.55, 8.3],[0,2.18,0]);
 });
 
 // Toggles
 toggleCutaway.addEventListener('change', (e) => viewer.setCutaway(e.target.checked));
 toggleAirflow.addEventListener('change', (e) => {
+  if (e.target.checked) syncExplodeUI(0);
   viewer.setAirflow(e.target.checked);
   airflowLegend.classList.toggle('visible', e.target.checked);
 });
 togglePins.addEventListener('change', (e) => viewer.setPinsVisible(e.target.checked));
 toggleRotate.addEventListener('change', (e) => viewer.setAutoRotate(e.target.checked));
 btnResetCam.addEventListener('click', () => viewer.resetCamera());
+
+// Exploded views break the air circuit.
+for (const button of [asmStep1, asmStep2]) button.addEventListener('click', () => {
+  toggleAirflow.checked = false;
+  viewer.setAirflow(false);
+  airflowLegend.classList.remove('visible');
+});
 
 // 3-Step Assembly
 asmStep1.addEventListener('click', () => {
@@ -180,7 +223,7 @@ asmStep3.addEventListener('click', () => {
 });
 
 partButtons.forEach((btn) => {
-  btn.addEventListener('click', () => renderPartInspector(btn.dataset.part));
+  btn.addEventListener('click', () => viewer.selectPart(btn.dataset.part));
 });
 
 // =========================================================================
@@ -195,7 +238,7 @@ const PRESENT_SLIDES = [
     flame: 2,
     mode: 'standard',
     pins: true,
-    pos: [5.4, 4.0, 6.0],
+    pos: [4.2, 5.7, 8.1],
     target: [0, 1.85, 0],
   },
   {
@@ -206,8 +249,8 @@ const PRESENT_SLIDES = [
     flame: 0,
     mode: 'standard',
     pins: true,
-    pos: [6.4, 4.9, 7.2],
-    target: [0, 2.7, 0],
+    pos: [5.1, 7.1, 12.6],
+    target: [0, 3.48, 0],
   },
   {
     key: 'ps3',
@@ -217,12 +260,12 @@ const PRESENT_SLIDES = [
     flame: 2,
     mode: 'standard',
     pins: false,
-    pos: [2.8, 3.0, 5.8],
+    pos: [2.4, 4.0, 7.9],
     target: [0, 1.9, 0],
   },
   {
     key: 'ps4',
-    explode: 20,
+    explode: 0,
     cutaway: true,
     airflow: true,
     flame: 2,
@@ -239,8 +282,8 @@ const PRESENT_SLIDES = [
     flame: 0,
     mode: 'blueprint',
     pins: true,
-    pos: [6.2, 4.4, 6.6],
-    target: [0, 2.45, 0],
+    pos: [4.9, 6.7, 10.6],
+    target: [0, 3.1, 0],
   },
 ];
 
@@ -253,6 +296,7 @@ function applyPresentationSlide(index) {
   presentTitle.textContent = dict[`${s.key}_t`] || '';
   presentDesc.textContent = dict[`${s.key}_d`] || '';
 
+  chooseTop(presentSlide === 4 ? 'grill' : 'open');
   syncExplodeUI(s.explode);
   setActiveGroup(
     [presetAssembled, presetExploded, presetCutaway],
@@ -271,11 +315,17 @@ function applyPresentationSlide(index) {
 }
 
 function setPresentationMode(active) {
+  popover.hidden = true;
   document.body.classList.toggle('present-mode', active);
+  if (active) {
+    window.scrollTo({top:0,behavior:'instant'});
+    toggleRotate.checked = false;
+    viewer.setAutoRotate(false);
+  }
   if (document.activeElement && document.activeElement.blur) {
     document.activeElement.blur();
   }
-  setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+  window.dispatchEvent(new Event('resize'));
   if (active) {
     applyPresentationSlide(presentSlide);
   }
@@ -288,6 +338,7 @@ presentNext.addEventListener('click', () => applyPresentationSlide(presentSlide 
 
 let lastKeyNav = 0;
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') popover.hidden = true;
   if (e.repeat) return;
   if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
   if (e.key === 'p' || e.key === 'P') {
@@ -311,6 +362,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('biobox:langchange', () => {
+  chooseTop(viewer.state.top);
   renderPartInspector(activePart);
   if (document.body.classList.contains('present-mode')) {
     applyPresentationSlide(presentSlide);
@@ -320,6 +372,7 @@ window.addEventListener('biobox:langchange', () => {
 renderPartInspector('outer');
 
 // Auto-launch presentation mode if navigated with ?present=1
-if (new URLSearchParams(window.location.search).get('present') === '1') {
+if (params.get('view') === 'cutaway') presetCutaway.click();
+if (params.get('present') === '1') {
   setPresentationMode(true);
 }

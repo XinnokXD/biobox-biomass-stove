@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>แพ็กเกจ & ทีมอ้ายมาสี่คน — BIOBOX เตาเผาชีวมวลอัพไซเคิล</title>
+    <title>กลุ่มอ้ายมาสี่คน — BIOBOX เตาปี๊บชีวมวล</title>
     <meta
       name="description"
-      content="แพ็กเกจสินค้า BIOBOX ชุด DIY Workshop โครงการ Buy 1 Give 1 และทีมผู้จัดทำ อ้ายมาสี่คน โครงการ Social Enterprise"
+      content="รู้จักทีมอ้ายมาสี่คนและแนวคิดกิจการเพื่อสังคมที่เริ่มจากเตาปี๊บ"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/secondary.css" />
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
@@ -39,148 +40,43 @@
             <article class="team-card">
               <div class="team-id-row">
                 <div class="avatar-circle">01</div>
-                <span class="team-serial">UNIT-01 // 4BROS</span>
               </div>
               <h3 data-i18n="m1_name"></h3>
-              <span class="team-codename" data-i18n="m1_code"></span>
               <p data-i18n="m1_role"></p>
             </article>
 
             <article class="team-card">
               <div class="team-id-row">
                 <div class="avatar-circle">02</div>
-                <span class="team-serial">UNIT-02 // 4BROS</span>
               </div>
               <h3 data-i18n="m2_name"></h3>
-              <span class="team-codename" data-i18n="m2_code"></span>
               <p data-i18n="m2_role"></p>
             </article>
 
             <article class="team-card">
               <div class="team-id-row">
                 <div class="avatar-circle">03</div>
-                <span class="team-serial">UNIT-03 // 4BROS</span>
               </div>
               <h3 data-i18n="m3_name"></h3>
-              <span class="team-codename" data-i18n="m3_code"></span>
               <p data-i18n="m3_role"></p>
             </article>
 
             <article class="team-card">
               <div class="team-id-row">
                 <div class="avatar-circle">04</div>
-                <span class="team-serial">UNIT-04 // 4BROS</span>
               </div>
               <h3 data-i18n="m4_name"></h3>
-              <span class="team-codename" data-i18n="m4_code"></span>
               <p data-i18n="m4_role"></p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Pricing Tiers -->
       <section class="section">
-        <div class="container">
-          <div class="pricing-grid">
-            <article class="price-card featured">
-              <span class="tier-tag" data-i18n="tier1_tag"></span>
-              <h3 data-i18n="tier1_name"></h3>
-              <div class="price-amount" data-i18n="tier1_price"></div>
-              <p class="price-desc" data-i18n="tier1_desc"></p>
-              <ul class="feature-list">
-                <li data-i18n="tier1_f1"></li>
-                <li data-i18n="tier1_f2"></li>
-                <li data-i18n="tier1_f3"></li>
-                <li data-i18n="tier1_f4"></li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-primary select-tier-btn"
-                data-tier="BIOBOX Ready-to-Use (฿590)"
-                data-i18n="btn_select_tier"
-              ></button>
-            </article>
-
-            <article class="price-card">
-              <span class="tier-tag" data-i18n="tier2_tag"></span>
-              <h3 data-i18n="tier2_name"></h3>
-              <div class="price-amount" data-i18n="tier2_price"></div>
-              <p class="price-desc" data-i18n="tier2_desc"></p>
-              <ul class="feature-list">
-                <li data-i18n="tier2_f1"></li>
-                <li data-i18n="tier2_f2"></li>
-                <li data-i18n="tier2_f3"></li>
-                <li data-i18n="tier2_f4"></li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-secondary select-tier-btn"
-                data-tier="DIY Community Kit (฿390)"
-                data-i18n="btn_select_tier"
-              ></button>
-            </article>
-
-            <article class="price-card">
-              <span class="tier-tag" data-i18n="tier3_tag"></span>
-              <h3 data-i18n="tier3_name"></h3>
-              <div class="price-amount" data-i18n="tier3_price"></div>
-              <p class="price-desc" data-i18n="tier3_desc"></p>
-              <ul class="feature-list">
-                <li data-i18n="tier3_f1"></li>
-                <li data-i18n="tier3_f2"></li>
-                <li data-i18n="tier3_f3"></li>
-                <li data-i18n="tier3_f4"></li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-secondary select-tier-btn"
-                data-tier="Buy 1 Give 1 Sponsor Pack (฿990)"
-                data-i18n="btn_select_tier"
-              ></button>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pre-order Form -->
-      <section class="section" id="order-form-section">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="form_title"></h2>
-            <p data-i18n="form_sub"></p>
-          </div>
-
-          <form class="form-wrap" id="preorder-form">
-            <div class="form-grid">
-              <div class="field">
-                <label for="input-name" data-i18n="form_name"></label>
-                <input type="text" id="input-name" required />
-              </div>
-              <div class="field">
-                <label for="input-contact" data-i18n="form_contact"></label>
-                <input type="text" id="input-contact" required />
-              </div>
-              <div class="field">
-                <label for="input-pkg" data-i18n="form_pkg"></label>
-                <select id="input-pkg">
-                  <option value="BIOBOX Ready-to-Use (฿590)">BIOBOX Ready-to-Use (฿590)</option>
-                  <option value="DIY Community Kit (฿390)">DIY Community Kit (฿390)</option>
-                  <option value="Buy 1 Give 1 Sponsor Pack (฿990)">Buy 1 Give 1 Sponsor Pack (฿990)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="input-qty" data-i18n="form_qty"></label>
-                <input type="number" id="input-qty" min="1" max="500" value="1" required />
-              </div>
-              <div class="field full">
-                <label for="input-msg" data-i18n="form_msg"></label>
-                <textarea id="input-msg" rows="3"></textarea>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-submit-order" data-i18n="form_submit"></button>
-            <div class="form-feedback" id="form-feedback" data-i18n="form_success"></div>
-          </form>
+        <div class="container team-tail">
+          <h2 data-i18n="why_title"></h2>
+          <p data-i18n="why_desc"></p>
+          <a href="./impact.html" class="btn btn-secondary" data-i18n="cta_impact"></a>
         </div>
       </section>
     </main>

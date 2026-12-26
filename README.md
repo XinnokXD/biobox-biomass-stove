@@ -1,30 +1,39 @@
-# BIOBOX — Upcycled Biomass Gasifier Stove (3D Exploded View)
+# BIOBOX · เตาปี๊บชีวมวล
 
-Interactive multi-page product presentation website built for a **Social Enterprise** project, showcasing an upcycled dual-chamber biomass gasifier stove crafted from a square tin can and a perforated cylindrical paint can.
+เว็บไซต์โครงงานกิจการเพื่อสังคมของกลุ่มอ้ายมาสี่คน ชวนสำรวจว่าโครงปี๊บที่มีอยู่แล้ว ถังกลมเจาะรู และกิ่งไม้แห้งในพื้นที่ จะนำมาออกแบบเป็นเตาที่ทำและซ่อมได้ในชุมชนได้อย่างไร
 
-## Features
+[เปิดเว็บ](https://xinnokxd.github.io/biobox-biomass-stove/) · [นำเสนอ 5 ช่วง](https://xinnokxd.github.io/biobox-biomass-stove/exploded.html?present=1) · [คิดต้นทุน](https://xinnokxd.github.io/biobox-biomass-stove/impact.html)
 
-- **Interactive 3D Exploded View (Three.js)** — 360° orbit & zoom, smooth vertical exploded-view slider, cutaway cross-section mode, real-time flame & secondary-air gasification flow simulation, 3-step assembly animation, and clickable part inspector.
-- **4 Dedicated Presentation Pages**:
-  1. **Home (`index.html`)** — Hero with live 3D preview, key metrics, problem statement, and real working prototype gallery.
-  2. **3D Exploded View (`exploded.html`)** — Full-screen interactive 3D engineering studio.
-  3. **Social Enterprise (`impact.html`)** — Interactive Savings & Carbon Impact Calculator, Social Business Model Canvas, and UN SDGs alignment.
-  4. **Pre-order & Team (`order.html`)** — Product tiers (Ready-to-Use, DIY Kit, Buy 1 Give 1), demo pre-order form, and editable team grid.
-- **Bilingual (TH / EN)** — One-click Thai/English language switcher persisted in `localStorage`.
+## วิธีสำรวจ
 
-## Customize Brand & Team Names
+- เลือกหัวเตาแบบเปิด ตะแกรงย่าง หรือขารองหม้อ แตะจุดบนภาพเพื่อดูชิ้นส่วน
+- เปิดภาพตัดขวางแล้วเลื่อนดูผนังด้านใน ในส่วนหลักการทำงานมีภาพเคลื่อนไหวที่หยุดและเลื่อนดูแต่ละช่วงได้
+- หมุนและซูมโมเดล 3D แยกชิ้นส่วน ดูทางลม และเลือกภาพจำลองความร้อน โหมดนำเสนอรองรับลูกศรซ้ายขวา ปุ่ม P และ Esc
+- ในหน้าต้นทุน ใส่ราคาต่อใบ เลือกอุปกรณ์เสริม และระบุจำนวนเตาเพื่อพิมพ์ใบประมาณการ เบราว์เซอร์คำนวณโดยใช้หน่วยสตางค์ ข้อมูลที่กรอกอยู่ในหน้านี้เท่านั้น
+- เปลี่ยนระหว่างภาษาไทยกับอังกฤษได้ทุกหน้า ระบบจำเฉพาะภาษาที่เลือกในเบราว์เซอร์
 
-Edit `src/js/i18n.js` to change the brand name, pricing, or team member names & roles.
+## สิ่งที่มาจากแบบกลุ่ม
 
-## Local Development
+ตัวปี๊บ 24 × 24 × 33 ซม. ถังกลมเส้นผ่านศูนย์กลาง 19.6 ซม. สูงประมาณ 26 ซม. ฝามีช่องกลม 20 ซม. และช่องลมหน้ากว้าง 18–20 ซม. สูง 8–10 ซม. ผนังถังกลมมีรูหลายแถว เชื้อเพลิงอยู่ในถังกลมและจุดด้านบน
 
-```bash
-npm install
-npm run dev
-```
+## ขอบเขตของแบบจำลอง
 
-## Production Build
+- ถ้ามีขอบรับถังที่ระดับฝา ระยะใต้ถังจะเหลือราว 7 ซม. ต้องตรวจระยะซ้อนของช่องลมกับถัง จุดยึด การทรงตัว ความแข็งแรง และความเหมาะสมของวัสดุก่อนทดลอง
+- ทิศทางการไหลเป็นสมมติฐานตามหลักเตาจุดบนและลมไหลขึ้น ตำแหน่ง จำนวน และขนาดรูในภาพเป็นภาพประกอบ การไหลจริงขึ้นกับแรงดึงอากาศ สภาพเชื้อเพลิงและระดับกองไม้ รูที่ระดับไม้และรูเหนือกองไม้อาจทำหน้าที่ต่างกัน
+- ตะแกรงภายใน ตะแกรงปิ้งย่าง และขารองหม้อเป็นข้อเสนอเพื่อทดลอง ภาพบนเว็บไซต์สร้างขึ้นใหม่เพื่ออธิบายแนวคิด ยังไม่มีข้อมูลทดสอบเรื่องความร้อน ประสิทธิภาพ ความปลอดภัย หรือมลพิษของเตากลุ่มนี้
+- ตัวเลขต้นทุนเริ่มต้นใช้สาธิตการคำนวณเท่านั้น แก้ค่าเริ่มต้นใน impact.html ได้เมื่อมีใบเสนอราคา ควรบันทึกค่าแรงอย่างเป็นธรรมและเปรียบเทียบต้นทุนต่อมื้อกับเตาเดิมก่อนสรุปผล
+- การเผาไม้ให้แก๊สคาร์บอนมอนอกไซด์ ทดสอบกลางแจ้งห่างจากที่พักและวัสดุติดไฟ ให้ช่างตรวจภาชนะและสารเคลือบ หลีกเลี่ยงภาชนะที่เคยใส่สารเคมี เชื้อเพลิง หรือไม่ทราบประวัติ
 
-```bash
-npm run build
-```
+## เอกสารประกอบ
+
+[รายงานเตาแก๊สชีวมวลผนังสองชั้น หน้า 35–36](https://datacenter.dcce.go.th/media/images/4/62/รายงานฉบับสมบูรณ์โครงการภูมิปัญญาท้องถิ่น_58.pdf#page=42) อธิบายการรับลมจากด้านล่างและการอุ่นอากาศรอบห้องเผาไหม้ [Understanding Stoves](https://biochar-international.org/wp-content/uploads/2018/04/Understanding-Stoves-okt-10-webversion.pdf#page=65) อธิบายหน้าที่ของอากาศแต่ละตำแหน่ง
+
+[Mehta และ Richards](https://www.mdpi.com/1996-1073/10/10/1529) ศึกษาการเกิดแก๊สและแนวไพโรไลซิสในเตาจุดบน [งานทดลองเตาแรงดึงธรรมชาติใน Heliyon](https://pmc.ncbi.nlm.nih.gov/articles/PMC9404288/) ใช้กระบอกเจาะรูในโครงสร้างต่างจาก BIOBOX จึงไม่ได้นำค่าประสิทธิภาพจากงานนั้นมาใช้กับโครงงานนี้
+
+[คู่มือ MIT D-Lab](https://d-lab.mit.edu/sites/default/files/inline-files/biomass-cookstove-r-d-handbook-screen.pdf#page=20) กล่าวถึงอากาศและการออกแบบทางไหล อ่านเพิ่มเติมเรื่อง [อันตรายจาก CO](https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet) และ [การตัดภาชนะที่ผ่านการใช้งาน](https://www.hse.gov.uk/safetybulletins/hotwork.htm)
+
+## การพัฒนา
+
+ใช้ Node.js 22 ตาม GitHub Actions และติดตั้งด้วย npm ci จากนั้นใช้ npm run dev เพื่อพัฒนา หรือ npm run build และ npm run preview เพื่อตรวจไฟล์ที่สร้างใน dist เมื่อส่งโค้ดขึ้น main เวิร์กโฟลว์เดิมจะเผยแพร่บน GitHub Pages
+
+หน้าหลักใช้ HTML, CSS และ JavaScript ส่วน Three.js โหลดเฉพาะหน้าโมเดล ถ้า WebGL 2 ใช้ไม่ได้หรือขาดการเชื่อมต่อ ระบบมีภาพจำลองผ่าน Canvas 2D ที่ใช้กล้องและปุ่มควบคุมชุดเดียวกัน ไฟล์ภาษาอยู่ใน src/js/i18n.js ภาพจำลองสร้างด้วย ImageGen ตามรูปทรงอ้างอิงของโครงงานและจัดเก็บเป็น WebP ใน public/photos ส่วนแบบแยกชิ้นเป็น SVG ที่แก้ไขได้ ฟอนต์พร้อมสัญญาอนุญาตอยู่ใน public/fonts

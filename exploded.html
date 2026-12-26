@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D Exploded Studio — BIOBOX × อ้ายมาสี่คน LAB</title>
+    <title>สำรวจเตา 3D — BIOBOX</title>
     <meta
       name="description"
-      content="3D Exploded Studio สำหรับนำเสนอเตาเผาชีวมวล BIOBOX โดยกลุ่มอ้ายมาสี่คน รองรับ Thermal Vision 720°C, Blueprint X-Ray, 3D Callout Pins และโหมดพรีเซนต์หน้าห้อง"
+      content="หมุนเตา 3D แยกชิ้นส่วน ดูการไหลของอากาศ และเปิดโหมดนำเสนอผลงานกลุ่มอ้ายมาสี่คน"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/secondary.css" />
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
@@ -28,14 +29,16 @@
           <div class="studio-viewport-card">
             <div class="studio-canvas" id="studio-3d-canvas" aria-label="Full Interactive 3D Biomass Stove Studio"></div>
 
+            <div class="part-info" hidden>
+              <button type="button" data-label="close" data-icon="close"></button>
+              <b></b><span></span><p></p>
+            </div>
             <!-- Thermal Scale Overlay -->
             <div class="thermal-scale" id="thermal-scale">
-              <span>THERMAL SENSOR // °C</span>
+              <span data-i18n="thermal_label"></span>
               <div class="thermal-bar"></div>
               <div class="thermal-labels">
-                <span>32°C</span>
-                <span>360°C</span>
-                <span>720°C</span>
+                <span data-i18n="cool"></span><span data-i18n="hot"></span>
               </div>
             </div>
 
@@ -57,20 +60,29 @@
 
             <!-- Classroom Presentation Mode Floating HUD -->
             <div class="present-hud" id="present-hud">
-              <div class="present-slide-info">
+              <div class="present-slide-info" aria-live="polite">
                 <span class="present-slide-kicker" id="present-kicker"></span>
                 <h2 id="present-title"></h2>
                 <p id="present-desc"></p>
               </div>
               <div class="present-controls">
-                <button type="button" class="btn btn-secondary" id="present-prev" aria-label="Previous slide">←</button>
-                <button type="button" class="btn btn-primary" id="present-next" aria-label="Next slide">→</button>
+                <button type="button" class="btn btn-secondary" id="present-prev" data-i18n="prev"></button>
+                <button type="button" class="btn btn-primary" id="present-next" data-i18n="next"></button>
                 <button type="button" class="btn btn-secondary" id="btn-exit-present" data-i18n="btn_exit_present"></button>
               </div>
             </div>
           </div>
 
           <aside class="studio-panel">
+            <div class="panel-box top-config">
+              <div class="panel-title" data-i18n="choose_top"></div>
+              <div class="btn-group-3">
+                <button class="chip-btn" data-top="open" data-i18n="open"></button>
+                <button class="chip-btn" data-top="grill" data-i18n="grill"></button>
+                <button class="chip-btn" data-top="boil" data-i18n="boil"></button>
+              </div>
+              <p id="top-desc"></p>
+            </div>
             <!-- Render Vision Mode -->
             <div class="panel-box">
               <div class="panel-title" data-i18n="ctrl_render_mode"></div>
@@ -158,12 +170,12 @@
             <div class="panel-box">
               <div class="panel-title" data-i18n="inspector_title"></div>
               <div class="part-tabs">
-                <button type="button" class="chip-btn active" data-part="outer" id="part-btn-outer">01 Outer Tin</button>
-                <button type="button" class="chip-btn" data-part="inner" id="part-btn-inner">02 Gasifier Core</button>
-                <button type="button" class="chip-btn" data-part="lid" id="part-btn-lid">03 Top Ring</button>
-                <button type="button" class="chip-btn" data-part="intake" id="part-btn-intake">04 Air Intake</button>
+                <button type="button" class="chip-btn active" data-part="outer" id="part-btn-outer" data-i18n="part_outer_name"></button>
+                <button type="button" class="chip-btn" data-part="inner" id="part-btn-inner" data-i18n="part_inner_name"></button>
+                <button type="button" class="chip-btn" data-part="lid" id="part-btn-lid" data-i18n="part_lid_name"></button>
+                <button type="button" class="chip-btn" data-part="intake" id="part-btn-intake" data-i18n="part_intake_name"></button>
               </div>
-              <div class="inspector-body">
+              <div class="inspector-body" aria-live="polite">
                 <h3 id="inspector-name"></h3>
                 <span class="inspector-dim" id="inspector-dim"></span>
                 <p id="inspector-desc"></p>

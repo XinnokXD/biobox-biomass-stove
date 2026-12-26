@@ -1,544 +1,493 @@
-/**
- * Central Brand & Team Configuration — Edit anytime for your Social Enterprise pitch!
- */
-export const BRAND = {
-  name: 'BIOBOX',
-  groupTh: 'อ้ายมาสี่คน',
-  groupEn: 'AI MA SI KHON LAB',
-};
+import { icon, renderIcons } from './icons.js';
 
 export const TRANSLATIONS = {
-  th: {
-    nav_home: 'หน้าแรก',
-    nav_exploded: '3D Exploded Studio',
-    nav_impact: 'Social Enterprise',
-    nav_order: 'แพ็กเกจ & อ้ายมาสี่คน',
-    cta_explore3d: 'เปิดห้องแล็บ 3D แยกชิ้นส่วน',
-    cta_present: 'เปิดโหมดพรีเซนต์หน้าห้อง',
-    cta_impact: 'ดูโมเดลธุรกิจเพื่อสังคม',
-
-    // Home Page
-    home_spec_tag: 'HARDWARE LAUNCH // BY อ้ายมาสี่คน LAB',
-    home_h1: 'เตาชีวมวลอัพไซเคิล แรงระดับเจ็ต ไร้ควัน ลด PM2.5',
-    home_lead:
-      'ผลงานนวัตกรรม Social Enterprise โดยกลุ่ม "อ้ายมาสี่คน" — อัพไซเคิลถังปี๊บและถังสีเจาะรูเป็นเตา Gasifier 2 ชั้น เผาไหม้เศษชีวมวลสมบูรณ์ด้วยระบบอากาศร้อนซ้ำ (Secondary Air) ลดควันพิษกว่า 80% ในต้นทุนหลักร้อย',
-    home_hint_3d: 'ลากหมุน 360° • เลื่อนแถบเพื่อระเบิดชิ้นส่วน',
-    home_stat1_val: '82%',
-    home_stat1_lbl: 'ลดควันและฝุ่น PM2.5 ด้วยการเผาไหม้แก๊สชีวมวลซ้ำ',
-    home_stat2_val: '720°C',
-    home_stat2_lbl: 'อุณหภูมิแกนเผาไหม้สูง ประหยัดเวลาหุงต้ม',
-    home_stat3_val: '฿290',
-    home_stat3_lbl: 'ต้นทุนการผลิตต่อเตา ด้วยวัสดุอัพไซเคิลในชุมชน',
-    home_stat4_val: '60%',
-    home_stat4_lbl: 'ประหยัดค่าเชื้อเพลิงเทียบกับการใช้แก๊สหุงต้มและถ่าน',
-
-    // Scroll-Driven 3D Story
-    story_tag: 'INTERACTIVE ARCHITECTURE // SCROLL TO EXPLODE',
-    story_title: 'วิศวกรรม 3 ชิ้นส่วน ที่เปลี่ยนปี๊บธรรมดาให้กลายเป็นเตาไร้ควัน',
-    story_sub: 'เลื่อนหน้าจอลงหรือคลิกแต่ละขั้น เพื่อดูการทำงานของเตา BIOBOX แบบ 3 มิติทีละโหมด',
-    st1_t: 'โครงสร้างอัพไซเคิลพร้อมลุย (Assembled)',
-    st1_d: 'ตัวถังปี๊บสี่เหลี่ยม ~24×24×35 ซม. แข็งแรง กันลมได้ดีเยี่ยม พร้อมฝาบนยึดน็อต 8 จุดรองรับภาชนะหุงต้มทุกขนาด',
-    st2_t: 'แยกชิ้นส่วน 3 ชิ้น ถอดล้างง่าย (Exploded View)',
-    st2_d: 'ออกแบบแบบ Modular 3 ชิ้นหลัก — ตัวถังนอก, ถังสีเจาะรูเผาไหม้ Ø 18–20 ซม., และฝาบนพร้อมวงรองถัง ซ่อมบำรุงได้เองในชุมชน',
-    st3_t: 'ระบบอากาศ 2 ชั้น (Cutaway & Secondary Air)',
-    st3_d: 'อากาศเย็นเข้าช่องด้านล่าง ไหลขึ้นไปอุ่นระหว่างผนัง 2 ชั้น แล้วพุ่งเข้าผ่านรูเจาะรอบถังเพื่อเผาไหม้ควันและแก๊สไม้ซ้ำจนสะอาด',
-    st4_t: 'กล้องจับความร้อน 720°C (Thermal Vision)',
-    st4_d: 'แกนกลางห้องเผาไหม้ทำความร้อนสูงถึง 720°C ขณะที่ผนังด้านนอกช่วยกักเก็บความร้อนและลดการสูญเสียพลังงาน',
-
-    // Smoke Comparison Slider
-    cmp_tag: 'LIVE SIMULATION // PM2.5 BENCHMARK',
-    cmp_title: 'ลากเปรียบเทียบชัดๆ: เผากลางแจ้ง vs เตา BIOBOX',
-    cmp_sub: 'เลื่อนแถบตรงกลางไปซ้าย-ขวา เพื่อเปรียบเทียบปริมาณควันพิษและค่าฝุ่น PM2.5 แบบเรียลไทม์',
-    cmp_left_title: 'เผาเศษไม้กลางแจ้ง (OPEN FIRE)',
-    cmp_left_sub: 'ควันพิษหนาแน่น • เกินค่ามาตรฐานอันตราย',
-    cmp_right_title: 'เตา BIOBOX (SECONDARY GASIFIER)',
-    cmp_right_sub: 'เผาไหม้สมบูรณ์ • ลดฝุ่น PM2.5 กว่า 80%',
-
-    home_problem_title: 'ทำไม "อ้ายมาสี่คน" ถึงสร้างเตานี้?',
-    home_problem_sub: '3 ปัญหาจริงในชุมชนที่โครงการ Social Enterprise ของเราลงมือแก้',
-    prob1_title: 'ฝุ่น PM2.5 จากการเผาในที่โล่ง',
-    prob1_desc: 'กิ่งไม้แห้ง ซังข้าวโพด และเศษวัสดุการเกษตรถูกเผาทิ้งกลางแจ้ง สร้างหมอกควันและกระทบสุขภาพทุกฤดูกาล',
-    prob2_title: 'ภาระค่าแก๊สหุงต้มที่แพงขึ้น',
-    prob2_desc: 'ครัวเรือนเกษตรกรต้องจ่ายค่าแก๊สและถ่านไม้เพิ่มขึ้น ทั้งที่มีเชื้อเพลิงชีวมวลเหลือใช้รอบบ้านฟรีๆ',
-    prob3_title: 'ขยะถังโลหะและปี๊บเหลือทิ้ง',
-    prob3_desc: 'ปี๊บขนมและถังสีเหล็กจำนวนมากถูกทิ้งเป็นขยะ ทั้งที่สามารถอัพไซเคิลเป็นเตาความร้อนสูงและสร้างอาชีพให้ช่างชุมชนได้',
-
-    home_cta_title: 'พร้อมขึ้นเวทีพรีเซนต์หน้าห้องหรือยัง?',
-    home_cta_desc: 'เข้าสู่ 3D Exploded Studio เพื่อเปิดโหมดพรีเซนต์เต็มจอ (กดลูกศร ← → สลับมุมกล้องอัตโนมัติ) พร้อมโหมด Thermal และ Blueprint X-Ray',
-
-    // Exploded 3D Studio Page
-    exp_title: '3D Exploded Studio — อ้ายมาสี่คน LAB',
-    exp_sub: 'หมุนดู 360° สลับโหมด Thermal / Blueprint X-Ray ปรับแรงไฟ Turbo และกด "โหมดพรีเซนต์" สำหรับนำเสนอหน้าห้อง',
-    btn_present_mode: 'เปิดโหมดพรีเซนต์ (P)',
-    btn_exit_present: 'ออกจากโหมดพรีเซนต์ (ESC)',
-    ctrl_render_mode: 'โหมดการแสดงผล (Render Mode)',
-    mode_std: 'โลหะจริง',
-    mode_thermal: 'Thermal 720°C',
-    mode_blueprint: 'Blueprint X-Ray',
-    ctrl_explode: 'ระยะแยกชิ้นส่วน (Explode)',
-    btn_assembled: 'ประกอบเต็ม',
-    btn_exploded: 'แยกชิ้นส่วน',
-    btn_cutaway: 'ภาพตัดขวาง',
-    ctrl_flame: 'ระดับเปลวไฟ (Flame Throttle)',
-    flame_off: 'ปิดไฟ',
-    flame_med: 'ไฟปกติ',
-    flame_turbo: 'Turbo Jet',
-    ctrl_sim: 'การจำลองและป้ายชี้ 3D',
-    toggle_cutaway: 'เปิดภาพตัดขวาง (Cutaway)',
-    toggle_airflow: 'ทิศทางอากาศ (Airflow)',
-    toggle_pins: 'แสดงป้ายชี้ 3D Callout Pins',
-    toggle_rotate: 'หมุนอัตโนมัติ (Auto-Rotate)',
-    btn_reset_cam: 'รีเซ็ตกล้อง',
-    ctrl_assembly: 'จำลองการประกอบ 3 ขั้นตอน',
-    step1_btn: '1. แยกชิ้น',
-    step2_btn: '2. สวมถัง',
-    step3_btn: '3. จุดไฟ',
-
-    inspector_title: 'ข้อมูลวิศวกรรม (คลิกป้ายหรือชิ้นส่วน 3D)',
-    part_outer_name: '1. ตัวถังปี๊บสี่เหลี่ยม (ตัวนอก)',
-    part_outer_dim: 'SPEC: 24 × 24 × 35 ซม. • เหล็กปี๊บอัพไซเคิล',
-    part_outer_desc:
-      'โครงสร้างภายนอกและฉนวนกันลม ผลิตจากปี๊บโลหะอัพไซเคิล สร้างช่องอากาศ 2 ชั้นเพื่ออุ่นอากาศก่อนป้อนเข้าสู่ระบบเผาไหม้ซ้ำ',
-    part_inner_name: '2. ถังสีทรงกระบอกเจาะรูรอบตัว (แกนเผาไหม้)',
-    part_inner_dim: 'SPEC: Ø 18–20 ซม. • สูง 20–22 ซม. • เจาะรูรอบตัว',
-    part_inner_desc:
-      'หัวใจของระบบ Gasifier เจาะรูรอบตัวและตะแกรงก้นถัง เพื่อพ่นอากาศร้อนเข้าผสมแก๊สชีวมวล (Secondary Combustion) ให้เปลวไฟแรงระดับเจ็ตและไร้ควัน',
-    part_lid_name: '3. ฝาบน + วงรองถัง (ยึดน็อต 8 จุด)',
-    part_lid_dim: 'SPEC: เหล็กทนความร้อน • ยึดติดถาวรกับตัวถัง',
-    part_lid_desc:
-      'ฝาเหล็กด้านบนพร้อมขอบวงแหวนรองรับถังเผาไหม้และภาชนะหุงต้ม ยึดแน่นด้วยน็อต 8 จุด รวมศูนย์เปลวไฟเข้าก้นหม้อได้เต็มประสิทธิภาพ',
-    part_intake_name: '4. ช่องใส่เชื้อเพลิง / รับอากาศล่าง',
-    part_intake_dim: 'SPEC: ช่องเปิดด้านหน้าล่าง • Primary Air Intake',
-    part_intake_desc:
-      'รับอากาศเย็นจากด้านล่างเพื่อหล่อเลี้ยงการเผาไหม้และเก็บขี้เถ้า ควบคุมความแรงของไฟได้สะดวก',
-
-    airflow_legend_cool: 'อากาศเย็นเข้าด้านล่าง (Primary Air)',
-    airflow_legend_hot: 'อากาศอุ่นไหลขึ้นระหว่างผนัง 2 ชั้น',
-    airflow_legend_burn: 'เผาไหม้แก๊สชีวมวลซ้ำ (Secondary Burn)',
-
-    // Presentation Slides (5 Slides)
-    ps1_k: 'SLIDE 01 / 05 — HARDWARE OVERVIEW • อ้ายมาสี่คน LAB',
-    ps1_t: 'BIOBOX: เตาชีวมวลอัพไซเคิล ไร้ควัน ลด PM2.5',
-    ps1_d: 'โครงสร้างเหล็กอัพไซเคิล 100% จากถังปี๊บและถังสี ต้นทุนผลิตเพียง ฿290 พร้อมระบบเผาไหม้สะอาดลดควันกว่า 80%',
-    ps2_k: 'SLIDE 02 / 05 — EXPLODED ARCHITECTURE',
-    ps2_t: 'ออกแบบแบบ Modular 3 ชิ้น ประกอบและซ่อมเองได้',
-    ps2_d: 'แยกออกได้ 3 ส่วนหลัก: ตัวถังปี๊บ (24×24×35 ซม.), ถังเผาไหม้เจาะรู (Ø 18–20 ซม.) และฝาบนยึดน็อต 8 จุด',
-    ps3_k: 'SLIDE 03 / 05 — SECONDARY AIR GASIFICATION',
-    ps3_t: 'ภาพตัดขวาง: หลักการไหลเวียนอากาศ 2 ชั้นไร้ควัน',
-    ps3_d: 'อากาศเย็นเข้าทางช่องล่าง ถูกอุ่นร้อนระหว่างผนัง 2 ชั้น แล้วพ่นผ่านรูเจาะเข้าเผาควันซ้ำจนกลายเป็นเปลวไฟสะอาด',
-    ps4_k: 'SLIDE 04 / 05 — THERMAL VISION ANALYSIS',
-    ps4_t: 'โหมดกล้องจับความร้อน: แกนกลางพุ่งสูงถึง 720°C',
-    ps4_d: 'ความร้อนเข้มข้นที่แกนกลางและปากปล่องด้านบน ทำให้ต้มน้ำเดือดเร็วและประหยัดเชื้อเพลิงชีวมวลได้ถึง 60%',
-    ps5_k: 'SLIDE 05 / 05 — CAD BLUEPRINT & SOCIAL IMPACT',
-    ps5_t: 'พิมพ์เขียวเปิดกว้าง ให้ชุมชนผลิตขายสร้างรายได้จริง',
-    ps5_d: 'แบบวิศวกรรมเรียบง่ายที่ช่างชุมชนสามารถผลิตซ้ำได้ทันที ขับเคลื่อนเศรษฐกิจหมุนเวียนโดยกลุ่ม "อ้ายมาสี่คน"',
-
-    // Social Impact Page
-    imp_eyebrow: 'SOCIAL ENTERPRISE MODEL // อ้ายมาสี่คน',
-    imp_h1: 'ธุรกิจเพื่อสังคมที่เปลี่ยนขยะเป็นพลังงานสะอาดและรายได้ชุมชน',
-    imp_lead:
-      'BIOBOX โดยกลุ่ม "อ้ายมาสี่คน" ขับเคลื่อนเศรษฐกิจหมุนเวียน (Circular Economy) ฝึกอบรมช่างชุมชนผลิตเตา ลดมลพิษ PM2.5 และลดรายจ่ายค่าเชื้อเพลิงของครัวเรือนฐานราก',
-    calc_title: 'เครื่องคำนวณความคุ้มค่าและผลกระทบสิ่งแวดล้อม',
-    calc_sub: 'ปรับชั่วโมงทำอาหารต่อวันและจำนวนครัวเรือน เพื่อดูเงินที่ประหยัดได้และคาร์บอนที่ลดลงต่อปี',
-    calc_hours_lbl: 'เวลาทำอาหารเฉลี่ยต่อวัน',
-    calc_households_lbl: 'จำนวนครัวเรือนในชุมชนที่ใช้งาน',
-    calc_unit_hr: 'ชม./วัน',
-    calc_unit_hh: 'ครัวเรือน',
-    calc_save_money: 'ประหยัดค่าเชื้อเพลิงต่อปี',
-    calc_reduce_co2: 'ลดการปล่อย CO₂ เทียบเท่าต่อปี',
-    calc_upcycle_cans: 'ปี๊บและถังสีที่ถูกอัพไซเคิล',
-    calc_smoke_drop: 'ลดปริมาณควันพิษ PM2.5',
-    calc_cans_unit: 'ใบ',
-    calc_kg_unit: 'กก. CO₂e',
-
-    canvas_title: 'Social Business Model Canvas',
-    canvas_sub: 'โครงสร้างโมเดลธุรกิจเพื่อสังคมสำหรับนำเสนอในชั้นเรียน',
-    c1_t: 'คุณค่าที่ส่งมอบ (Value Proposition)',
-    c1_d: 'เตาชีวมวลราคาประหยัด ลดควัน 82% ใช้เศษกิ่งไม้/วัสดุเกษตรฟรีเป็นเชื้อเพลิง และผลิตจากถังโลหะอัพไซเคิล 100%',
-    c2_t: 'กลุ่มเป้าหมายและผู้รับประโยชน์',
-    c2_d: 'ครัวเรือนเกษตรกร ชุมชนชนบท สายแคมป์ปิ้งรักษ์โลก และองค์กร/CSR ที่สนับสนุนโครงการลดฝุ่น PM2.5',
-    c3_t: 'ช่องทางรายได้ (Revenue Streams)',
-    c3_d: 'ขายเตาสำเร็จรูป • ชุด DIY Workshop สำหรับสถานศึกษา • โครงการ Buy 1 Give 1 ร่วมกับภาคเอกชน',
-    c4_t: 'การสร้างผลกระทบทางสังคม (Social Impact)',
-    c4_d: 'สร้างรายได้เสริมให้ช่างชุมชนจากการผลิตเตา ลดโรคทางเดินหายใจ และลดการเผาในที่โล่ง',
-
-    sdg_title: 'สอดคล้องกับเป้าหมายการพัฒนาที่ยั่งยืน (UN SDGs)',
-    sdg7_t: 'SDG 7: พลังงานสะอาดที่ทุกคนเข้าถึงได้',
-    sdg7_d: 'ส่งเสริมเทคโนโลยีพลังงานชีวมวลสะอาดในราคาที่ครัวเรือนรายได้น้อยเข้าถึงได้จริง',
-    sdg11_t: 'SDG 11: เมืองและชุมชนที่ยั่งยืน',
-    sdg11_d: 'ลดหมอกควันและฝุ่น PM2.5 ในชุมชนเกษตรกรรมและพื้นที่อยู่อาศัย',
-    sdg12_t: 'SDG 12: การบริโภคและการผลิตที่ยั่งยืน',
-    sdg12_d: 'นำปี๊บและถังสีเหลือใช้กลับมาอัพไซเคิล ยืดอายุวัสดุและลดขยะโลหะ',
-    sdg13_t: 'SDG 13: รับมือการเปลี่ยนแปลงสภาพภูมิอากาศ',
-    sdg13_d: 'ลดการพึ่งพาเชื้อเพลิงฟอสซิลและเปลี่ยนเศษชีวมวลเป็นถ่านชีวภาพ (Biochar)',
-
-    // Order & Team Page
-    ord_eyebrow: 'PACKAGES & TEAM // อ้ายมาสี่คน',
-    ord_h1: 'แพ็กเกจสินค้าและทีมผู้จัดทำ "อ้ายมาสี่คน"',
-    ord_lead:
-      'ร่วมสนับสนุนโครงการ Social Enterprise ของพวกเรา ทั้งแบบเตาพร้อมใช้ ชุด DIY สำหรับการเรียนรู้ หรือโครงการ Buy 1 Give 1 เพื่อชุมชน',
-
-    tier1_tag: 'ยอดนิยม',
-    tier1_name: 'BIOBOX Ready-to-Use',
-    tier1_price: '฿590',
-    tier1_desc: 'เตาเผาชีวมวลประกอบสำเร็จ พร้อมใช้งานทันที ผ่านการเจาะรูและประกอบโดยช่างชุมชน',
-    tier1_f1: 'ตัวถังปี๊บคัดเกรด + ถังเผาไหม้เจาะรูมาตรฐาน',
-    tier1_f2: 'ฝาบนและวงรองถังยึดน็อตแข็งแรง 8 จุด',
-    tier1_f3: 'คู่มือการใช้งานและวิธีผลิตถ่านชีวภาพ (Biochar)',
-    tier1_f4: 'รายได้ 30% สมทบทุนผลิตเตาให้ครัวเรือนขาดแคลน',
-
-    tier2_tag: 'สำหรับเวิร์กชอป',
-    tier2_name: 'DIY Community Kit',
-    tier2_price: '฿390',
-    tier2_desc: 'ชุดคิทชิ้นส่วนครบชุด เหมาะสำหรับกิจกรรมโรงเรียน มหาวิทยาลัย หรือองค์กรที่อยากทดลองประกอบเอง',
-    tier2_f1: 'ชิ้นส่วนครบ 3 ส่วนพร้อมน็อตและอุปกรณ์ยึด',
-    tier2_f2: 'คู่มือประกอบ 3 ขั้นตอน + QR โค้ดเปิดโมเดล 3D',
-    tier2_f3: 'กิจกรรมสร้างความตระหนักรู้เรื่องพลังงานสะอาด',
-    tier2_f4: 'รองรับการสั่งทำเป็นกลุ่ม 10 ชุดขึ้นไป',
-
-    tier3_tag: 'CSR / องค์กร',
-    tier3_name: 'Buy 1 Give 1 Sponsor Pack',
-    tier3_price: '฿990',
-    tier3_desc: 'คุณรับเตา BIOBOX 1 เครื่อง และเราส่งมอบอีก 1 เครื่องให้ครัวเรือนเกษตรกรในพื้นที่เสี่ยง PM2.5',
-    tier3_f1: 'รับเตา BIOBOX รุ่นมาตรฐาน 1 เครื่อง',
-    tier3_f2: 'บริจาคอีก 1 เครื่องพร้อมรายงานพิกัดชุมชนที่รับมอบ',
-    tier3_f3: 'ใบรับรองการมีส่วนร่วมลดคาร์บอน (Impact Certificate)',
-    tier3_f4: 'สร้างรายได้โดยตรงให้ช่างชุมชน 2 เท่า',
-
-    btn_select_tier: 'จองสิทธิ์ / สอบถามแพ็กเกจนี้',
-
-    form_title: 'แบบฟอร์มสั่งจองล่วงหน้า / ติดต่อทีมอ้ายมาสี่คน',
-    form_sub: 'สำหรับผู้สนใจสั่งซื้อ องค์กร CSR หรืออาจารย์ที่ต้องการข้อมูลเพิ่มเติม',
-    form_name: 'ชื่อ-นามสกุล / ชื่อองค์กร',
-    form_contact: 'อีเมล หรือ เบอร์โทรศัพท์',
-    form_pkg: 'แพ็กเกจที่สนใจ',
-    form_qty: 'จำนวน (ชุด)',
-    form_msg: 'ข้อความเพิ่มเติม',
-    form_submit: 'ส่งข้อมูลการจอง (Demo)',
-    form_success: 'บันทึกข้อมูลตัวอย่างเรียบร้อยแล้ว! ทีม "อ้ายมาสี่คน" ขอบคุณที่ร่วมสนับสนุนพลังงานสะอาดครับ',
-
-    team_banner_tag: 'CREW // SOCIAL ENTERPRISE UNIT',
-    team_title: 'ทีมผู้จัดทำ — อ้ายมาสี่คน',
-    team_sub: '4 พลังคนรุ่นใหม่ที่รวมตัวกันเปลี่ยนเศษขยะเหล็กและชีวมวลให้เป็นพลังงานสะอาดเพื่อชุมชน',
-    m1_name: 'อ้าย #01',
-    m1_code: 'PROJECT LEAD & STRATEGY',
-    m1_role: 'วางแผนโมเดลธุรกิจ Social Enterprise และการนำเสนอโครงการ',
-    m2_name: 'อ้าย #02',
-    m2_code: 'HARDWARE & THERMAL ENG',
-    m2_role: 'ออกแบบโครงสร้างเตา เจาะรูระบบอากาศ และทดสอบการเผาไหม้',
-    m3_name: 'อ้าย #03',
-    m3_code: 'COMMUNITY & IMPACT',
-    m3_role: 'ประสานงานชุมชน ประเมินผลกระทบ PM2.5 และคำนวณความคุ้มค่า',
-    m4_name: 'อ้าย #04',
-    m4_code: '3D & DIGITAL EXPERIENCE',
-    m4_role: 'พัฒนาเว็บไซต์ 3D Exploded View และออกแบบภาพลักษณ์แบรนด์',
-
-    footer_copy: '© 2026 BIOBOX × อ้ายมาสี่คน LAB — นวัตกรรมเตาเผาชีวมวลอัพไซเคิลเพื่ออากาศสะอาด',
+  "th": {
+    "nav_home": "หน้าแรก",
+    "nav_exploded": "โมเดล 3D",
+    "nav_impact": "ต้นทุนและชุมชน",
+    "nav_order": "ทีมผู้จัดทำ",
+    "cta_explore3d": "สำรวจโมเดล 3D",
+    "cta_present": "โหมดนำเสนอ",
+    "cta_impact": "ลองคิดต้นทุนต่อเตา",
+    "exp_title": "สำรวจเตาแบบ 3D",
+    "exp_sub": "ลากเพื่อหมุน ใช้สองนิ้วเพื่อซูม หรือแตะจุดบนเตาเพื่อดูรายละเอียด",
+    "btn_present_mode": "เริ่มนำเสนอ",
+    "btn_exit_present": "จบการนำเสนอ",
+    "ctrl_render_mode": "มุมมอง",
+    "mode_std": "พื้นผิวโลหะ",
+    "mode_thermal": "ความร้อน",
+    "mode_blueprint": "พิมพ์เขียว",
+    "ctrl_explode": "ระยะแยกชิ้นส่วน",
+    "btn_assembled": "ประกอบ",
+    "btn_exploded": "แยกชิ้น",
+    "btn_cutaway": "ผ่าดูภายใน",
+    "ctrl_flame": "ระดับเปลวไฟ",
+    "flame_off": "ปิดไฟ",
+    "flame_med": "ไฟปกติ",
+    "flame_turbo": "ไฟแรง",
+    "ctrl_sim": "การแสดงผล",
+    "toggle_cutaway": "ภาพตัดขวาง",
+    "toggle_airflow": "ทิศทางอากาศ",
+    "toggle_pins": "จุดบอกชิ้นส่วน",
+    "toggle_rotate": "หมุนอัตโนมัติ",
+    "btn_reset_cam": "คืนมุมกล้อง",
+    "ctrl_assembly": "ลำดับการประกอบ",
+    "step1_btn": "1. แยกชิ้น",
+    "step2_btn": "2. สวมถัง",
+    "step3_btn": "3. จุดไฟ",
+    "inspector_title": "รายละเอียดชิ้นส่วน",
+    "part_outer_name": "ตัวถังปี๊บ",
+    "part_outer_dim": "24 × 24 × 33 ซม.",
+    "part_outer_desc": "ปี๊บสี่เหลี่ยมเป็นโครงเตา ช่องว่างระหว่างปี๊บกับถังกลมเปิดทางให้อากาศไหลขึ้นรอบถัง",
+    "part_inner_name": "ถังกลมเจาะรู",
+    "part_inner_dim": "Ø 19.6 × สูงราว 26 ซม.",
+    "part_inner_desc": "ใส่เศษไม้ในถังนี้แล้วจุดจากด้านบน รูหลายแถวเชื่อมช่องลมรอบถังกับชั้นไม้และบริเวณที่แก๊สติดไฟ",
+    "part_lid_name": "ฝาบน",
+    "part_lid_dim": "ช่องกลม Ø 20 ซม.",
+    "part_lid_desc": "ฝาเจาะช่องกลมตรงกับปากถัง ต้องมีขอบหรือจุดยึดรับน้ำหนักถังและเว้นทางออกให้แก๊สร้อน",
+    "part_intake_name": "ช่องรับอากาศ",
+    "part_intake_dim": "18–20 × 8–10 ซม.",
+    "part_intake_desc": "ช่องล่างเปิดรับอากาศให้ไหลไปใต้ถังและขึ้นตามช่องว่างรอบถัง เชื้อเพลิงอยู่ในถังกลมเหนือช่องนี้",
+    "airflow_legend_cool": "อากาศเข้า",
+    "airflow_legend_hot": "อากาศอุ่นรอบถัง",
+    "airflow_legend_burn": "แก๊สจากไม้และเปลวไฟ",
+    "ps1_k": "1 / 5   ·   อ้ายมาสี่คน",
+    "ps1_t": "เตาปี๊บเพื่อครัวเรือน",
+    "ps1_d": "เราตั้งโจทย์ให้ครอบครัวที่มีกิ่งไม้แห้งได้ลองใช้เชื้อเพลิงใกล้บ้าน โดยเริ่มจากปี๊บที่หาได้ในพื้นที่และให้ช่างชุมชนทำหรือซ่อมชิ้นส่วนได้",
+    "ps2_k": "2 / 5   ·   โครงสร้าง",
+    "ps2_t": "ปี๊บหนึ่งใบ ถังกลมหนึ่งใบ",
+    "ps2_d": "ใส่กิ่งไม้ในถังกลมที่เจาะรูหลายแถว จุดไฟจากด้านบน ส่วนช่องสี่เหลี่ยมหน้าเตาเปิดโล่งไว้รับอากาศ",
+    "ps3_k": "3 / 5   ·   อากาศ",
+    "ps3_t": "รูรอบถังเชื่อมทางลม",
+    "ps3_d": "ลมจากช่องล่างไหลรอบถัง รูระดับไม้อาจจ่ายอากาศให้ชั้นเชื้อเพลิง ส่วนรูเหนือกองไม้เปิดให้อากาศอุ่นเข้าไปผสมกับแก๊สที่ลอยขึ้นมา ภาพนี้แสดงแนวทางการไหลที่คาดไว้",
+    "ps4_k": "4 / 5   ·   ความร้อน",
+    "ps4_t": "แนวไม้สลายตัวเลื่อนลง",
+    "ps4_d": "ตามหลักเตาจุดบน แก๊สจากไม้ลอยขึ้นไปติดไฟใกล้ปากเตา ขณะที่แนวไม้สลายตัวเคลื่อนลง สีแสดงหลักการเท่านั้น ยังไม่มีผลวัดอุณหภูมิของเตานี้",
+    "ps5_k": "5 / 5   ·   อุปกรณ์เสริม",
+    "ps5_t": "ทำเฉพาะชิ้นที่ใช้",
+    "ps5_d": "บ้านที่ต้มน้ำเลือกขารองหม้อ บ้านที่ปิ้งย่างเลือกตะแกรงแยกได้ เป้าหมายคือคุมต้นทุนและมีงานให้ช่างในพื้นที่ ทั้งสองแบบยังต้องทดสอบการรับน้ำหนักและทางระบายแก๊ส",
+    "imp_eyebrow": "กิจการเพื่อสังคม",
+    "imp_h1": "เตาหนึ่งใบ ใช้เงินเท่าไร",
+    "imp_lead": "ลองใช้ราคาที่ร้านในชุมชนเสนอมา วัสดุชิ้นไหนมีอยู่แล้วและช่างตรวจว่าใช้ได้ ให้ใส่ 0 บาท อย่าลืมคิดค่าแรงของคนทำเตาด้วย",
+    "canvas_title": "ชุมชนได้อะไรจากเตาหนึ่งใบ",
+    "canvas_sub": "แนวทางกิจการเพื่อสังคมที่กลุ่มอ้ายมาสี่คนอยากทดลองร่วมกับครัวเรือนและช่างในพื้นที่",
+    "c1_t": "เริ่มจากครัวเรือน",
+    "c1_d": "คุยกับบ้านที่มีลานกลางแจ้งและมีกิ่งไม้แห้งเหลือจากสวน ถามว่าทำอาหารอะไรบ่อยและจ่ายค่าเชื้อเพลิงต่อมื้อเท่าไร",
+    "c2_t": "ใช้ของที่หาได้",
+    "c2_d": "หาปี๊บที่รู้ประวัติ ให้ช่างตรวจสภาพและสารเคลือบ ใช้รูปทรงที่มีอยู่เพื่อลดงานขึ้นโครง แล้วคิดราคาชิ้นส่วนแยกกัน",
+    "c3_t": "จ่ายค่าแรงให้ช่าง",
+    "c3_d": "แนวทางรายได้คือรับประกอบเตาและซ่อมรายชิ้น แยกค่าแรงออกจากค่าวัสดุให้ตรวจได้ เงินส่วนเกินที่กลุ่มตกลงกันอาจช่วยสมทบค่าซ่อมให้ครัวเรือนที่มีงบจำกัด",
+    "c4_t": "วัดก่อนสรุปผล",
+    "c4_d": "เทียบเวลาต้มน้ำปริมาณเท่ากัน ชั่งเชื้อเพลิง และจดค่าใช้จ่ายต่อครั้งเทียบกับเตาเดิม ส่วนฝุ่นและแก๊สต้องใช้เครื่องวัดก่อนสรุปผล",
+    "ord_eyebrow": "ทีมโครงงานกิจการเพื่อสังคม",
+    "ord_h1": "กลุ่มอ้ายมาสี่คน",
+    "ord_lead": "เราอยากให้เตาที่ทำจากปี๊บเป็นทางเลือกสำหรับบ้านที่มีเศษไม้แห้ง และอยากให้ช่างในชุมชนมีรายได้ทั้งจากการทำเตาและการซ่อม",
+    "team_banner_tag": "โครงงาน BIOBOX",
+    "team_title": "สี่หน้าที่ในทีมเดียว",
+    "team_sub": "งานของกลุ่มครอบคลุมการออกแบบ การคุยกับผู้ใช้ การคิดต้นทุน และการนำเสนอแบบจำลอง",
+    "m1_name": "วางแผนโครงงาน",
+    "m1_role": "จัดแผนกิจการเพื่อสังคมและประสานงานนำเสนอ",
+    "m2_name": "ออกแบบเตา",
+    "m2_role": "วางแบบถังเจาะรูและวางแผนทดสอบทางลมกับการรับน้ำหนัก",
+    "m3_name": "ศึกษาชุมชน",
+    "m3_role": "สอบถามความต้องการของครัวเรือน รวบรวมราคาวัสดุและค่าแรงช่าง",
+    "m4_name": "สื่อดิจิทัล",
+    "m4_role": "ทำภาพตัดขวางและโมเดล 3D สำหรับอธิบายหลักการทำงานของเตา",
+    "footer_copy": "โครงงานกิจการเพื่อสังคม โดยกลุ่มอ้ายมาสี่คน",
+    "nav_operation": "หลักการทำงาน",
+    "cta_team": "รู้จักทีมผู้จัดทำ",
+    "menu": "เมนูหลัก",
+    "language": "เลือกภาษา",
+    "close": "ปิด",
+    "home_spec_tag": "โครงงานกิจการเพื่อสังคม",
+    "headline_first": "เตาปี๊บ",
+    "headline_second": "ชีวมวล",
+    "home_lead": "เริ่มจากปี๊บหนึ่งใบ ใช้กิ่งไม้แห้งเป็นเชื้อเพลิง",
+    "home_lead_end": "ออกแบบให้ทำง่าย ซ่อมได้ในชุมชน",
+    "see_inside": "ดูภาพ X-Ray",
+    "see_outside": "ดูภายนอก",
+    "forest_alt": "ภาพจำลองเตาปี๊บจุดไฟด้านบนในลานบ้านกลางแจ้ง",
+    "forest_x_alt": "ภาพผ่าเตาปี๊บให้เห็นถังกลมเจาะรูหลายแถว มีไม้ด้านล่าง ถ่านด้านบน และช่องลมโล่งใต้ถัง",
+    "cutaway_alt": "ภาพตัดขวางแสดงถังเผาไหม้ด้านใน",
+    "stove_alt": "ภาพภายนอกของเตาเผาชีวมวล",
+    "slider_label": "เลื่อนเปรียบเทียบตัวถังกับภาพตัดขวาง",
+    "outside": "ภายนอก",
+    "inside": "ภาพตัดขวาง",
+    "principle": "หลักการทำงาน",
+    "inside_title": "ทำไมถังกลมต้องเจาะรู",
+    "inside_intro": "กิ่งไม้แห้งคือชีวมวลที่เราใช้เป็นเชื้อเพลิง ลองลากเส้นกลางภาพดูรูหลายแถวรอบถังกลม แต่ละแถวเชื่อมช่องลมระหว่างผนังเข้ากับห้องเผาไหม้ที่ระดับต่างกัน",
+    "step_air": "ใส่ไม้ในถังกลม จุดไฟด้านบน",
+    "step_air_desc": "เมื่อแก๊สร้อนลอยออกทางปากเตา อากาศภายนอกจะไหลเข้าช่องสี่เหลี่ยมด้านล่าง ผ่านรอบถังกลมและเข้าสู่ชั้นไม้ทางรูที่อยู่ระดับเชื้อเพลิงได้",
+    "step_heat": "ไม้ร้อนแล้วปล่อยแก๊สอะไร",
+    "step_heat_desc": "ความร้อนทำให้ไม้สลายตัวและเหลือถ่าน ในบริเวณที่ออกซิเจนจำกัดอาจเกิดแก๊สเชื้อเพลิง เช่น คาร์บอนมอนอกไซด์และไฮโดรเจน แก๊สร้อนลอยขึ้นเหนือกองไม้",
+    "step_burn": "รูเหนือกองไม้ช่วยให้แก๊สติดไฟ",
+    "step_burn_desc": "อากาศที่ไหลชิดผนังร้อนจะอุ่นขึ้น เมื่อผ่านรูเหนือกองไม้ไปผสมกับแก๊สในสัดส่วนที่เหมาะและร้อนพอ แก๊สจะติดไฟใกล้ปากเตา ขารองหม้อจึงต้องเหลือทางให้แก๊สร้อนไหลออก",
+    "air_cta": "เปิดดูทางลมในโมเดล 3D",
+    "plan_tag": "โครงสร้างและขนาด",
+    "plan_title": "ฝา ถังกลม และปี๊บ",
+    "plan_copy": "ขนาดอ้างอิงจากแบบของกลุ่ม ถังกลมเจาะรูรอบผนังหลายแถว ส่วนตะแกรงรองเชื้อเพลิงด้านใน ขารองหม้อ และตะแกรงย่างเป็นแนวคิดที่ต้องลองกับชิ้นงานจริง",
+    "download": "ดาวน์โหลดภาพแยกชิ้นส่วน",
+    "enlarge": "ขยายภาพแยกชิ้นส่วนเตา",
+    "why_title": "ทำไมต้องเป็นปี๊บ",
+    "why_desc": "บางบ้านมีกิ่งไม้เหลือจากการตัดแต่งสวน แต่ยังต้องซื้อเชื้อเพลิงมาทำกับข้าว เราเลยเริ่มจากปี๊บที่ขึ้นรูปมาแล้ว ซ้อนถังกลมไว้ข้างใน ช่างในพื้นที่จึงมีโครงเตาให้เริ่มงานได้เลย",
+    "prev": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "thermal_label": "ภาพจำลองความร้อน",
+    "cool": "เย็น",
+    "hot": "ร้อน",
+    "open": "เปลวไฟ",
+    "grill": "ปิ้งย่าง",
+    "boil": "ต้มน้ำ",
+    "open_small": "หัวเตาแบบเปิด",
+    "grill_small": "ตะแกรงสเตนเลส",
+    "boil_small": "วงรองภาชนะ",
+    "choose_top": "เลือกหัวเตา",
+    "grill_lead": "เพิ่มตะแกรงยกขาสำหรับย่างข้าวโพด",
+    "grill_end": "ใช้เตาใบเดิม ถอดเก็บตะแกรงเมื่อเตาเย็น",
+    "boil_lead": "วางกาน้ำบนขารองสามจุด",
+    "boil_end": "เว้นช่องใต้กาน้ำให้แก๊สร้อนไหลออกด้านข้าง",
+    "open_desc": "ฝาช่องกลมเปิดให้เห็นห้องเผาไหม้และเปลวไฟ",
+    "grill_desc": "ตะแกรงกลมถอดได้ มีขารองยกผิวย่างขึ้นเหนือปากเตา",
+    "boil_desc": "วงแหวนพร้อมขารองสามจุดสำหรับวางกาน้ำหรือหม้อ",
+    "grill_alt": "ภาพแนวคิดตะแกรงยกขาสำหรับย่างข้าวโพดบนเตาปี๊บ",
+    "boil_alt": "ภาพจำลองเตา BIOBOX พร้อมวงรองและกาน้ำ",
+    "part_grill_name": "ตะแกรงปิ้งย่าง",
+    "part_grill_dim": "อุปกรณ์เสริมแบบถอดได้",
+    "part_grill_desc": "ซี่สเตนเลสวางขนานกันเหนือช่องไฟ ขารองยกตะแกรงให้พ้นขอบฝาเตา",
+    "part_boil_name": "วงรองภาชนะ",
+    "part_boil_dim": "ขารอง 3 จุด",
+    "part_boil_desc": "วงรองยกก้นภาชนะให้มีช่องว่างเหนือเปลวไฟ แก๊สร้อนจึงไหลออกทางด้านข้างได้",
+    "why_extra": "เราแยกตะแกรงย่างกับขารองหม้อออกจากตัวเตา แต่ละบ้านจึงเลือกทำเฉพาะชิ้นที่ใช้ และเปลี่ยนเฉพาะชิ้นที่สึกได้",
+    "why_tag": "โจทย์ของชุมชน",
+    "size_note": "หากปากถังเสมอฝา จะเหลือใต้ถังราว 7 ซม. ขณะที่แบบให้ช่องลมสูง 8–10 ซม. จึงต้องตรวจระยะซ้อนและจุดยึดก่อนตัดจริง",
+    "diagram_title": "ไฟเริ่มข้างบน แล้วเกิดอะไรขึ้น",
+    "diagram_tag": "แบบจำลองเตาจุดบน ลมไหลขึ้น",
+    "diagram_explain": "ในเตาแบบจุดบนและลมไหลขึ้น (TLUD) แนวที่ไม้กำลังสลายตัวค่อย ๆ เลื่อนลง เหนือแนวนี้เป็นถ่าน ด้านล่างยังเป็นไม้ ส่วนแก๊สจากไม้เคลื่อนขึ้นไปหาอากาศที่ปากเตา",
+    "diagram_limit": "ภาพนี้อธิบายหลักการ การไหลผ่านรูแต่ละแถวขึ้นกับแรงดึงอากาศ ระดับไม้ และช่องว่างระหว่างชิ้นไม้ ยังไม่มีผลวัดยืนยันการไหลในเตาใบนี้",
+    "diagram_alt": "ภาพตัดขวางเตาปี๊บ ลมเข้าทางฐานและรูข้างถัง แก๊สไม้ลอยขึ้น ส่วนแนวไม้สลายตัวเคลื่อนลง",
+    "key_air": "ลมเข้า",
+    "key_gas": "แก๊สจากไม้",
+    "key_front": "แนวไม้สลายตัว",
+    "key_wood": "ไม้แห้ง",
+    "key_char": "ถ่าน",
+    "start_burn": "เริ่มจุด",
+    "late_burn": "ช่วงท้าย",
+    "sim_label": "เลื่อนดูช่วงการเผาไหม้",
+    "play": "เล่นภาพจำลอง",
+    "pause": "หยุดภาพจำลอง",
+    "refs": "อ่านแหล่งอ้างอิง",
+    "safe_title": "ก่อนนำไปใช้จริง",
+    "safe_desc": "ทดลองเฉพาะกลางแจ้ง ห่างจากบ้าน เต็นท์ และวัสดุติดไฟ ควันไม้มีคาร์บอนมอนอกไซด์ที่มองไม่เห็นและไม่มีกลิ่น ให้ช่างตรวจโลหะ สารเคลือบ ขอบคม และความมั่นคงของขารอง หลีกเลี่ยงภาชนะที่เคยใส่สารเคมี เชื้อเพลิง หรือไม่ทราบประวัติ",
+    "concept_note": "ภาพจำลองเพื่ออธิบายโครงงาน",
+    "cost_title": "ต้นทุนต่อใบ",
+    "cost_note": "หน่วยเป็นบาท ตัวเลขเริ่มต้นเป็นตัวอย่างสำหรับลองคำนวณ ยังไม่มีราคาขายหรือใบเสนอราคาจริง",
+    "tin": "ปี๊บโลหะพร้อมฝา",
+    "drum": "ถังกลมทนความร้อน",
+    "fittings": "ตะแกรงรองไม้และตัวยึด",
+    "labor": "ค่าแรงช่างต่อใบ",
+    "misc": "ค่าใช้จ่ายอื่นต่อใบ",
+    "addons": "อุปกรณ์เสริมที่เลือก",
+    "grill_cost": "ตะแกรงปิ้งย่าง",
+    "pot_cost": "ขารองหม้อ",
+    "quantity": "จำนวนเตา",
+    "cost_base": "ตัวเตาและค่าแรง",
+    "cost_total": "รวมต่อใบ",
+    "cost_all": "งบรวมทั้งกลุ่ม",
+    "labor_total": "ค่าแรงช่างรวมในงบ",
+    "reset_cost": "คืนค่าตัวอย่าง",
+    "cost_error": "กรุณากรอกจำนวนเงินตั้งแต่ 0 ถึง 99,999 บาท และจำนวนเตา 1–500 ใบ",
+    "cost_print": "พิมพ์ใบต้นทุน",
+    "cost_rule": "รวมค่าวัสดุ ค่าแรง ค่าใช้จ่ายอื่น และอุปกรณ์ที่เลือก แล้วคูณด้วยจำนวนเตา"
   },
-
-  en: {
-    nav_home: 'Home',
-    nav_exploded: '3D Exploded Studio',
-    nav_impact: 'Social Enterprise',
-    nav_order: 'Packages & Team',
-    cta_explore3d: 'Launch 3D Exploded Studio',
-    cta_present: 'Live Presentation Mode',
-    cta_impact: 'Social Impact Model',
-
-    home_spec_tag: 'HARDWARE LAUNCH // BY AI MA SI KHON LAB',
-    home_h1: 'Upcycled Biomass Stove. Jet-Clean Flame. Zero Haze.',
-    home_lead:
-      'A Social Enterprise hardware innovation by "อ้ายมาสี่คน" (Ai Ma Si Khon) — transforming discarded square biscuit tins and perforated paint cans into a dual-wall gasifier stove that cuts PM2.5 smoke by over 80%.',
-    home_hint_3d: 'Drag to orbit 360° • Slide to explode hardware',
-    home_stat1_val: '82%',
-    home_stat1_lbl: 'Smoke & PM2.5 reduction via secondary wood-gas burn',
-    home_stat2_val: '720°C',
-    home_stat2_lbl: 'Peak combustion core temperature for rapid boiling',
-    home_stat3_val: '฿290',
-    home_stat3_lbl: 'Unit fabrication cost using locally upcycled tins',
-    home_stat4_val: '60%',
-    home_stat4_lbl: 'Household fuel savings vs. LPG gas and charcoal',
-
-    story_tag: 'INTERACTIVE ARCHITECTURE // SCROLL TO EXPLODE',
-    story_title: '3 Modular Parts Turning Scrap Steel into Clean Energy',
-    story_sub: 'Scroll down or click each chapter to watch the 3D stove transform across engineering modes.',
-    st1_t: 'Rugged Upcycled Shell (Assembled)',
-    st1_d: '24×24×35 cm upcycled steel tin acts as a windproof outer jacket with an 8-bolt top support ring for heavy cookware.',
-    st2_t: '3-Part Modular Breakdown (Exploded View)',
-    st2_d: 'Outer tin body, Ø 18–20 cm perforated combustion cylinder, and bolted top collar—easy to clean and repair locally.',
-    st3_t: 'Dual-Wall Secondary Air (Cutaway & Airflow)',
-    st3_d: 'Cool primary air enters the base, preheats inside the dual wall, and jets through side perforations to incinerate smoke.',
-    st4_t: '720°C Combustion Core (Thermal Vision)',
-    st4_d: 'Intense thermal concentration at the inner core & nozzle delivers fast cooking while insulating the outer shell.',
-
-    cmp_tag: 'LIVE SIMULATION // PM2.5 BENCHMARK',
-    cmp_title: 'Drag to Compare: Open Field Burning vs. BIOBOX',
-    cmp_sub: 'Slide the divider left and right to compare real-time smoke density and PM2.5 sensor readings.',
-    cmp_left_title: 'OPEN FIELD BURNING',
-    cmp_left_sub: 'Dense toxic smoke • Hazardous PM2.5 levels',
-    cmp_right_title: 'BIOBOX SECONDARY GASIFIER',
-    cmp_right_sub: 'Clean secondary burn • 80%+ less PM2.5',
-
-    home_problem_title: 'Why "อ้ายมาสี่คน" Built This Stove',
-    home_problem_sub: '3 real community challenges our Social Enterprise directly solves',
-    prob1_title: 'Seasonal PM2.5 from Open Burning',
-    prob1_desc: 'Dry branches, corn cobs, and agri-waste are routinely burned outdoors, choking rural communities with hazardous haze.',
-    prob2_title: 'Rising Household Cooking Fuel Costs',
-    prob2_desc: 'Farming families face escalating LPG and charcoal bills despite having abundant free biomass around their homes.',
-    prob3_title: 'Discarded Metal Packaging Waste',
-    prob3_desc: 'Durable steel biscuit tins and paint cans are discarded daily when they can be upcycled into high-efficiency stoves.',
-
-    home_cta_title: 'Ready for the Classroom Pitch?',
-    home_cta_desc: 'Open the 3D Exploded Studio and hit Presentation Mode (← → arrow keys) to glide across 5 cinematic 3D engineering slides.',
-
-    exp_title: '3D Exploded Studio — AI MA SI KHON LAB',
-    exp_sub: 'Orbit 360°, switch Thermal / Blueprint X-Ray modes, push Turbo Flame, or launch Classroom Presentation Mode.',
-    btn_present_mode: 'Presentation Mode (P)',
-    btn_exit_present: 'Exit Presentation (ESC)',
-    ctrl_render_mode: 'Render Vision Mode',
-    mode_std: 'Metallic',
-    mode_thermal: 'Thermal 720°C',
-    mode_blueprint: 'Blueprint X-Ray',
-    ctrl_explode: 'Explode Separation',
-    btn_assembled: 'Assembled',
-    btn_exploded: 'Exploded',
-    btn_cutaway: 'Cutaway',
-    ctrl_flame: 'Flame Throttle',
-    flame_off: 'Off',
-    flame_med: 'Normal',
-    flame_turbo: 'Turbo Jet',
-    ctrl_sim: 'Simulation & 3D Callout Pins',
-    toggle_cutaway: 'Cutaway Cross-Section',
-    toggle_airflow: 'Airflow Streamlines',
-    toggle_pins: '3D Floating Callout Pins',
-    toggle_rotate: 'Auto-Rotate',
-    btn_reset_cam: 'Reset Cam',
-    ctrl_assembly: '3-Step Assembly Animation',
-    step1_btn: '1. Separate',
-    step2_btn: '2. Drop-In',
-    step3_btn: '3. Ignite',
-
-    inspector_title: 'Engineering Spec (Click 3D Pins or Parts)',
-    part_outer_name: '1. Outer Rectangular Tin Shell',
-    part_outer_dim: 'SPEC: 24 × 24 × 35 cm • Upcycled Tin Steel',
-    part_outer_desc:
-      'Structural shell and wind shield made from an upcycled square tin can. Forms the dual-wall air preheating channel.',
-    part_inner_name: '2. Perforated Gasifier Cylinder',
-    part_inner_dim: 'SPEC: Ø 18–20 cm • H 20–22 cm • Drilled Air Holes',
-    part_inner_desc:
-      'Heart of the stove. Drilled side perforations and bottom grate inject preheated oxygen into wood gas for a clean jet flame.',
-    part_lid_name: '3. Top Lid + 8-Bolt Support Ring',
-    part_lid_dim: 'SPEC: Heat-Blued Steel • Fixed 8-Bolt Flange',
-    part_lid_desc:
-      'Heavy-duty top plate with an integrated support collar that suspends the combustion core and focuses heat under cookware.',
-    part_intake_name: '4. Bottom Fuel & Primary Air Intake',
-    part_intake_dim: 'SPEC: Lower Front Cutout • Primary Air Intake',
-    part_intake_desc:
-      'Feeds cool primary air beneath the grate to sustain pyrolysis while providing easy ash removal access.',
-
-    airflow_legend_cool: 'Cool Primary Air Intake (Bottom)',
-    airflow_legend_hot: 'Preheated Air Rising in Dual Wall',
-    airflow_legend_burn: 'Clean Secondary Wood-Gas Ignition',
-
-    ps1_k: 'SLIDE 01 / 05 — HARDWARE OVERVIEW • AI MA SI KHON LAB',
-    ps1_t: 'BIOBOX: Upcycled Clean-Burn Biomass Gasifier',
-    ps1_d: '100% upcycled steel structure costing just ฿290 to build while cutting household smoke and PM2.5 by over 80%.',
-    ps2_k: 'SLIDE 02 / 05 — EXPLODED ARCHITECTURE',
-    ps2_t: '3-Part Modular Design Built for Local Repair',
-    ps2_d: 'Separates cleanly into outer tin shell (24×24×35 cm), perforated combustion cylinder (Ø 18–20 cm), and 8-bolt top collar.',
-    ps3_k: 'SLIDE 03 / 05 — SECONDARY AIR GASIFICATION',
-    ps3_t: 'Cutaway View: Dual-Wall Preheated Airflow',
-    ps3_d: 'Cool air enters below, rises and preheats between the double walls, then jets inward to burn wood smoke cleanly.',
-    ps4_k: 'SLIDE 04 / 05 — THERMAL VISION ANALYSIS',
-    ps4_t: 'Thermal Vision: 720°C High-Efficiency Core',
-    ps4_d: 'Concentrated core heat delivers rapid cooking performance and up to 60% fuel savings over traditional methods.',
-    ps5_k: 'SLIDE 05 / 05 — CAD BLUEPRINT & SOCIAL IMPACT',
-    ps5_t: 'Open Blueprint Empowering Community Artisans',
-    ps5_d: 'Simple, replicable hardware engineered by "อ้ายมาสี่คน" so local metalworkers can fabricate stoves and earn income.',
-
-    imp_eyebrow: 'SOCIAL ENTERPRISE MODEL // AI MA SI KHON',
-    imp_h1: 'Turning Waste into Clean Energy & Community Livelihoods',
-    imp_lead:
-      'BIOBOX by "อ้ายมาสี่คน" operates as a Circular Social Enterprise—training local artisans to build upcycled stoves, slashing PM2.5 haze, and lowering household cooking costs.',
-    calc_title: 'Interactive Savings & Carbon Impact Calculator',
-    calc_sub: 'Adjust daily cooking hours and community scale to estimate annual savings and CO₂ avoided.',
-    calc_hours_lbl: 'Average Daily Cooking Time',
-    calc_households_lbl: 'Participating Community Households',
-    calc_unit_hr: 'hrs/day',
-    calc_unit_hh: 'households',
-    calc_save_money: 'Annual Fuel Cost Saved',
-    calc_reduce_co2: 'Estimated CO₂e Avoided / Year',
-    calc_upcycle_cans: 'Metal Cans Upcycled',
-    calc_smoke_drop: 'PM2.5 Smoke Reduction',
-    calc_cans_unit: 'cans',
-    calc_kg_unit: 'kg CO₂e',
-
-    canvas_title: 'Social Business Model Canvas',
-    canvas_sub: 'Core social enterprise architecture prepared for classroom pitch',
-    c1_t: 'Value Proposition',
-    c1_d: 'Ultra-affordable biomass stove cutting smoke by 82%, fueled by free agri-waste, and built from 100% upcycled metal tins.',
-    c2_t: 'Target Segments & Beneficiaries',
-    c2_d: 'Rural farming households, eco-campers, and corporate CSR programs tackling seasonal PM2.5.',
-    c3_t: 'Revenue Streams',
-    c3_d: 'Direct stove sales • DIY STEM workshop kits • Corporate Buy-1-Give-1 community sponsorships.',
-    c4_t: 'Social & Environmental Impact',
-    c4_d: 'Creates supplemental income for local artisans, reduces smoke-related illness, and stops open-field burning.',
-
-    sdg_title: 'Aligned with UN Sustainable Development Goals',
-    sdg7_t: 'SDG 7: Affordable & Clean Energy',
-    sdg7_d: 'Delivers clean gasification cooking technology at a price low-income households can afford.',
-    sdg11_t: 'SDG 11: Sustainable Cities & Communities',
-    sdg11_d: 'Reduces PM2.5 haze and improves air quality across farming communities.',
-    sdg12_t: 'SDG 12: Responsible Consumption & Production',
-    sdg12_d: 'Upcycles discarded biscuit tins and paint cans into durable, repairable hardware.',
-    sdg13_t: 'SDG 13: Climate Action',
-    sdg13_d: 'Displaces fossil cooking fuels and converts agricultural waste into carbon-sequestering biochar.',
-
-    ord_eyebrow: 'PACKAGES & TEAM // AI MA SI KHON',
-    ord_h1: 'Product Packages & "อ้ายมาสี่คน" Crew',
-    ord_lead:
-      'Support our Social Enterprise with a ready-to-use stove, a hands-on DIY kit, or a Buy-1-Give-1 sponsorship.',
-
-    tier1_tag: 'Most Popular',
-    tier1_name: 'BIOBOX Ready-to-Use',
-    tier1_price: '฿590',
-    tier1_desc: 'Fully assembled biomass gasifier stove handcrafted by trained community artisans.',
-    tier1_f1: 'Grade-selected upcycled tin body + perforated chamber',
-    tier1_f2: 'Heavy-duty top lid & 8-bolt support collar',
-    tier1_f3: 'User guide + biochar harvesting instructions',
-    tier1_f4: '30% of proceeds fund stoves for underserved households',
-
-    tier2_tag: 'For Workshops',
-    tier2_name: 'DIY Community Kit',
-    tier2_price: '฿390',
-    tier2_desc: 'Complete modular kit ideal for school STEM labs, university classes, and workshops.',
-    tier2_f1: 'All 3 core metal components + bolts & hardware',
-    tier2_f2: '3-step printed guide + QR link to 3D Exploded View',
-    tier2_f3: 'Hands-on clean energy & circular design activity',
-    tier2_f4: 'Group discounts available for 10+ kits',
-
-    tier3_tag: 'CSR / Sponsor',
-    tier3_name: 'Buy 1 Give 1 Sponsor Pack',
-    tier3_price: '฿990',
-    tier3_desc: 'Receive one BIOBOX stove while sponsoring one for a farming family in a PM2.5-affected region.',
-    tier3_f1: '1 standard BIOBOX stove delivered to you',
-    tier3_f2: '1 stove donated with community delivery report',
-    tier3_f3: 'Official Carbon & Social Impact Certificate',
-    tier3_f4: 'Doubles direct fabrication income for community artisans',
-
-    btn_select_tier: 'Pre-order / Inquire',
-
-    form_title: 'Pre-order & Contact "อ้ายมาสี่คน"',
-    form_sub: 'For early adopters, CSR partners, or faculty reviewers',
-    form_name: 'Full Name / Organization',
-    form_contact: 'Email or Phone Number',
-    form_pkg: 'Selected Package',
-    form_qty: 'Quantity',
-    form_msg: 'Additional Notes',
-    form_submit: 'Submit Pre-order (Demo)',
-    form_success: 'Demo inquiry recorded! Thank you from "อ้ายมาสี่คน" for supporting clean biomass energy.',
-
-    team_banner_tag: 'CREW // SOCIAL ENTERPRISE UNIT',
-    team_title: 'The Crew — อ้ายมาสี่คน (Ai Ma Si Khon)',
-    team_sub: '4 builders turning scrap steel and agricultural waste into clean community energy.',
-    m1_name: 'Ai #01',
-    m1_code: 'PROJECT LEAD & STRATEGY',
-    m1_role: 'Social Enterprise Business Model & Pitch Strategy',
-    m2_name: 'Ai #02',
-    m2_code: 'HARDWARE & THERMAL ENG',
-    m2_role: 'Stove Fabrication, Airflow Drilling & Burn Testing',
-    m3_name: 'Ai #03',
-    m3_code: 'COMMUNITY & IMPACT',
-    m3_role: 'Community Outreach, PM2.5 & Economic Assessment',
-    m4_name: 'Ai #04',
-    m4_code: '3D & DIGITAL EXPERIENCE',
-    m4_role: '3D Exploded View Web Platform & Visual Identity',
-
-    footer_copy: '© 2026 BIOBOX × อ้ายมาสี่คน LAB — Upcycled Clean Biomass Innovation',
-  },
+  "en": {
+    "nav_home": "Home",
+    "nav_exploded": "3D model",
+    "nav_impact": "Community costs",
+    "nav_order": "Our team",
+    "cta_explore3d": "Explore in 3D",
+    "cta_present": "Present",
+    "cta_impact": "Estimate the cost",
+    "exp_title": "Explore the 3D stove",
+    "exp_sub": "Drag to rotate, pinch to zoom or select a part for details.",
+    "btn_present_mode": "Start presentation",
+    "btn_exit_present": "Exit",
+    "ctrl_render_mode": "View",
+    "mode_std": "Metal",
+    "mode_thermal": "Thermal",
+    "mode_blueprint": "Blueprint",
+    "ctrl_explode": "Part separation",
+    "btn_assembled": "Assembled",
+    "btn_exploded": "Exploded",
+    "btn_cutaway": "Cutaway",
+    "ctrl_flame": "Flame level",
+    "flame_off": "Off",
+    "flame_med": "Medium",
+    "flame_turbo": "High",
+    "ctrl_sim": "Options",
+    "toggle_cutaway": "Cutaway",
+    "toggle_airflow": "Airflow",
+    "toggle_pins": "Part markers",
+    "toggle_rotate": "Auto-rotate",
+    "btn_reset_cam": "Reset view",
+    "ctrl_assembly": "Assembly",
+    "step1_btn": "1. Separate",
+    "step2_btn": "2. Drop-In",
+    "step3_btn": "3. Ignite",
+    "inspector_title": "Part details",
+    "part_outer_name": "Outer tin",
+    "part_outer_dim": "24 × 24 × 33 cm",
+    "part_outer_desc": "The square tin forms the shell. A gap around the round chamber carries air upwards.",
+    "part_inner_name": "Perforated drum",
+    "part_inner_dim": "Ø 19.6 × ~26 cm",
+    "part_inner_desc": "Fuel goes in this drum and is lit at the top. Rows of holes connect the air gap to both the fuel bed and the space where wood gas burns.",
+    "part_lid_name": "Top plate",
+    "part_lid_dim": "Opening Ø 20 cm",
+    "part_lid_desc": "The lid opening aligns with the drum. A flange or fasteners must support the load and leave an outlet for hot gases.",
+    "part_intake_name": "Air intake",
+    "part_intake_dim": "18–20 × 8–10 cm",
+    "part_intake_desc": "This opening admits air under and around the drum. It stays clear, with the fuel in the drum above it.",
+    "airflow_legend_cool": "Incoming air",
+    "airflow_legend_hot": "Air warming around drum",
+    "airflow_legend_burn": "Wood gas and flame",
+    "ps1_k": "1 / 5   ·   Ai Ma Si Khon",
+    "ps1_t": "A tin stove for households",
+    "ps1_d": "We want families with dry garden trimmings to have another way to cook. We start with a local tin and parts a community workshop could make or repair.",
+    "ps2_k": "2 / 5   ·   Structure",
+    "ps2_t": "One tin and a drum",
+    "ps2_d": "Fuel sits inside the drum with multiple rows of holes and is lit at the top. The rectangular front inlet stays clear for air.",
+    "ps3_k": "3 / 5   ·   Airflow",
+    "ps3_t": "How the holes connect the air paths",
+    "ps3_d": "Air rises around the drum. Lower holes can feed the wood bed, while holes above it can admit warm air to mix with rising wood gas. These are proposed flow paths.",
+    "ps4_k": "4 / 5   ·   Heat",
+    "ps4_t": "The reaction zone moves down",
+    "ps4_d": "In the top-lit model, gases rise and burn near the rim as the reaction zone moves down. The colours are illustrative. We have no measured temperatures for this stove.",
+    "ps5_k": "5 / 5   ·   Accessories",
+    "ps5_t": "Make only what you need",
+    "ps5_d": "Families can choose a kettle stand or grill. The goal is to keep costs accessible and pay local makers. Both designs still need load and exhaust clearance tests.",
+    "imp_eyebrow": "Social enterprise",
+    "imp_h1": "What would one stove cost?",
+    "imp_lead": "Enter quotes from local suppliers. Use zero for suitable materials already on hand, after checking them with a maker. Include a fair labour cost.",
+    "canvas_title": "What stays in the community?",
+    "canvas_sub": "A proposed pilot with households and local makers, developed by the project team.",
+    "c1_t": "Start with households",
+    "c1_d": "Ask households with outdoor cooking space and dry trimmings what they cook and what they spend on fuel per meal.",
+    "c2_t": "Source parts nearby",
+    "c2_d": "Find a tin with a known history. Check its condition and coatings, keep its existing shape to save fabrication work, and price each part separately.",
+    "c3_t": "Pay local makers",
+    "c3_d": "The proposed income comes from assembly and individual repairs. Show labour separately. A share of any surplus could subsidise repairs for low-budget households.",
+    "c4_t": "Measure the outcome",
+    "c4_d": "Compare equal water loads, fuel mass, time and cost with the existing stove. Smoke appearance alone cannot establish particulate or carbon monoxide emissions.",
+    "ord_eyebrow": "Social enterprise team",
+    "ord_h1": "Ai Ma Si Khon",
+    "ord_lead": "We want a simple stove to give households another use for dry wood trimmings and to create paid work for local makers.",
+    "team_banner_tag": "The BIOBOX project",
+    "team_title": "Four roles, one project",
+    "team_sub": "The project brings together design, conversations with users, costing and visual communication.",
+    "m1_name": "Project planning",
+    "m1_role": "Plan the social enterprise and coordinate the presentation.",
+    "m2_name": "Stove design",
+    "m2_role": "Design the perforated drum and plan airflow and load tests.",
+    "m3_name": "Community research",
+    "m3_role": "Interview households and collect local material and labour quotes.",
+    "m4_name": "Digital design",
+    "m4_role": "Build cutaways and a 3D model to explain the stove.",
+    "footer_copy": "A social enterprise project by Ai Ma Si Khon",
+    "nav_operation": "How it works",
+    "cta_team": "Meet the team",
+    "menu": "Menu",
+    "language": "Language",
+    "close": "Close",
+    "home_spec_tag": "A social enterprise project",
+    "headline_first": "Biomass",
+    "headline_second": "stove",
+    "home_lead": "A simple tin stove fuelled by dry twigs.",
+    "home_lead_end": "Designed to be built and repaired locally.",
+    "see_inside": "X-Ray view",
+    "see_outside": "Exterior view",
+    "forest_alt": "Concept of a top-lit tin stove in an open yard",
+    "forest_x_alt": "Cutaway with a perforated drum, fresh wood under char and an empty air inlet below",
+    "cutaway_alt": "Cutaway of the combustion chamber",
+    "stove_alt": "The metal exterior of the biomass stove",
+    "slider_label": "Slide to compare the exterior and the cutaway",
+    "outside": "Exterior",
+    "inside": "Cutaway",
+    "principle": "How it works",
+    "inside_title": "Why all the holes?",
+    "inside_intro": "Dry branches are the biomass that fuels this stove. Drag across the image to see how rows of holes connect the air gap to different levels of the inner drum.",
+    "step_air": "Wood in the drum, ignition at the top",
+    "step_air_desc": "As hot gases rise out of the stove, fresh air is drawn through the rectangular inlet. It can move around the drum and through holes at the level of the fuel.",
+    "step_heat": "What does hot wood release?",
+    "step_heat_desc": "Heated wood decomposes, leaving char. With limited oxygen, combustible gases such as carbon monoxide and hydrogen can form. Hot gases rise above the wood.",
+    "step_burn": "How air above the wood feeds a flame",
+    "step_burn_desc": "Air warms as it passes the hot wall. Above the fuel it can mix with wood gas through the upper holes. With enough heat and a suitable mixture, this gas burns near the rim. The pot stand must leave room for exhaust.",
+    "air_cta": "Follow the air in 3D",
+    "plan_tag": "Construction and dimensions",
+    "plan_title": "Lid, drum and tin",
+    "plan_copy": "Dimensions come from the group’s drawing, including the drum with rows of holes. The proposed fuel grate, pot stand and grill still need to be tried on a physical prototype.",
+    "download": "Download exploded view",
+    "enlarge": "Enlarge the exploded view",
+    "why_title": "Why a tin?",
+    "why_desc": "Some families prune branches in their gardens and still pay for cooking fuel. A ready-shaped tin and a round insert give local makers a starting point for a stove that uses dry trimmings.",
+    "prev": "Previous",
+    "next": "Next",
+    "thermal_label": "Illustrative heat map",
+    "cool": "Cool",
+    "hot": "Hot",
+    "open": "Open flame",
+    "grill": "Grill",
+    "boil": "Boil",
+    "open_small": "Open burner",
+    "grill_small": "Stainless grate",
+    "boil_small": "Pot support",
+    "choose_top": "Choose a cooking top",
+    "grill_lead": "Add a raised wire rack for roasting corn.",
+    "grill_end": "Lift it off for storage once the stove is cool.",
+    "boil_lead": "Three supports hold a kettle above the rim.",
+    "boil_end": "The gap lets hot gases escape sideways.",
+    "open_desc": "The open ring reveals the flame and combustion chamber.",
+    "grill_desc": "A removable round grate sits on feet above the opening.",
+    "boil_desc": "A ring with three supports holds a kettle or pot over the fire.",
+    "grill_alt": "Concept of corn on a raised grill over the tin stove",
+    "boil_alt": "BIOBOX concept with a kettle on a pot stand",
+    "part_grill_name": "Grill grate",
+    "part_grill_dim": "Removable accessory",
+    "part_grill_desc": "Parallel stainless bars sit above the opening on short feet.",
+    "part_boil_name": "Pot support",
+    "part_boil_dim": "Three supports",
+    "part_boil_desc": "The stand lifts the kettle above the opening so hot gases can flow out at the sides.",
+    "why_extra": "The grill and pot stand are separate. Households can choose the part they need and replace it when it wears out.",
+    "why_tag": "The community brief",
+    "size_note": "With the rims flush, about 7 cm remains below the drum. The suggested inlet is 8–10 cm high. Check the overlap and support points before fabrication.",
+    "diagram_title": "After ignition",
+    "diagram_tag": "Top-lit updraft model",
+    "diagram_explain": "In a top-lit updraft (TLUD) stove, the zone where wood decomposes moves down, leaving char above fresh wood. The released gases rise towards air near the rim.",
+    "diagram_limit": "A model of the principle. Actual flow at each row depends on draft, fuel level and how tightly the pieces are packed. This stove’s flow has yet to be measured.",
+    "diagram_alt": "Cutaway with air entering at the base and drum holes, wood gas rising and the reaction front moving down",
+    "key_air": "Air in",
+    "key_gas": "Wood gas",
+    "key_front": "Reaction front",
+    "key_wood": "Dry wood",
+    "key_char": "Char",
+    "start_burn": "Ignition",
+    "late_burn": "Late stage",
+    "sim_label": "Explore the burn stages",
+    "play": "Play model",
+    "pause": "Pause model",
+    "refs": "Read the sources",
+    "safe_title": "Before practical use",
+    "safe_desc": "Test only outdoors away from homes, tents and combustible materials. Burning wood produces invisible, odourless carbon monoxide. Have a qualified maker check the metal, coatings, sharp edges and support stability. Avoid containers that held chemicals or fuel, or have an unknown history.",
+    "concept_note": "Concept illustration for the project",
+    "cost_title": "Cost per stove",
+    "cost_note": "All amounts are in Thai baht. The starting values are examples for the calculator, with no confirmed prices or quotes.",
+    "tin": "Tin and lid",
+    "drum": "Heat-resistant drum",
+    "fittings": "Fuel grate and fasteners",
+    "labor": "Labour per stove",
+    "misc": "Other costs per stove",
+    "addons": "Selected accessories",
+    "grill_cost": "Grill rack",
+    "pot_cost": "Pot stand",
+    "quantity": "Number of stoves",
+    "cost_base": "Stove with labour",
+    "cost_total": "Total per stove",
+    "cost_all": "Group budget",
+    "labor_total": "Labour included in budget",
+    "reset_cost": "Restore examples",
+    "cost_error": "Enter amounts from 0 to 99,999 baht and a whole number of stoves from 1 to 500.",
+    "cost_print": "Print cost sheet",
+    "cost_rule": "The budget multiplies materials, labour, other costs and selected extras per stove by the quantity."
+  }
 };
 
-export function getLang() {
-  return localStorage.getItem('biobox_lang') || 'th';
-}
+let language = 'th';
+try { if (localStorage.getItem('biobox_lang') === 'en') language = 'en'; } catch {}
+export const getLang = () => language;
+export const translate = key => TRANSLATIONS[language][key] ?? key;
 
 export function setLang(lang) {
-  localStorage.setItem('biobox_lang', lang);
-  applyTranslations(lang);
+  language = lang;
+  try { localStorage.setItem('biobox_lang', lang); } catch {}
+  applyTranslations();
   window.dispatchEvent(new CustomEvent('biobox:langchange', { detail: { lang } }));
 }
 
-export function applyTranslations(lang = getLang()) {
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.th;
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] !== undefined) {
-      el.textContent = dict[key];
-    }
-  });
-
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
+function applyTranslations() {
+  document.documentElement.lang = language;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = translate(el.dataset.i18n));
+  document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', translate(el.dataset.label)));
+  document.querySelectorAll('[data-alt]').forEach(el => el.alt = translate(el.dataset.alt));
+  document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === language));
+  document.getElementById('current-lang').textContent = language.toUpperCase();
 }
 
 export function initNavigation(activePage) {
-  const lang = getLang();
   const header = document.getElementById('site-header');
-  if (header) {
-    header.innerHTML = `
-      <div class="container nav-inner">
-        <a href="./index.html" class="brand-logo" aria-label="${BRAND.name}">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">${BRAND.name}</span>
-          <span class="brand-sub">${BRAND.groupTh}</span>
-        </a>
-        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-          <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}" data-i18n="nav_home"></a>
-          <a href="./exploded.html" class="nav-link ${activePage === 'exploded' ? 'active' : ''}" data-i18n="nav_exploded"></a>
-          <a href="./impact.html" class="nav-link ${activePage === 'impact' ? 'active' : ''}" data-i18n="nav_impact"></a>
-          <a href="./order.html" class="nav-link ${activePage === 'order' ? 'active' : ''}" data-i18n="nav_order"></a>
-        </nav>
-        <div class="nav-actions">
-          <div class="lang-switch" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang="th" id="btn-lang-th">TH</button>
-            <button type="button" class="lang-btn" data-lang="en" id="btn-lang-en">EN</button>
-          </div>
-          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
+  const brand = '<a href="./" class="brand-logo"><img src="./favicon.svg" alt="" width="34" height="40">BIOBOX</a>';
+  const links = [
+    ['home', './'], ['operation', './#operation'], ['exploded', './exploded.html'],
+    ['impact', './impact.html'], ['order', './order.html']
+  ];
+  const nav = links.map(([key, url]) =>
+    `<a href="${url}" class="nav-link" data-key="${key}" data-i18n="nav_${key}"></a>`).join('');
+  header.innerHTML = `
+    <div class="nav-inner">
+      ${brand}
+      <nav class="nav-links" id="nav-links" data-label="menu">${nav}</nav>
+      <div class="nav-actions">
+        <div class="language">
+          <button id="lang-toggle" data-label="language" aria-expanded="false" aria-controls="languages">
+            ${icon('globe')}<span id="current-lang"></span>${icon('down')}
           </button>
+          <div id="languages" hidden>
+            <button data-lang="th" lang="th">ไทย</button>
+            <button data-lang="en" lang="en">English</button>
+          </div>
         </div>
+        <a href="./exploded.html?present=1" class="present-btn" data-label="cta_present">${icon('present')}<span data-i18n="cta_present"></span></a>
+        <button id="nav-toggle" data-label="menu" aria-controls="nav-links" aria-expanded="false">${icon('menu')}</button>
       </div>
-    `;
+    </div>`;
+  document.getElementById('site-footer').innerHTML = `<div class="container footer-inner">${brand}<p class="footer-copy" data-i18n="footer_copy"></p></div>`;
+  renderIcons();
+  applyTranslations();
 
-    header.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
-    });
-
-    const toggle = header.querySelector('#nav-toggle');
-    const links = header.querySelector('#nav-links');
-    if (toggle && links) {
-      toggle.addEventListener('click', () => {
-        links.classList.toggle('open');
-      });
-    }
+  const menu = header.querySelector('#nav-toggle');
+  const lang = header.querySelector('#lang-toggle');
+  const choices = header.querySelector('#languages');
+  function open(button) {
+    menu.setAttribute('aria-expanded', button === menu);
+    header.querySelector('nav').classList.toggle('open', button === menu);
+    menu.innerHTML = icon(button === menu ? 'close' : 'menu');
+    lang.setAttribute('aria-expanded', button === lang);
+    choices.hidden = button !== lang;
   }
+  for (const btn of [menu, lang]) btn.onclick = () => open(btn.ariaExpanded === 'true' ? null : btn);
+  choices.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+    setLang(btn.dataset.lang);
+    open(null);
+    lang.focus();
+  });
+  document.addEventListener('click', event => {
+    if ((!event.composedPath().includes(header) || event.target.closest('a')) && (menu.ariaExpanded === 'true' || lang.ariaExpanded === 'true')) open(null);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    for (const btn of [menu, lang]) if (btn.ariaExpanded === 'true') btn.focus();
+    open(null);
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) open(null);
+  });
 
-  const footer = document.getElementById('site-footer');
-  if (footer) {
-    footer.innerHTML = `
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <strong>${BRAND.name}</strong>
-          <span class="brand-sub">${BRAND.groupTh}</span>
-        </div>
-        <p class="footer-copy" data-i18n="footer_copy"></p>
-      </div>
-    `;
+  let selected;
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+    const current = activePage === 'home' && document.getElementById('operation').getBoundingClientRect().top < innerHeight * .35 ? 'operation' : activePage;
+    if (selected === current) return;
+    selected = current;
+    header.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    header.querySelector(`[data-key="${current}"]`).setAttribute('aria-current', 'page');
   }
-
-  applyTranslations(lang);
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
 }

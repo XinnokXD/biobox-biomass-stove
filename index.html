@@ -1,208 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BIOBOX × อ้ายมาสี่คน — เตาเผาชีวมวลอัพไซเคิล 3D Exploded View</title>
-    <meta
-      name="description"
-      content="BIOBOX โดยกลุ่มอ้ายมาสี่คน เตาเผาชีวมวลอัพไซเคิลระบบ Gasifier 2 ชั้น ลดควันและฝุ่น PM2.5 กว่า 80% พร้อมโมเดล 3D Exploded View, Thermal Vision และโหมดพรีเซนต์หน้าห้อง"
-    />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./src/styles/main.css" />
-  </head>
-  <body>
-    <header class="site-header" id="site-header"></header>
-
-    <main>
-      <!-- Cinematic Hardware-Launch Hero -->
-      <section class="hero">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <span class="spec-tag" data-i18n="home_spec_tag"></span>
-              <h1 data-i18n="home_h1"></h1>
-              <p class="lead" data-i18n="home_lead"></p>
-              <div class="hero-actions">
-                <a href="./exploded.html" class="btn btn-primary" id="cta-home-exploded" data-i18n="cta_explore3d"></a>
-                <a href="./exploded.html?present=1" class="btn btn-secondary" id="cta-home-present" data-i18n="cta_present"></a>
-              </div>
-              <div class="hero-spec-strip">
-                <span>SPEC // <strong>24×24×35 CM</strong></span>
-                <span>CORE // <strong>720°C JET</strong></span>
-                <span>PM2.5 // <strong>-82% SMOKE</strong></span>
-                <span>TEAM // <strong>อ้ายมาสี่คน</strong></span>
-              </div>
-            </div>
-
-            <div class="hero-stage">
-              <div class="hero-hud-top">
-                <span>BIOBOX-MK1 // LIVE 3D</span>
-                <span>HDRI PBR • 60 FPS</span>
-              </div>
-              <div class="hero-canvas" id="hero-3d-canvas" aria-label="Interactive 3D Biomass Stove Preview"></div>
-              <div class="hero-stage-bar">
-                <span class="stage-hint" data-i18n="home_hint_3d"></span>
-                <div class="mini-explode-wrap">
-                  <label for="hero-explode-range">EXPLODE</label>
-                  <input type="range" id="hero-explode-range" min="0" max="100" value="18" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value accent-eco" data-i18n="home_stat1_val"></div>
-              <div class="stat-label" data-i18n="home_stat1_lbl"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value accent-ember" data-i18n="home_stat2_val"></div>
-              <div class="stat-label" data-i18n="home_stat2_lbl"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" data-i18n="home_stat3_val"></div>
-              <div class="stat-label" data-i18n="home_stat3_lbl"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value accent-eco" data-i18n="home_stat4_val"></div>
-              <div class="stat-label" data-i18n="home_stat4_lbl"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Industrial Kinetic Marquee -->
-      <div class="marquee-bar" aria-hidden="true">
-        <div class="marquee-track">
-          <span><strong>BIOBOX MK-1</strong> // UPCYCLED GASIFIER</span>
-          <span><strong>อ้ายมาสี่คน LAB</strong> // SOCIAL ENTERPRISE</span>
-          <span><strong>SECONDARY AIR</strong> // ZERO SMOKE COMBUSTION</span>
-          <span><strong>720°C CORE</strong> // 82% LESS PM2.5</span>
-          <span><strong>BIOBOX MK-1</strong> // UPCYCLED GASIFIER</span>
-          <span><strong>อ้ายมาสี่คน LAB</strong> // SOCIAL ENTERPRISE</span>
-          <span><strong>SECONDARY AIR</strong> // ZERO SMOKE COMBUSTION</span>
-          <span><strong>720°C CORE</strong> // 82% LESS PM2.5</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071311">
+  <title>BIOBOX — เตาปี๊บชีวมวลเพื่อชุมชน โดยกลุ่มอ้ายมาสี่คน</title>
+  <meta name="description" content="สำรวจเตาเผาชีวมวลแบบปี๊บของกลุ่มอ้ายมาสี่คน สลับภาพ X-Ray ดูทางเดินอากาศ แยกชิ้นส่วนในโมเดล 3D และเปิดแบบพร้อมขนาด">
+  <meta property="og:title" content="BIOBOX | เตาเผาชีวมวลแบบปี๊บ">
+  <meta property="og:description" content="ส่องเข้าไปในห้องเผาไหม้ แล้วลองแยกชิ้นส่วนเตาในโมเดล 3D">
+  <meta property="og:image" content="https://xinnokxd.github.io/biobox-biomass-stove/photos/biobox.webp">
+  <link rel="icon" href="./favicon.svg">
+  <link rel="preload" href="./fonts/thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/home.css">
+</head>
+<body class="home">
+  <header class="site-header" id="site-header"></header>
+  <main>
+    <section class="hero" data-cooking="open" id="overview" aria-labelledby="hero-title">
+      <div class="scene">
+        <img class="landscape" src="./photos/biobox.webp" fetchpriority="high" alt="ภาพจำลองเตาปี๊บยามเย็นที่ลานบ้าน" data-alt="forest_alt">
+        <img class="landscape accessory grill" src="./photos/grill.webp" fetchpriority="low" alt="">
+        <img class="landscape accessory boil" src="./photos/boil.webp" fetchpriority="low" alt="">
+        <img class="landscape xray" src="./photos/core.webp" fetchpriority="low" alt="" aria-hidden="true">
+        <div class="sparks" aria-hidden="true"></div>
+        <button class="point point-lid" data-spot="lid" data-label="part_lid_name" aria-expanded="false" aria-controls="spot-card" data-icon="plus"></button>
+        <button class="point point-wall" data-spot="outer" data-label="part_outer_name" aria-expanded="false" aria-controls="spot-card" data-icon="plus"></button>
+        <button class="point point-vent" data-spot="intake" data-label="part_intake_name" aria-expanded="false" aria-controls="spot-card" data-icon="plus"></button>
+        <div class="spot-card" id="spot-card" hidden>
+          <button data-label="close" data-icon="close" class="spot-close"></button>
+          <h3></h3><strong></strong><p></p>
         </div>
       </div>
-
-      <!-- Scroll-Driven 3D Hardware Launch Storytelling -->
-      <section class="section" id="scroll-story">
-        <div class="container">
-          <div class="section-header">
-            <span class="spec-tag" data-i18n="story_tag"></span>
-            <h2 data-i18n="story_title"></h2>
-            <p data-i18n="story_sub"></p>
-          </div>
-
-          <div class="scroll-story-grid">
-            <div class="story-steps">
-              <article class="story-step active" data-story-step="0" id="story-step-0">
-                <span class="story-step-idx">01 // ASSEMBLED SHELL</span>
-                <h3 data-i18n="st1_t"></h3>
-                <p data-i18n="st1_d"></p>
-              </article>
-
-              <article class="story-step" data-story-step="1" id="story-step-1">
-                <span class="story-step-idx">02 // EXPLODED VIEW</span>
-                <h3 data-i18n="st2_t"></h3>
-                <p data-i18n="st2_d"></p>
-              </article>
-
-              <article class="story-step" data-story-step="2" id="story-step-2">
-                <span class="story-step-idx">03 // CUTAWAY & AIRFLOW</span>
-                <h3 data-i18n="st3_t"></h3>
-                <p data-i18n="st3_d"></p>
-              </article>
-
-              <article class="story-step" data-story-step="3" id="story-step-3">
-                <span class="story-step-idx">04 // THERMAL 720°C</span>
-                <h3 data-i18n="st4_t"></h3>
-                <p data-i18n="st4_d"></p>
-              </article>
-            </div>
-
-            <div class="story-sticky-stage">
-              <span class="story-mode-badge" id="story-mode-badge">MODE // ASSEMBLED</span>
-              <div class="story-canvas" id="story-3d-canvas" aria-label="Scroll-driven 3D Exploded View"></div>
-            </div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <div class="project-label"><i></i><span data-i18n="home_spec_tag">โครงงานกิจการเพื่อสังคม</span></div>
+          <h1 id="hero-title"><span data-i18n="headline_first">เตาปี๊บ</span><span data-i18n="headline_second">ชีวมวล</span></h1>
+          <p class="intro" aria-live="polite"><span data-i18n="home_lead">เริ่มจากปี๊บหนึ่งใบ ใช้กิ่งไม้แห้งเป็นเชื้อเพลิง</span> <span data-i18n="home_lead_end">ออกแบบให้ทำง่าย ซ่อมได้ในชุมชน</span></p>
+          <div class="hero-actions">
+            <a id="open-studio" href="./exploded.html" class="btn btn-primary"><span data-icon="cube"></span><span data-i18n="cta_explore3d">สำรวจโมเดล 3D</span></a>
+            <button class="btn btn-secondary" id="xray" type="button" aria-pressed="false"><span data-icon="scan"></span><span data-i18n="see_inside">ดูภาพ X-Ray</span></button>
           </div>
         </div>
-      </section>
-
-      <!-- Live Interactive Open Fire vs BIOBOX Smoke Comparison Slider -->
-      <section class="section" id="smoke-benchmark">
-        <div class="container">
-          <div class="section-header">
-            <span class="spec-tag" data-i18n="cmp_tag"></span>
-            <h2 data-i18n="cmp_title"></h2>
-            <p data-i18n="cmp_sub"></p>
-          </div>
-
-          <div class="smoke-compare-wrap" id="smoke-compare">
-            <canvas id="smoke-compare-canvas"></canvas>
-
-            <div class="smoke-hud left">
-              <div class="smoke-hud-title" data-i18n="cmp_left_title"></div>
-              <div class="smoke-hud-pm"><span id="pm-left-val">385</span> <small class="mono">µg/m³</small></div>
-              <div class="smoke-hud-sub" data-i18n="cmp_left_sub"></div>
-            </div>
-
-            <div class="smoke-hud right">
-              <div class="smoke-hud-title" data-i18n="cmp_right_title"></div>
-              <div class="smoke-hud-pm"><span id="pm-right-val">26</span> <small class="mono">µg/m³</small></div>
-              <div class="smoke-hud-sub" data-i18n="cmp_right_sub"></div>
-            </div>
-
-            <div class="smoke-divider" id="smoke-divider">
-              <button type="button" class="smoke-handle" id="smoke-handle" aria-label="Drag to compare smoke">⇄</button>
-            </div>
+        <div class="modes" role="group" data-label="choose_top">
+          <button data-top="open" aria-pressed="true">
+            <i class="thumb fire-thumb"></i>
+            <span><b data-i18n="open"></b><small data-i18n="open_small"></small></span>
+            <i class="indicator"></i>
+          </button>
+          <button data-top="grill" aria-pressed="false">
+            <i class="thumb grill-thumb"></i>
+            <span><b data-i18n="grill"></b><small data-i18n="grill_small"></small></span>
+            <i class="indicator"></i>
+          </button>
+          <button data-top="boil" aria-pressed="false">
+            <i class="thumb boil-thumb"></i>
+            <span><b data-i18n="boil"></b><small data-i18n="boil_small"></small></span>
+            <i class="indicator"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="community">
+      <div class="wrap story">
+        <div>
+          <div class="project-label"><i></i><span data-i18n="why_tag"></span></div>
+          <h2 data-i18n="why_title"></h2>
+        </div>
+        <div>
+          <p data-i18n="why_desc"></p>
+          <p data-i18n="why_extra"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./impact.html" data-i18n="cta_impact"></a>
+            <a class="btn btn-secondary" href="./order.html" data-i18n="cta_team"></a>
           </div>
         </div>
-      </section>
-
-      <!-- Why อ้ายมาสี่คน Built This -->
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="home_problem_title"></h2>
-            <p data-i18n="home_problem_sub"></p>
-          </div>
-          <div class="cards-3">
-            <article class="card">
-              <span class="card-num">01 // HAZE</span>
-              <h3 data-i18n="prob1_title"></h3>
-              <p data-i18n="prob1_desc"></p>
-            </article>
-            <article class="card">
-              <span class="card-num">02 // COST</span>
-              <h3 data-i18n="prob2_title"></h3>
-              <p data-i18n="prob2_desc"></p>
-            </article>
-            <article class="card">
-              <span class="card-num">03 // UPCYCLE</span>
-              <h3 data-i18n="prob3_title"></h3>
-              <p data-i18n="prob3_desc"></p>
-            </article>
-          </div>
+      </div>
+    </section>
+    <section class="wrap inside" id="operation" aria-labelledby="insight-title">
+      <div class="cutaway-view">
+        <div class="comparison" style="--reveal:44%">
+          <img loading="lazy" src="./photos/core.webp" data-alt="cutaway_alt" alt="ภาพจำลองถังเผาไหม้ด้านใน">
+          <img loading="lazy" src="./photos/biobox.webp" data-alt="stove_alt" alt="ภาพตัวถังด้านนอก">
+          <span class="slice"><i data-icon="compare"></i></span>
+          <input type="range" min="0" max="100" value="44" data-label="slider_label" id="cut-slider">
         </div>
-      </section>
-
-      <!-- Presentation Mode CTA Banner -->
-      <section class="section">
-        <div class="container">
-          <div class="cta-banner">
-            <div>
-              <h2 data-i18n="home_cta_title"></h2>
-              <p data-i18n="home_cta_desc"></p>
-            </div>
-            <a href="./exploded.html?present=1" class="btn btn-primary" data-i18n="cta_present"></a>
-          </div>
+        <div class="cut-captions"><span data-i18n="outside"></span><span data-i18n="inside"></span></div>
+        <p class="caption" data-i18n="concept_note"></p>
+      </div>
+      <div class="explanation">
+        <span class="project-label"><i></i><span data-i18n="principle"></span></span>
+        <h2 id="insight-title" data-i18n="inside_title"></h2>
+        <p data-i18n="inside_intro"></p>
+        <div class="parts">
+          <details name="air" open><summary><span data-icon="wind"></span><span data-i18n="step_air"></span></summary><p data-i18n="step_air_desc"></p></details>
+          <details name="air"><summary><span data-icon="layers"></span><span data-i18n="step_heat"></span></summary><p data-i18n="step_heat_desc"></p></details>
+          <details name="air"><summary><span data-icon="flame"></span><span data-i18n="step_burn"></span></summary><p data-i18n="step_burn_desc"></p></details>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer" id="site-footer"></footer>
-    <script type="module" src="./src/js/home.js"></script>
-  </body>
+        <a class="btn btn-secondary" href="./exploded.html?view=cutaway"><span data-icon="cube"></span><span data-i18n="air_cta"></span></a>
+      </div>
+    </section>
+    <section class="flow-wrap wrap" aria-labelledby="model-head" id="flow">
+      <div class="model-copy">
+        <div class="project-label"><i></i><span data-i18n="diagram_tag"></span></div>
+        <h2 id="model-head" data-i18n="diagram_title"></h2>
+        <p data-i18n="diagram_explain"></p>
+        <ul class="key">
+          <li data-i18n="key_air"></li><li data-i18n="key_gas"></li><li data-i18n="key_front"></li>
+          <li data-i18n="key_wood"></li><li data-i18n="key_char"></li>
+        </ul>
+        <p class="note" data-i18n="diagram_limit"></p>
+        <details class="sources">
+          <summary data-i18n="refs"></summary>
+          <a href="https://datacenter.dcce.go.th/media/images/4/62/รายงานฉบับสมบูรณ์โครงการภูมิปัญญาท้องถิ่น_58.pdf#page=42" target="_blank" rel="noopener">คลังความรู้ DCCE · เตาแก๊สชีวมวลผนังสองชั้น หน้า 35–36 ↗</a>
+          <a href="https://www.eia.gov/energyexplained/biomass/index.php" target="_blank" rel="noopener">EIA · Biomass explained ↗</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9404288/" target="_blank" rel="noopener">Heliyon · Natural-draft gasifier stove experiments ↗</a>
+          <a href="https://www.mdpi.com/1996-1073/10/10/1529" target="_blank" rel="noopener">Mehta &amp; Richards · Top-lit updraft gasification ↗</a>
+          <a href="https://d-lab.mit.edu/sites/default/files/inline-files/biomass-cookstove-r-d-handbook-screen.pdf#page=20" target="_blank" rel="noopener">MIT D-Lab · Handbook for Biomass Cookstove Research, Design, and Development ↗</a>
+          <a href="https://biochar-international.org/wp-content/uploads/2018/04/Understanding-Stoves-okt-10-webversion.pdf#page=65" target="_blank" rel="noopener">Understanding Stoves · Air for combustion ↗</a>
+        </details>
+      </div>
+      <figure class="simulation">
+        <svg viewBox="0 0 480 428" role="img" data-label="diagram_alt">
+          <defs>
+            <linearGradient id="sheet" x2="1" y2=".09">
+              <stop stop-color="#768e8b"/><stop offset=".35" stop-color="#dbe5de"/><stop offset="1" stop-color="#718280"/>
+            </linearGradient>
+            <linearGradient id="heat" x2="0" y2="1">
+              <stop stop-color="#f75826"/><stop offset=".62" stop-color="#ff9438"/><stop offset="1" stop-color="#ffdb74"/>
+            </linearGradient>
+            <radialGradient id="glow"><stop stop-color="#ff8d2c" stop-opacity=".3"/><stop offset="1" stop-color="#ff7126" stop-opacity="0"/></radialGradient>
+            <pattern id="chips" width="55" height="33" patternUnits="userSpaceOnUse">
+              <rect width="55" height="33" fill="#4f3627"/>
+              <path fill="#ca9461" d="M1 5 26 0 29 8 5 15ZM38 25 54 20 55 28 40 32Z"/>
+              <path fill="#966039" d="M31 2 54 6 51 19 31 13ZM1 19 19 14 26 28 4 32Z"/>
+              <path stroke="#ebc38d" stroke-width="2" d="M5 9 23 4M29 18 33 30M7 23 17 18M40 7 51 11"/>
+            </pattern>
+            <pattern id="char" width="39" height="26" patternUnits="userSpaceOnUse">
+              <rect width="39" height="26" fill="#191e20"/>
+              <path fill="#414344" d="M0 3 12 0 17 9 3 14ZM23 12 34 7 39 21 29 25Z"/>
+              <path fill="#292e2f" d="M19 1 36 0 26 9ZM4 19 19 11 24 23 10 26Z"/>
+            </pattern>
+            <pattern id="holes" width="20" height="29" patternUnits="userSpaceOnUse" y="93">
+              <rect width="20" height="29" fill="url(#sheet)"/>
+              <circle cx="10" cy="14" r="5.5" fill="#0f2424" stroke="#e3ede7"/>
+            </pattern>
+            <pattern id="mesh" width="17" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#a6b8b5"/></pattern>
+            <marker id="cold-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#74d7ff"/></marker>
+            <marker id="gas-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#ffca53"/></marker>
+            <g id="air-in">
+              <path d="M240 406V396Q240 379 218 379H140Q124 379 124 362V125Q124 107 140 107H195"/>
+              <path d="M124 281H196"/><path d="M124 194H196"/><path d="M207 379V304"/>
+            </g>
+          </defs>
+          <ellipse cx="240" cy="88" rx="169" ry="90" fill="url(#glow)"/>
+          <path d="M90 398V81H178M302 81H390V398M86 398H154M326 398H394" stroke="url(#sheet)" stroke-width="9" fill="none" stroke-linejoin="round"/>
+          <path d="M90 88H161V342H90M390 88H319V342H390" fill="#70cfee0b"/>
+          <rect x="160" y="93" width="20" height="247" fill="url(#holes)"/>
+          <rect x="300" y="93" width="20" height="247" fill="url(#holes)"/>
+          <rect x="160" y="340" width="160" height="8" fill="url(#mesh)"/>
+          <rect x="180" y="153" width="120" height="187" fill="url(#chips)"/>
+          <rect id="char-bed" x="180" y="153" width="120" height="79" fill="url(#char)"/>
+          <g id="front" transform="translate(0,232)">
+            <path d="M180 0H300" stroke="#fc5316" stroke-width="13" opacity=".36"/>
+            <path d="M180 0H300" stroke="#ff6a2f" stroke-width="5"/>
+            <path d="M182 0H298" stroke="#ffe5ba" stroke-dasharray="4 8" stroke-width="3"/>
+            <path d="M410 0h32m-16-12v39l-7-7m7 7 7-7" fill="none" stroke="#ff8547" stroke-linecap="round" stroke-width="3"/>
+          </g>
+          <path d="M204 114C174 79 215 57 197 36Q226 49 224 74C253 52 229 33 248 7Q250 25 269 46Q285 65 270 85L288 61Q293 107 265 118Q235 134 204 114" fill="url(#heat)"/>
+          <path d="M225 116Q199 97 225 79Q219 101 241 91L249 60Q278 90 255 115Z" fill="#fff0ae"/>
+          <g class="flow-stroke cold"><use href="#air-in"/><use href="#air-in" transform="translate(480,0) scale(-1,1)"/></g>
+          <g class="flow-stroke gas">
+            <path id="gas-a"/><path id="gas-b"/>
+          </g>
+        </svg>
+        <figcaption>
+          <button id="play-burn" type="button" data-label="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg></button>
+          <div><input type="range" id="burn-stage" data-label="sim_label" value="43" min="0" max="100"><div class="range-ends"><span data-i18n="start_burn"></span><span data-i18n="late_burn"></span></div></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="drawing-section">
+      <div class="wrap plan">
+        <div>
+          <div class="project-label"><i></i><span data-i18n="plan_tag"></span></div>
+          <h2 data-i18n="plan_title"></h2>
+          <p data-i18n="plan_copy"></p>
+          <dl class="measurements">
+            <div><dt data-i18n="part_lid_name"></dt><dd data-i18n="part_lid_dim"></dd></div>
+            <div><dt data-i18n="part_inner_name"></dt><dd data-i18n="part_inner_dim"></dd></div>
+            <div><dt data-i18n="part_outer_name"></dt><dd data-i18n="part_outer_dim"></dd></div>
+            <div><dt data-i18n="part_intake_name"></dt><dd data-i18n="part_intake_dim"></dd></div>
+          </dl>
+          <p class="note" data-i18n="size_note"></p>
+          <a class="download-link" href="./photos/exploded.svg" download="BIOBOX-exploded.svg"><span data-icon="download"></span><span data-i18n="download"></span></a>
+        </div>
+        <button class="drawing" data-label="enlarge" aria-haspopup="dialog">
+          <img loading="lazy" src="./photos/exploded.svg"  alt="แบบแยกชิ้นพร้อมขนาด" data-alt="enlarge">
+          <span data-icon="expand"></span>
+        </button>
+      </div>
+    </section>
+    <aside class="wrap safety">
+      <div><h2 data-i18n="safe_title"></h2><p data-i18n="safe_desc"></p></div>
+      <div class="safety-links"><a href="https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet" target="_blank" rel="noopener">CPSC · Carbon monoxide ↗</a>
+        <a href="https://www.hse.gov.uk/safetybulletins/hotwork.htm" target="_blank" rel="noopener">HSE · Used containers ↗</a></div>
+    </aside>
+    <dialog id="blueprint" aria-labelledby="drawing-caption">
+      <div class="drawing-toolbar"><strong id="drawing-caption" data-i18n="plan_tag"></strong>
+        <button type="button" data-label="close" data-icon="close"></button>
+      </div>
+      <div class="full-drawing"><img loading="lazy" src="./photos/exploded.svg" alt="แบบแยกชิ้นพร้อมขนาด" data-alt="enlarge"></div>
+    </dialog>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="./src/js/home.js"></script>
+</body>
 </html>

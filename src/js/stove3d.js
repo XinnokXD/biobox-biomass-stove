@@ -1,9 +1,11 @@
+import { CanvasView } from './canvas-view.js';
+import { translate } from './i18n.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /**
- * Procedural weathered galvanized tin texture (brushed metallic industrial finish)
+ * Procedural weathered tin texture (brushed metallic industrial finish)
  */
 function createTinTexture(weathered = true) {
   const canvas = document.createElement('canvas');
@@ -87,11 +89,11 @@ function createPerforatedTextures() {
   aCtx.fillRect(0, 0, w, h);
 
   const cols = 16;
-  const rows = 6;
-  const marginY = 64;
+  const rows = 7;
+  const marginY = 48;
   const stepX = w / cols;
-  const stepY = (h - marginY * 2) / (rows - 1);
-  const holeR = 14;
+  const stepY = (h - marginY*2) / (rows-1);
+  const holeR = 13;
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -191,7 +193,7 @@ function createHeatLidTexture() {
 }
 
 /**
- * Thermal Vision vertical gradient texture (Cool Blue 32°C -> Emerald -> Amber -> 720°C White-Hot)
+ * Thermal Vision vertical gradient texture (illustrative only)
  */
 function createThermalTexture(hotCore = false) {
   const canvas = document.createElement('canvas');
@@ -282,11 +284,13 @@ export class BiomassStoveViewer {
     this.disposed = false;
 
     this._initScene();
+    this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     this._buildStove();
     this._buildGuideLines();
     this._buildFlameSystem();
     this._buildSparkSystem();
     this._buildAirflowSystem();
+    this._buildTops();
     if (this.options.enablePins) {
       this._initCalloutPins();
     }
@@ -304,35 +308,51 @@ export class BiomassStoveViewer {
     this.scene = new THREE.Scene();
 
     this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    this.camera.position.set(6.3, 4.5, 7.2);
+    this.camera.position.set(4.2, 5.7, 8.1);
 
-    this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
-    this.renderer.setSize(width, height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.18;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Keep pointer controls and the presentation usable without a GPU.
+    const canvas = document.createElement('canvas');
+    try {
+      const context = canvas.getContext('webgl2', { antialias:true, alpha:true });
+      if (!context) throw new Error('WebGL2 unavailable');
+      this.renderer = new THREE.WebGLRenderer({canvas, context, antialias:true, alpha:true});
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      this.renderer.toneMappingExposure = 1.22;
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      const pmrem = new THREE.PMREMGenerator(this.renderer);
+      const room = new RoomEnvironment();
+      this.envTex = pmrem.fromScene(room, 0.04).texture;
+      this.scene.environment = this.envTex;
+      pmrem.dispose();
+      room.dispose();
+      canvas.addEventListener('webglcontextlost', () => {
+        if (this.disposed || this.renderer.domElement !== canvas) return;
+        this.controls.disconnect();
+        this.renderer.dispose();
+        this.renderer = new CanvasView(this);
+        canvas.replaceWith(this.renderer.domElement);
+        this.controls.domElement = this.renderer.domElement;
+        this.controls.connect();
+        this._onResize();
+        this._bindPicking();
+      }, {once:true});
+    } catch {
+      this.renderer?.dispose();
+      this.renderer = new CanvasView(this);
+    }
+    this.renderer.setSize(width,height);
     this.container.appendChild(this.renderer.domElement);
-
-    // Studio HDRI environment for crisp metallic specular reflections
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environment = this.envTex;
-    pmrem.dispose();
 
     // OrbitControls
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
-    this.controls.target.set(0, 2.15, 0);
+    this.controls.target.set(0, 2.18, 0);
     this.controls.minDistance = 3.2;
-    this.controls.maxDistance = 13.5;
-    this.controls.maxPolarAngle = Math.PI * 0.54;
+    this.controls.maxDistance = 21;
+    this.controls.maxPolarAngle = Math.PI * 0.49;
     this.controls.autoRotate = this.options.autoRotate;
     this.controls.autoRotateSpeed = 1.1;
     this.controls.enablePan = false;
@@ -343,7 +363,7 @@ export class BiomassStoveViewer {
       this.cameraFlight = null;
     });
 
-    // Dramatic Hardware-Launch Studio Lighting
+    // Key and rim lights keep the thin metal edges legible.
     const ambient = new THREE.AmbientLight(0xdbe4f0, 0.45);
     this.scene.add(ambient);
 
@@ -421,8 +441,9 @@ export class BiomassStoveViewer {
     // Standard metallic materials
     const tinMat = new THREE.MeshStandardMaterial({
       map: tinTex,
-      metalness: 0.82,
-      roughness: 0.3,
+      color: 0xfff2df,
+      metalness: 0.56,
+      roughness: 0.5,
       side: THREE.DoubleSide,
     });
 
@@ -504,13 +525,13 @@ export class BiomassStoveViewer {
     const cutEdgeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
 
     // =========================================================================
-    // PART 1: OUTER RECTANGULAR TIN CAN BODY (~24 x 24 x 35 cm)
+    // PART 1: OUTER RECTANGULAR TIN CAN BODY (~24 x 24 x 33 cm)
     // =========================================================================
     this.outerGroup = new THREE.Group();
     this.stoveRoot.add(this.outerGroup);
 
     const W = 2.4;
-    const H = 3.5;
+    const H = 3.3;
     const D = 2.4;
     const T = 0.05;
 
@@ -550,10 +571,10 @@ export class BiomassStoveViewer {
     this.frontWallGroup = new THREE.Group();
     this.outerGroup.add(this.frontWallGroup);
 
-    const intakeH = 0.92;
+    const intakeH = 0.9;
     const intakeBottom = 0.14;
     const intakeTop = intakeBottom + intakeH;
-    const sideStripW = (W - 1.72) / 2;
+    const sideStripW = (W - 1.9) / 2;
 
     const frontUpperH = H - intakeTop;
     const frontUpper = new THREE.Mesh(new THREE.BoxGeometry(W, frontUpperH, T), tinMat);
@@ -597,14 +618,14 @@ export class BiomassStoveViewer {
     this.outerGroup.add(bottomRim);
 
     // =========================================================================
-    // PART 2: INNER PERFORATED CYLINDRICAL PAINT CAN (Ø 18-20 cm, H 20-22 cm)
+    // PART 2: INNER PERFORATED CYLINDER (Ø 19.6 cm, H 26 cm)
     // =========================================================================
     this.innerGroup = new THREE.Group();
     this.stoveRoot.add(this.innerGroup);
 
-    const cylR = 0.92;
-    const cylH = 2.2;
-    const cylBaseY = 1.25;
+    const cylR = 0.98;
+    const cylH = 2.6;
+    const cylBaseY = 0.68;
 
     this.innerCylFull = new THREE.Mesh(
       new THREE.CylinderGeometry(cylR, cylR, cylH, 48, 1, true),
@@ -616,11 +637,10 @@ export class BiomassStoveViewer {
     this.innerGroup.add(this.innerCylFull);
 
     this.innerCylCut = new THREE.Mesh(
-      new THREE.CylinderGeometry(cylR, cylR, cylH, 36, 1, true, Math.PI * 0.5, Math.PI * 1.15),
+      new THREE.CylinderGeometry(cylR, cylR, cylH, 36, 1, true, Math.PI * .30, Math.PI * 1.40),
       perfMat
     );
     this.innerCylCut.position.y = cylBaseY + cylH / 2;
-    this.innerCylCut.rotation.y = Math.PI * 0.42;
     this.innerCylCut.visible = false;
     this._registerPartMesh(this.innerCylCut, 'inner', thermalPerfMat, bpInnerMat);
     this.innerGroup.add(this.innerCylCut);
@@ -628,7 +648,7 @@ export class BiomassStoveViewer {
     const lipGeo = new THREE.TorusGeometry(cylR, 0.035, 14, 48);
     const lipMat = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, metalness: 0.9, roughness: 0.22 });
 
-    const topLip = new THREE.Mesh(lipGeo, lipMat);
+    const topLip = new THREE.Mesh(new THREE.TorusGeometry(1.01, .051, 12, 64), lipMat);
     topLip.rotation.x = Math.PI / 2;
     topLip.position.y = cylBaseY + cylH;
     this._registerPartMesh(topLip, 'inner', thermalHotMat, bpInnerMat);
@@ -646,19 +666,36 @@ export class BiomassStoveViewer {
     this._registerPartMesh(grateDisc, 'inner', thermalGrateMat, bpInnerMat);
     this.innerGroup.add(grateDisc);
 
-    this.emberMat = new THREE.MeshStandardMaterial({
-      color: 0x2a140c,
-      emissive: 0xff4d0a,
-      emissiveIntensity: 1.5,
-      roughness: 0.9,
-    });
-    this.emberMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(cylR - 0.08, cylR - 0.1, 0.34, 24),
-      this.emberMat
-    );
-    this.emberMesh.position.y = cylBaseY + 0.22;
-    this._registerPartMesh(this.emberMesh, 'inner', thermalHotMat, bpInnerMat);
-    this.innerGroup.add(this.emberMesh);
+    // Fuel rests inside the raised round chamber, never in the intake.
+    this.bed = new THREE.Group();
+    this.innerGroup.add(this.bed);
+    const layer = (low, high, material, thermal) => {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(.925,.925,high-low,32),material);
+      mesh.position.y = (low + high)/2;
+      this._registerPartMesh(mesh,'inner',thermal,bpInnerMat);
+      this.bed.add(mesh);
+    };
+    const fuelMat = new THREE.MeshStandardMaterial({color:0x956437,roughness:.94});
+    const charMat = new THREE.MeshStandardMaterial({color:0x302824,roughness:.99});
+    this.emberMat = new THREE.MeshStandardMaterial({color:0x432417,emissive:0xff570d,roughness:.92});
+    layer(.72,1.79,fuelMat,thermalCoolMat);
+    layer(1.79,1.87,this.emberMat,thermalHotMat);
+    layer(1.87,2.31,charMat,thermalGrateMat);
+    const chipShape = new THREE.DodecahedronGeometry(.12);
+    const fragment = new THREE.Object3D();
+    for (const [rows,mat,y0,thermal] of [[6,fuelMat,.84,thermalCoolMat],[3,charMat,1.95,thermalGrateMat]]) {
+      const pieces = new THREE.InstancedMesh(chipShape,mat,rows*23);
+      for (let row=0; row<rows; row++) for(let i=0; i<23; i++) {
+        const a = (i + .45*(row%2))*2*Math.PI/23;
+        fragment.position.set(.875*Math.sin(a), y0+row*.165, .875*Math.cos(a));
+        fragment.scale.set(1.25,.85,.71);
+        fragment.rotation.set(.13*Math.sin(i),a,.36*Math.cos(i*row));
+        fragment.updateMatrix();
+        pieces.setMatrixAt(row*23+i,fragment.matrix);
+      }
+      this._registerPartMesh(pieces,'inner',thermal,bpInnerMat);
+      this.bed.add(pieces);
+    }
 
     // =========================================================================
     // PART 3: TOP LID + BOLTED SUPPORT RING
@@ -721,6 +758,49 @@ export class BiomassStoveViewer {
       this._registerPartMesh(bolt, 'lid', thermalHotMat, bpLidMat);
       this.lidGroup.add(bolt);
     }
+  }
+
+  _buildTops() {
+    const steel = new THREE.MeshStandardMaterial({color:0xe7ecf1,metalness:.84,roughness:.23});
+    const dark = new THREE.MeshStandardMaterial({color:0x36393b,metalness:.62,roughness:.36});
+    this.grill = new THREE.Group();
+    this.stand = new THREE.Group();
+    this.lidGroup.add(this.grill, this.stand);
+    const add = (group, geometry, pos, rotation=[0,0,0], mat=steel) => {
+      const mesh = new THREE.Mesh(geometry,mat);
+      mesh.position.set(...pos);
+      mesh.rotation.set(...rotation);
+      mesh.castShadow = true;
+      mesh.userData.partId = 'lid';
+      this.clickableMeshes.push(mesh);
+      group.add(mesh);
+      return mesh;
+    };
+    const hoop = (group, radius, y, width, mat) => add(group,
+      new THREE.TorusGeometry(radius,width,8,64),[0,y,0],[Math.PI/2,0,0],mat);
+    hoop(this.grill,1.23,3.68,.037);
+    for(let n=-8;n<=8;n++) {
+      const x = n * .14;
+      const length = 2*Math.sqrt(1.23*1.23-x*x);
+      add(this.grill,new THREE.CylinderGeometry(.021,.021,length,8),[x,3.68,0],[Math.PI/2,0,0]);
+    }
+    for(const x of [-.81,.81]) for(const z of [-.81,.81]) {
+      add(this.grill,new THREE.CylinderGeometry(.04,.04,.32,10),[x,3.52,z]);
+    }
+    hoop(this.stand,1.07,3.52,.055,dark);
+    for(let i=0;i<3;i++) {
+      const angle = Math.PI*2/3*i;
+      add(this.stand,new THREE.BoxGeometry(.11,.29,.66),
+        [.88*Math.sin(angle),3.59,.88*Math.cos(angle)],[0,angle,0]);
+    }
+    this.setTop('open');
+  }
+
+  setTop(top) {
+    this.state.top = top;
+    this.grill.visible = top === 'grill';
+    this.stand.visible = top === 'boil';
+    this.setFlameLevel(this.state.flameLevel);
   }
 
   _buildGuideLines() {
@@ -834,7 +914,8 @@ export class BiomassStoveViewer {
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: 0.3,
+      size: .18,
+      depthTest: false,
       map: createSoftParticleTexture(),
       vertexColors: true,
       transparent: true,
@@ -855,9 +936,9 @@ export class BiomassStoveViewer {
     this.container.appendChild(this.pinLayer);
 
     this.pinDefs = [
-      { id: 'lid', label: '01 TOP RING', group: () => this.lidGroup, local: new THREE.Vector3(1.15, 3.62, 0.45) },
+      { id: 'lid', label: '01 TOP RING', group: () => this.lidGroup, local: new THREE.Vector3(1.05, 3.45, 0.27) },
       { id: 'inner', label: '02 GASIFIER CORE', group: () => this.innerGroup, local: new THREE.Vector3(-0.98, 2.45, 0.35) },
-      { id: 'outer', label: '03 OUTER SHELL', group: () => this.outerGroup, local: new THREE.Vector3(1.24, 1.9, 0.65) },
+      { id: 'outer', label: '03 OUTER SHELL', group: () => this.outerGroup, local: new THREE.Vector3(1.18, 1.75, 0.52) },
       { id: 'intake', label: '04 AIR INTAKE', group: () => this.outerGroup, local: new THREE.Vector3(-0.55, 0.55, 1.24) },
     ];
 
@@ -866,7 +947,9 @@ export class BiomassStoveViewer {
       btn.type = 'button';
       btn.className = 'pin-callout';
       btn.dataset.pinPart = def.id;
-      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label">${def.label}</span>`;
+      btn.dataset.label = 'part_' + def.id + '_name';
+      btn.setAttribute('aria-label', translate(btn.dataset.label));
+      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label" data-i18n="${btn.dataset.label}">${translate(btn.dataset.label)}</span>`;
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.selectPart(def.id);
@@ -895,7 +978,7 @@ export class BiomassStoveViewer {
       worldPos.project(this.camera);
 
       const visible = worldPos.z < 1;
-      const x = (worldPos.x * 0.5 + 0.5) * w;
+      const x = THREE.MathUtils.clamp((worldPos.x * 0.5 + 0.5) * w, 46, w-46);
       const y = (-worldPos.y * 0.5 + 0.5) * h;
 
       el.style.opacity = visible ? '1' : '0';
@@ -915,6 +998,12 @@ export class BiomassStoveViewer {
       this.renderer.setSize(w, h);
     };
     window.addEventListener('resize', this._onResize);
+    this.sizeObserver = new ResizeObserver(this._onResize);
+    this.sizeObserver.observe(this.container);
+    this._bindPicking();
+  }
+
+  _bindPicking() {
 
     if (this.options.interactive) {
       let downPos = { x: 0, y: 0 };
@@ -928,7 +1017,10 @@ export class BiomassStoveViewer {
         this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         this.raycaster.setFromCamera(this.pointer, this.camera);
-        const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
+        const hits = this.raycaster.intersectObjects(this.clickableMeshes, false).filter(({object}) => {
+          for (let node = object; node; node = node.parent) if (!node.visible) return false;
+          return true;
+        });
         if (hits.length > 0) {
           this.selectPart(hits[0].object.userData.partId);
         }
@@ -940,6 +1032,8 @@ export class BiomassStoveViewer {
 
   setExplode(value) {
     this.state.targetExplode = Math.max(0, Math.min(1, value));
+    const f = this.state.targetExplode;
+    this.flyTo([4.2 + f*1.1,5.7 + f*1.9,8.1 + f*4.1],[0,2.18 + f*1.3,0]);
   }
 
   setCutaway(enabled) {
@@ -958,10 +1052,11 @@ export class BiomassStoveViewer {
     const lv = Math.max(0, Math.min(2, Number(level)));
     this.state.flameLevel = lv;
     this.state.fire = lv > 0;
+    this.bed.visible = this.state.fire;
     this.flameGroup.visible = lv > 0;
     this.sparkGroup.visible = lv > 0;
     this.fireLight.visible = lv > 0;
-    this.flameMat.size = lv === 2 ? 1.18 : 0.88;
+    this.flameMat.size = this.state.top === 'open' ? (lv === 2 ? .93 : .74) : .36;
     this.emberMat.emissiveIntensity = lv === 2 ? 2.4 : lv === 1 ? 1.45 : 0.08;
   }
 
@@ -1015,7 +1110,7 @@ export class BiomassStoveViewer {
   }
 
   resetCamera() {
-    this.flyTo([5.5, 4.1, 6.2], [0, 1.85, 0]);
+    this.flyTo([4.2, 5.7, 8.1], [0, 2.18, 0]);
   }
 
   selectPart(partId) {
@@ -1029,8 +1124,16 @@ export class BiomassStoveViewer {
     if (this.disposed) return;
     requestAnimationFrame(() => this._animate());
 
+    if (document.hidden) return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
-    const t = this.clock.elapsedTime;
+    const t = this.reducedMotion.matches ? 0 : this.clock.elapsedTime;
+    const particleDelta = this.reducedMotion.matches ? 0 : dt;
+    if (this.reducedMotion.matches && this.cameraFlight) {
+      this.camera.position.copy(this.cameraFlight.pos);
+      this.controls.target.copy(this.cameraFlight.target);
+      this.cameraFlight = null;
+      this.state.explode = this.state.targetExplode;
+    }
 
     // Smooth camera flight
     if (this.cameraFlight) {
@@ -1046,28 +1149,28 @@ export class BiomassStoveViewer {
     const ex = this.state.explode;
 
     this.outerGroup.position.y = -ex * 0.4;
-    this.innerGroup.position.y = ex * 1.75;
-    this.lidGroup.position.y = ex * 3.05;
+    this.innerGroup.position.y = ex * 2.95;
+    this.lidGroup.position.y = ex * 3.95;
     this.guideLineMat.opacity = ex * 0.6;
 
     if (!this.cameraFlight) {
-      const desiredTargetY = 1.85 + ex * 1.05;
+      const desiredTargetY = 2.18 + ex * 1.3;
       this.controls.target.y += (desiredTargetY - this.controls.target.y) * Math.min(1, dt * 5);
     }
 
     // Animate Flames & Sparks
     if (this.state.fire) {
       const turbo = this.state.flameLevel === 2;
-      const maxH = turbo ? 2.45 : 1.7;
+      const maxH = this.state.top === 'open' ? (turbo ? 1.94 : 1.24) : (turbo ? .57 : .36);
       const speedMul = turbo ? 1.55 : 1.0;
 
       const posAttr = this.flamePoints.geometry.attributes.position;
       const colAttr = this.flamePoints.geometry.attributes.color;
-      const baseFireY = 3.25 + this.innerGroup.position.y * 0.45;
+      const baseFireY = 3.2 + this.innerGroup.position.y;
 
       for (let i = 0; i < this.flameParticles.length; i++) {
         const p = this.flameParticles[i];
-        p.y += p.speed * speedMul * dt;
+        p.y += p.speed * speedMul * particleDelta;
         if (p.y > maxH) {
           p.y = 0;
           p.angle = Math.random() * Math.PI * 2;
@@ -1086,8 +1189,7 @@ export class BiomassStoveViewer {
         );
 
         if (turbo && life < 0.25) {
-          // Intense blue-white gasification core in Turbo mode
-          colAttr.setXYZ(i, 0.85, 0.92, 1.0);
+          colAttr.setXYZ(i, 1.0, 0.64, 0.22);
         } else {
           colAttr.setXYZ(i, 1.0, Math.max(0.18, 0.88 - life * 0.7), Math.max(0.02, 0.35 - life * 0.35));
         }
@@ -1099,8 +1201,8 @@ export class BiomassStoveViewer {
       const sPos = this.sparkPoints.geometry.attributes.position;
       for (let i = 0; i < this.sparks.length; i++) {
         const s = this.sparks[i];
-        s.y += s.vy * speedMul * dt;
-        if (s.y > maxH + 1.4) {
+        s.y += s.vy * speedMul * particleDelta;
+        if (s.y > maxH + (this.state.top === 'open' ? 1.4 : 0)) {
           s.y = 0.2;
           s.x = (Math.random() - 0.5) * 0.75;
           s.z = (Math.random() - 0.5) * 0.75;
@@ -1119,54 +1221,62 @@ export class BiomassStoveViewer {
       this.fireLight.position.y = baseFireY + 0.8;
     }
 
-    // Animate Secondary-Air Gasification Flow
-    if (this.state.airflow) {
-      const posAttr = this.airflowPoints.geometry.attributes.position;
-      const colAttr = this.airflowPoints.geometry.attributes.color;
-
-      for (let i = 0; i < this.airParticles.length; i++) {
-        const p = this.airParticles[i];
-        p.t = (p.t + p.speed * dt) % 1;
-        const s = p.t;
-        let x, y, z;
-
-        if (s < 0.28) {
-          const k = s / 0.28;
-          x = p.lane * (1 - k * 0.3);
-          y = 0.52 + Math.sin(k * Math.PI) * 0.08;
-          z = 1.95 - k * 1.45;
-          colAttr.setXYZ(i, 0.22, 0.74, 0.97);
-        } else if (s < 0.65) {
-          const k = (s - 0.28) / 0.37;
-          const r = 1.06 - k * 0.14;
-          const ang = p.angle + k * 0.8;
-          x = Math.cos(ang) * r;
-          y = 0.65 + k * 2.35;
-          z = Math.sin(ang) * r;
-          colAttr.setXYZ(i, 0.22 + k * 0.76, 0.74 - k * 0.15, 0.97 - k * 0.75);
+    // Air can reach the bed via the grate and lower side holes. Above the front the central
+    // stream represents wood gas, not primary air bypassing the fuel.
+    this.airflowGroup.visible = this.state.airflow && ex < .03;
+    if (this.airflowGroup.visible) {
+      const {position, color} = this.airflowPoints.geometry.attributes;
+      this.airParticles.forEach((p,i) => {
+        p.t = (p.t + p.speed * particleDelta) % 1;
+        const side = i % 3 !== 0;
+        const lower = i % 3 === 1;
+        const dir = p.lane < 0 ? -1 : 1;
+        const x = side ? dir * 1.06 : p.lane;
+        const z = side ? .11*Math.sin(p.angle) : .48*Math.sin(p.angle);
+        // Sample openings in the upper two and lower three rows.
+        const port = lower ? .924 + (i%5%3)*.352 : 3.036 - (i%2)*.352;
+        const t = p.t;
+        let px=x, py=.37, pz=z;
+        if (lower && t>.26) {
+          const progress = (t-.26)/.74;
+          py = progress < .43 ? .37+(port-.37)*progress/.43 :
+            progress < .61 ? port : port+(1.79-port)*(progress-.61)/.39;
+          px=x*(1-.52*THREE.MathUtils.clamp((progress-.43)/.18,0,1));
+        } else if (t < .18) {
+          px=p.lane;
+          pz=1.95-(1.95-z)*t/.18;
+        } else if(t < .26) {
+          px=p.lane + (x-p.lane)*(t-.18)/.08;
+        } else if(t < .74) {
+          py=.37 + ((side ? port : 3.02)-.37)*(t-.26)/.48;
+        } else if(t < .84) {
+          px=x*(1-.62*(t-.74)/.1);
+          py=side ? port : 3.02;
         } else {
-          const k = (s - 0.65) / 0.35;
-          const r = (1 - k * 0.72) * 0.82;
-          const ang = p.angle + 0.8 + k * 1.4;
-          x = Math.cos(ang) * r;
-          y = 3.0 + k * 1.55;
-          z = Math.sin(ang) * r;
-          colAttr.setXYZ(i, 1.0, 0.48 - k * 0.18, 0.12);
+          px=x*.38;
+          py=(side ? port : 3.02)+(t-.84)*(this.state.top==='open'?7:3);
         }
-
-        posAttr.setXYZ(i, x, y + this.outerGroup.position.y * 0.3, z);
-      }
-      posAttr.needsUpdate = true;
-      colAttr.needsUpdate = true;
+        const gas = this.state.fire && !lower && (side ? t>.82 : py>=1.79);
+        const hot = this.state.fire && side && py>.7;
+        p.tint=gas?'#ff7532':hot?'#ffd05c':'#62d8ff';
+        if (gas) color.setXYZ(i,1,.23,.05);
+        else if (hot) color.setXYZ(i,1,.65,.08);
+        else color.setXYZ(i,.15,.73,1);
+        position.setXYZ(i,px,py,pz);
+      });
+      position.needsUpdate = color.needsUpdate = true;
     }
 
     this.controls.update();
+    this.scene.updateMatrixWorld();
+    this.camera.updateMatrixWorld();
     this._updateCalloutPins();
     this.renderer.render(this.scene, this.camera);
   }
 
   dispose() {
     this.disposed = true;
+    this.sizeObserver.disconnect();
     window.removeEventListener('resize', this._onResize);
     if (this._onPointerDown) {
       this.renderer.domElement.removeEventListener('pointerdown', this._onPointerDown);

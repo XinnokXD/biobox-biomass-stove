@@ -1,37 +1,31 @@
-import { initNavigation, getLang, TRANSLATIONS } from './i18n.js';
+import { initNavigation } from './i18n.js';
 
 initNavigation('impact');
+const form = document.getElementById('cost-sheet');
+const field = id => document.getElementById(id);
+const format = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
+const printButton = field('print-cost');
+const cents = key => field(key).disabled ? 0 : Math.round(field(key).valueAsNumber * 100);
+const extras = ['grill_cost', 'pot_cost'];
 
-const hoursInput = document.getElementById('calc-hours');
-const hhInput = document.getElementById('calc-households');
-const hoursVal = document.getElementById('calc-hours-val');
-const hhVal = document.getElementById('calc-households-val');
-const resMoney = document.getElementById('res-money');
-const resCo2 = document.getElementById('res-co2');
-const resCans = document.getElementById('res-cans');
-
-function updateCalculator() {
-  const dict = TRANSLATIONS[getLang()] || TRANSLATIONS.th;
-  const hrs = Number(hoursInput.value);
-  const hh = Number(hhInput.value);
-
-  hoursVal.textContent = `${hrs.toFixed(1)} ${dict.calc_unit_hr}`;
-  hhVal.textContent = `${hh.toLocaleString()} ${dict.calc_unit_hh}`;
-
-  // Estimated savings vs LPG/charcoal: ~5 THB per cooking hour saved using local agri-waste
-  const annualBaht = Math.round(hrs * 5 * 365 * hh);
-  // Estimated ~0.6 kg CO2e displaced per cooking hour
-  const annualCo2 = Math.round(hrs * 0.6 * 365 * hh);
-  // Each stove upcycles 2 metal containers (1 square biscuit tin + 1 cylindrical paint can)
-  const cansUpcycled = hh * 2;
-
-  resMoney.textContent = `฿${annualBaht.toLocaleString()}`;
-  resCo2.textContent = `${annualCo2.toLocaleString()} ${dict.calc_kg_unit}`;
-  resCans.textContent = `${cansUpcycled.toLocaleString()} ${dict.calc_cans_unit}`;
+function calculate() {
+  for (const key of extras) field(key).disabled = !field('use-' + key).checked;
+  const valid = form.checkValidity();
+  printButton.disabled = !valid;
+  form.querySelector('[role=alert]').hidden = valid;
+  const subtotal = ['tin','drum','fittings','labor','misc'].reduce((n,key)=>n+cents(key),0);
+  const extra = extras.reduce((n,key)=>n+cents(key),0);
+  const count = field('quantity').valueAsNumber;
+  const show = (key,n) => field(key).value = valid ? '฿' + format.format(n / 100) : '—';
+  show('base-price',subtotal);
+  show('extra-price',extra);
+  show('unit-price',subtotal+extra);
+  show('group-price',(subtotal+extra)*count);
+  show('local-wages',cents('labor')*count);
 }
-
-hoursInput.addEventListener('input', updateCalculator);
-hhInput.addEventListener('input', updateCalculator);
-window.addEventListener('biobox:langchange', updateCalculator);
-
-updateCalculator();
+form.addEventListener('input',calculate);
+form.addEventListener('reset',()=>setTimeout(calculate,0));
+form.addEventListener('submit',event=>event.preventDefault());
+printButton.onclick=()=>window.print();
+window.addEventListener('pageshow',calculate);
+calculate();
