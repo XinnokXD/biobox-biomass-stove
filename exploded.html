@@ -11,7 +11,8 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
     <link rel="stylesheet" href="./src/styles/secondary.css" />
-  <link rel="stylesheet" href="./src/styles/glass.css">
+    <link rel="stylesheet" href="./src/styles/glass.css" />
+    <link rel="stylesheet" href="./src/styles/show.css">
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
@@ -59,19 +60,6 @@
               </div>
             </div>
 
-            <!-- Classroom Presentation Mode Floating HUD -->
-            <div class="present-hud" id="present-hud">
-              <div class="present-slide-info" aria-live="polite">
-                <span class="present-slide-kicker" id="present-kicker"></span>
-                <h2 id="present-title"></h2>
-                <p id="present-desc"></p>
-              </div>
-              <div class="present-controls">
-                <button type="button" class="btn btn-secondary" id="present-prev" data-i18n="prev"></button>
-                <button type="button" class="btn btn-primary" id="present-next" data-i18n="next"></button>
-                <button type="button" class="btn btn-secondary" id="btn-exit-present" data-i18n="btn_exit_present"></button>
-              </div>
-            </div>
           </div>
 
           <aside class="studio-panel">
@@ -188,6 +176,57 @@
     </main>
 
     <footer class="site-footer" id="site-footer"></footer>
-    <script type="module" src="./src/js/exploded.js"></script>
+    <section class="show" id="present-hud" role="dialog" aria-modal="true" data-label="cta_present" hidden>
+      <header class="show-head">
+        <div class="show-brand"><img src="./favicon.svg" alt="" width="30" height="35">BIOBOX</div>
+        <div class="show-tools crystal">
+          <button id="show-lang" data-label="language">TH</button>
+          <button id="show-full" data-icon="expand" data-label="ps_full" aria-pressed="false"></button>
+          <button id="btn-exit-present" data-label="btn_exit_present" data-icon="close"></button>
+        </div>
+      </header>
+      <div class="show-stage">
+        <canvas id="show-stove" tabindex="0" data-label="ps_orbit"></canvas>
+        <div id="show-measures" hidden>
+          <div><span data-i18n="ps_lid"></span><strong>Ø 20</strong></div>
+          <div><span data-i18n="ps_core"></span><strong>Ø 19.6 × 26</strong></div>
+          <div><span data-i18n="ps_body"></span><strong>24 × 24 × 33</strong></div>
+        </div>
+        <div id="show-wipe" hidden>
+          <div class="wipe-handle"><span data-icon="compare" class="crystal"></span></div>
+          <input type="range" id="show-xray" min="0" max="100" value="84" data-label="ps_inside">
+        </div>
+      </div>
+      <div class="show-story">
+        <div id="present-kicker"><span id="show-number"></span><i></i><span id="show-chapter"></span></div>
+        <div class="show-text" aria-live="polite" aria-atomic="true">
+          <h1 id="present-title"></h1>
+          <p id="present-desc"></p>
+        </div>
+        <div class="scene-details">
+          <span class="show-tip" data-detail="0"><span data-icon="compare"></span><span data-i18n="ps_drag"></span></span>
+          <span class="show-tip" data-detail="1" hidden><span data-icon="size"></span><span data-i18n="ps_units"></span></span>
+          <div class="show-key" data-detail="2" hidden>
+            <span data-i18n="j_cold"></span><span data-i18n="j_warm"></span><span data-i18n="j_gas"></span>
+          </div>
+          <div class="show-air" data-detail="3" hidden>
+            <label for="show-inlet"><span data-icon="wind"></span><span data-i18n="ps_air"></span></label>
+            <input id="show-inlet" type="range" min="10" max="100" value="75">
+            <output for="show-inlet">75%</output>
+          </div>
+          <div class="show-picks crystal" data-detail="4" role="group" data-label="choose_top" hidden>
+            <button data-accessory="grill"><span data-icon="rack"></span><span data-i18n="grill"></span></button>
+            <button data-accessory="boil"><span data-icon="kettle"></span><span data-i18n="boil"></span></button>
+          </div>
+        </div>
+      </div>
+      <nav class="show-dock crystal" data-label="ps_nav">
+        <button id="show-play" data-icon="start" data-label="ps_play" aria-pressed="false"></button>
+        <button id="present-prev" data-icon="down" data-label="prev"></button>
+        <div id="show-steps"></div>
+        <button id="present-next" data-icon="down" data-label="next"></button>
+      </nav>
+    </section>
+    <script type="module" src="./src/js/show.js"></script>
   </body>
 </html>

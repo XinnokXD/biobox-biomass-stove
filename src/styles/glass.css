@@ -8,17 +8,17 @@
   --light-x:20%;
 }
 @media screen {
-  .nav-inner,.modes,.section-lens,.simulation,.spot-card,.panel-box,.part-info,.team-banner,.team-card,.card,.calc-box,.present-mode .present-hud,.nav-links.open,#languages {
+  .nav-inner,.modes,.section-lens,.simulation,.spot-card,.panel-box,.part-info,.team-banner,.team-card,.card,.calc-box,.nav-links.open,#languages {
     border:1px solid #e2fff83d;
     box-shadow:var(--glass-shadow);
     background:radial-gradient(ellipse 65% 140% at var(--light-x) -60%,#ffffff25,transparent 68%),var(--glass-fill);
     -webkit-backdrop-filter:saturate(155%) blur(18px);
     backdrop-filter:saturate(155%) blur(18px);
   }
-  .nav-inner,.modes,.section-lens,.simulation,.panel-box,.team-banner,.team-card,.card,.calc-box,.present-mode .present-hud {
+  .nav-inner,.modes,.section-lens,.simulation,.panel-box,.team-banner,.team-card,.card,.calc-box {
     position:relative;
   }
-  :is(.nav-inner,.modes,.panel-box,.section-lens,.simulation,.team-card,.card,.calc-box,.team-banner,.present-mode .present-hud,.btn,.present-btn,.mode-lens,.spot-card,.point,.full-switch,.measure-switch,.slice i,.cut-captions button[aria-pressed=true],.chip-btn.active)::before{
+  :is(.nav-inner,.modes,.panel-box,.section-lens,.simulation,.team-card,.card,.calc-box,.team-banner,.btn,.present-btn,.mode-lens,.spot-card,.point,.full-switch,.measure-switch,.slice i,.cut-captions button[aria-pressed=true],.chip-btn.active)::before{
     content:"";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;z-index:1;padding:1px;
     background:var(--fine-edge);
     -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
@@ -103,9 +103,7 @@
   .studio-viewport-card{box-shadow:var(--glass-shadow)}
   .thermal-scale,.viewport-legend,.pin-callout{background:#0c221f97;backdrop-filter:blur(15px) saturate(1.4);box-shadow:inset 0 1px 2px #fffa,0 5px 12px #010d0b26;border-color:#fffe}
   .thermal-scale,.viewport-legend{border-color:#f0fff535;box-shadow:inset 0 1px 2px #ffffff30,0 5px 12px #010d0b26}
-  body.present-mode .present-hud{margin:0 1.7% 1.7%;border-radius:28px;background-color:#0c201cc9;border:1px solid #effff52b;padding:20px 2.6%}
-  .present-mode .studio-viewport-card{background:radial-gradient(ellipse at 65% 12%,#56877d3a,transparent 62%),radial-gradient(ellipse at 20% 89%,#bd6f372e,transparent 47%),#0a1c18}
-  .present-mode .studio-viewport-card::before{bottom:0}
+
   body:not(.home):not(.present-mode){background-image:linear-gradient(180deg,#071310a8,#07110f min(74vw,820px)),url('/photos/biobox.webp'),radial-gradient(ellipse 74% 34% at 30% 62%,#214e3e99,transparent);background-size:100% auto,100% auto,cover}
 }
 @media(max-width:740px) {
@@ -120,7 +118,7 @@
   .home .hero-actions{margin-top:23px}
   .home .hero-actions .btn{min-height:51px}
   .inside::before{background:radial-gradient(ellipse 75% 38% at 22% 37%,#346952a6,transparent),radial-gradient(ellipse 60% 29% at 76% 26%,#a55e293d,transparent)}
-  body.present-mode .present-hud{border-radius:25px;margin:0 11px max(11px,env(safe-area-inset-bottom));padding:17px}
+
   body:not(.home):not(.present-mode){background-size:100% auto,auto 330px,cover;background-position:top,70% top,center;background-image:linear-gradient(180deg,#071310ad,#07110f 330px),url('/photos/biobox.webp'),radial-gradient(ellipse 92% 34% at 20% 72%,#214e3e87,transparent)}
 }
 @media(max-width:370px){
@@ -128,10 +126,7 @@
   .modes button{gap:5px}
   .modes b{font-size:.86rem}
   .nav-inner{padding-inline:12px 8px}
-  body.present-mode .present-hud{padding:12px;margin:0 6px 6px}
-}
-@media(max-height:490px) and (orientation:landscape){
-  body.present-mode .present-hud{margin:10px;padding:12px;align-self:stretch;justify-content:safe center}
+
 }
 @media(prefers-reduced-motion:reduce){
   :is(.btn,.present-btn,.modes button,.cut-captions button,.point,.measure-switch,.full-switch):active{scale:1}
@@ -164,7 +159,7 @@
       background-color:#27312a78;
       box-shadow:inset 0 2px 4px #ffffff9c,inset 1px -2px 5px #d3f1ff6e,0 2px 8px #0514125c;
     }
-    .section-lens,.btn,.present-hud {transition:--light-x .35s ease-out,scale .2s,box-shadow .24s}
+    .section-lens,.btn {transition:--light-x .35s ease-out,scale .2s,box-shadow .24s}
     .section-lens .cut-captions [aria-pressed=true]{background-color:#8ac0b425}
     .section-lens,.simulation{background-color:#19373247}
     .section-lens:before{inset:0}
@@ -176,8 +171,7 @@
     .nav-links.open{z-index:4}
     .spot-card{z-index:6}
     .panel-box,.team-card,.calc-box,.team-banner,.card{background-color:#0b211e78}
-    .present-mode .present-hud{text-shadow:0 1px 8px #00110d38}
-    .present-mode .present-controls .btn-primary{text-shadow:none}
+
     .nav-inner:has(.nav-links.open),.nav-inner:has(#languages:not([hidden])) {backdrop-filter:blur(19px) saturate(1.55)}
     .point[aria-expanded=true] .icon{transform:rotate(45deg)}
     .site-header .nav-actions{position:relative;z-index:5}
@@ -235,7 +229,7 @@
       .nav-links.open{max-height:calc(100dvh - 110px);overflow-y:auto}
     }
     @media(prefers-reduced-motion:reduce){
-      .mode-lens,.nav-inner,.modes,.btn,.section-lens,.present-hud{transition:none}
+      .mode-lens,.nav-inner,.modes,.btn,.section-lens{transition:none}
       .glass-contact::after{animation:none}
     }
   }

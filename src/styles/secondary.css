@@ -204,92 +204,6 @@
 .dot-warm { background: #facc15; }
 .dot-hot { background: var(--ember); }
 
-/* Presentation Mode HUD */
-.present-hud {
-  display: none;
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  z-index: 15;
-  background: rgba(7, 9, 12, 0.9);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 18px 22px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-body.present-mode .site-header,
-body.present-mode .site-footer,
-body.present-mode .studio-top,
-body.present-mode .studio-panel {
-  display: none;
-}
-
-body.present-mode .studio-page {
-  padding: 0;
-}
-
-body.present-mode .studio-page .container {
-  max-width: 100%;
-  padding: 0;
-}
-
-body.present-mode .studio-layout {
-  grid-template-columns: 1fr;
-}
-
-body.present-mode .studio-viewport-card {
-  border-radius: 0;
-  border: none;
-}
-
-body.present-mode .studio-canvas {
-  height: 100vh;
-}
-
-body.present-mode .present-hud {
-  display: flex;
-}
-
-body.present-mode .viewport-legend {
-  bottom: 138px;
-}
-
-.present-slide-info {
-  max-width: 680px;
-}
-
-.present-slide-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--ember);
-  letter-spacing: 0.1em;
-  display: block;
-  margin-bottom: 4px;
-}
-
-.present-slide-info h2 {
-  font-size: 1.3rem;
-  margin-bottom: 4px;
-}
-
-.present-slide-info p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.present-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
 .studio-panel {
   display: flex;
   flex-direction: column;
@@ -611,15 +525,6 @@ input[type='range']::-webkit-slider-thumb {
 .part-info span{color:var(--ember-hover);font-size:.9rem}
 .part-info p{font-size:.95rem;line-height:1.5;margin-top:6px}
 .thermal-scale,.viewport-legend{font-size:.86rem}
-body.present-mode .studio-viewport-card{display:flex;flex-direction:column;height:100dvh;top:0;position:relative;background-color:#0b1919}
-body.present-mode .studio-page .container{width:100%}
-body.present-mode .studio-canvas{flex:1;height:0;min-height:0}
-body.present-mode .present-hud{position:relative;inset:auto;flex:none;background:#0b1616f2;border:0;border-top:1px solid var(--border-strong);border-radius:0;padding:24px 4%;gap:18px}
-body.present-mode .viewport-legend,body.present-mode .part-info,body.present-mode .pin-layer {display:none!important}
-.present-slide-info p{font-size:1rem;line-height:1.6}
-.present-slide-info h2{font-size:1.52rem}
-.present-slide-kicker{letter-spacing:.04em;font-size:.89rem}
-.present-controls .btn{padding:10px 18px;min-height:45px}
 .page-hero{padding-top:70px}
 .page-hero h1{max-width:820px}
 .studio-panel input[type=range]{height:8px;margin:10px 0}
@@ -632,15 +537,12 @@ body.present-mode .viewport-legend,body.present-mode .part-info,body.present-mod
   .studio-layout{grid-template-columns:minmax(0,1fr) 325px;gap:15px}
   .panel-box{padding:15px}
   .chip-btn{font-size:.87rem}
-  .present-controls .btn{padding:10px 14px;font-size:.93rem}
 }
 @media(max-width:850px){
   .studio-layout{grid-template-columns:100%}
   .studio-panel{display:grid;grid-template-columns:1fr 1fr}
   .studio-viewport-card{position:relative;top:auto}
   .studio-canvas{height:460px}
-  .present-hud{flex-direction:column;align-items:flex-start}
-  .present-slide-info{max-width:none}
 }
 @media(max-width:650px){
   .studio-page{padding-top:10px}
@@ -656,10 +558,6 @@ body.present-mode .viewport-legend,body.present-mode .part-info,body.present-mod
   .panel-title{margin-bottom:8px}
   .viewport-legend{bottom:6px;left:6px;line-height:1.3;font-size:.78rem;gap:2px;padding:6px 8px}
   .thermal-scale{font-size:.72rem;top:8px;right:8px;padding:6px 9px}
-  .present-slide-info h2{font-size:1.3rem}
-  body.present-mode .present-hud{padding:17px;gap:16px;max-height:51dvh;overflow:auto}
-  .present-controls{width:100%;gap:6px;justify-content:space-between}
-  .present-controls .btn{flex:1;padding:8px 10px;font-size:.9rem}
   .page-hero{padding:32px 0}
   .page-hero h1{font-size:2rem}
   .calc-box,.team-banner{padding:20px;gap:18px}
@@ -669,11 +567,6 @@ body.present-mode .viewport-legend,body.present-mode .part-info,body.present-mod
   .team-card p{clear:both}
 }
 @media(max-height:675px){.studio-viewport-card{position:relative;top:auto}}
-@media(max-height:490px) and (orientation:landscape){
-  body.present-mode .studio-viewport-card{flex-direction:row}
-  body.present-mode .studio-canvas{height:100%}
-  body.present-mode .present-hud{width:45%;max-height:none;padding:14px;overflow:auto;flex-direction:column;justify-content:center}
-}
 
 /* One editable bill of materials. Right-hand figures are derived from the left side. */
 .sheet {padding-top:10px}

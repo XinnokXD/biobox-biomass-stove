@@ -33,7 +33,7 @@ function mountRefraction() {
   svg.setAttribute('aria-hidden','true');
   svg.style.cssText='position:absolute;pointer-events:none;width:0;height:0;overflow:hidden';
   document.body.append(svg);
-  const nodes=document.querySelectorAll('.nav-inner,.modes,.slice i,.journey-console,.tool-picks,.mode-lens');
+  const nodes=document.querySelectorAll('.nav-inner,.modes,.slice i,.journey-console,.tool-picks,.show-dock,.show-tools,.mode-lens');
   const defs=new Map();
   const observer=new ResizeObserver(entries=>{
     for(const {target} of entries) {
@@ -66,7 +66,7 @@ function mountRefraction() {
 export function initGlass() {
   mountRefraction();
   const still=matchMedia('(prefers-reduced-motion: reduce)');
-  const targets=document.querySelectorAll('.nav-inner,.modes,.btn,.section-lens,.present-hud,.journey-console,.tool-picks');
+  const targets=document.querySelectorAll('.nav-inner,.modes,.btn,.section-lens,.show-dock,.show-tools,.journey-console,.tool-picks');
   for(const element of targets) {
     let frame=0;
     let x=0;

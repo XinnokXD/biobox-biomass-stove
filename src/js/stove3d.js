@@ -1124,7 +1124,7 @@ export class BiomassStoveViewer {
     if (this.disposed) return;
     requestAnimationFrame(() => this._animate());
 
-    if (document.hidden) return;
+    if (document.hidden || document.body.classList.contains('present-mode')) return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const t = this.reducedMotion.matches ? 0 : this.clock.elapsedTime;
     const particleDelta = this.reducedMotion.matches ? 0 : dt;
