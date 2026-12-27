@@ -1,3 +1,5 @@
+import { createFireColumn } from './fire-column.js';
+
 // Orthographic product illustration. All geometry (including the fuel and fittings)
 // is in centimetres. Y points up, Z faces the viewer. Scroll controls the camera
 // and the part transforms, while the clock drives only air, light and steam.
@@ -213,32 +215,24 @@ export class StoveScene {
         const x=sin(i*8.5)*6.8;
         dot([x,heatLine+sin(i*3.52+time*2)*.48,1],.14+.1*sin(i*2+time*3),'#ffa02b');
       }
-      shine([0,core+21,0],11,['#ff8304b9','#ff470069','#fc471000'],.88);
+      shine([0,core+21,0],11,['#ff83045c','#ff470032','#fc471000'],.88);
+      shine([0,core+15.4,0],8.3,['#ff780d66','#ff4e032f','#ff4e0300'],.26);
     });
-    const flame=(base,height,radius,amount)=>{
-      alpha(amount,()=>{
-        shine([0,base+1,0],radius*1.75,['#ffcc3e90','#f8540975','#ff6c0300'],.9);
-        const t=time*3.1;
-        for(let j=0;j<23;j++){
-          const phi=2.399*j,f=j/23;
-          const x=cos(phi)*radius*(1-f*.76),z=sin(phi)*radius*.52;
-          const length=height*(.46+.49*f+.21*sin(t*1.48+j*3.7));
-          const [bx,by]=pos([x,base,z]);
-          const size=s*(.73+.88*(1-f))*(radius/7.6);
-          const gap=length*s*ce;
-          const tip=bx+size*(.8*sin(t+j)+1.18*sin(.81*t+phi))-.19*x*s;
-          const wave=sin(1.65*t+phi)*size*2.7;
-          const hue=stops(c.createLinearGradient(bx,by,tip,by-gap),
-            f<.52?['#ffc531b4','#ff7b02ca','#ff510073','#ff7e0609']:['#fff9baee','#ffdf4cc9','#ff8b1e91','#ff781515']);
-          c.fillStyle=hue;
-          c.beginPath();c.moveTo(bx-size,by);
-          c.bezierCurveTo(bx-size*1.7,by-gap*.42,tip+wave-size*.73,by-gap*.58,tip,by-gap);
-          c.bezierCurveTo(tip+wave*.85,by-gap*.66,bx+size*1.85,by-gap*.38,bx+size,by);
-          c.quadraticCurveTo(bx,by+size*.7,bx-size,by);c.fill();
-        }
+    let drawFire;
+    if(fire>0){
+      this.fireColumn??=createFireColumn();
+      const texture=this.fireColumn(time,air,fire,angle,accessory);
+      const bed=core+13.2;
+      const left=ox-10*s,top=oy-(bed+30)*s*ce;
+      drawFire=()=>c.drawImage(texture,left,top,20*s,30*s*ce);
+      // Keep the flow arrows legible when viewed through the hot chamber.
+      // The seam between passes is hidden behind the solid rolled rim.
+      alpha(opened*fire*(1-.38*vent),()=>{
+        const cut=oy-s*((lid+.96)*ce-10*se);
+        c.beginPath();c.rect(left,cut,20*s,oy-cut);c.clip();
+        drawFire();
       });
-    };
-    flame(core+16,7+air*6,6.6,fire*opened);
+    }
     // Cut a sector from the drum wall. Its rolled edges and seven rows of
     // perforations stay on the same radius as the body turns.
     const frontA=angle-PI/2,frontB=angle+PI/2;
@@ -307,8 +301,18 @@ export class StoveScene {
       }
     });
     if(fire>0){
-      const height=(5.5+air*7.1)*(1-.84*accessory)*fire;
-      flame(lid+1.24,height,7.6,part(2.53,2.98)*(.48+.52*air));
+      const height=(3+air*11.8)*(1-.84*accessory)*fire;
+      alpha(part(2.53,2.98),()=>{
+        // The front arc of the mouth masks the column, even as the camera turns.
+        c.beginPath();c.moveTo(ox-10*s,0);
+        for(const point of circle(lid+1.08,9.95,frontA,frontB))c.lineTo(...pos(point));
+        c.lineTo(ox+10*s,0);c.closePath();
+        c.clip();drawFire();
+      });
+      alpha(exposure,()=>{
+        shine([0,lid+1.8,0],11,['#ffad345a','#ee50092b','#f4400000'],.48);
+        shine([0,lid+height*.42,0],13,['#ff8a1524','#ff610714','#ff620000'],1);
+      });
       alpha(exposure*(1-accessory*.88),()=>{
         for(let i=0;i<20;i++){
           const t=(time*(.26+.12*sin(i*5))+i*.623)%1;
