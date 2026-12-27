@@ -1,3 +1,5 @@
+@layer base, pages, glass;
+@layer base {
 @font-face{font-family:Space;src:url('/fonts/space.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Thai;src:url('/fonts/thai.woff2') format('woff2');font-weight:400 900;font-display:swap}
 :root {
@@ -98,3 +100,5 @@ p,.lead{color:var(--text-secondary);line-height:1.8;text-wrap:pretty}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 body:not(.home){background-image:linear-gradient(180deg,#071310a8,#07110f min(56vw,690px)),url('/photos/biobox.webp')}
+
+}

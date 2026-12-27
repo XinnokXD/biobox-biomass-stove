@@ -1,3 +1,5 @@
+@layer base, pages, glass;
+@layer pages {
 .card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -708,4 +710,6 @@ body.present-mode .viewport-legend,body.present-mode .part-info,body.present-mod
   .sheet .cost-field input[type=number]{width:70px}
   .sheet .cost-field:has(input:disabled){display:none}
   .sheet .totals{padding:12px}.sheet .final-price output{font-size:2rem}
+}
+
 }

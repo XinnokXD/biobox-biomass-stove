@@ -13,16 +13,16 @@
   <link rel="preload" href="./fonts/thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/home.css">
+  <link rel="stylesheet" href="./src/styles/glass.css">
 </head>
 <body class="home">
   <header class="site-header" id="site-header"></header>
   <main>
     <section class="hero" data-cooking="open" id="overview" aria-labelledby="hero-title">
       <div class="scene">
-        <img class="landscape" src="./photos/biobox.webp" fetchpriority="high" alt="ภาพจำลองเตาปี๊บยามเย็นที่ลานบ้าน" data-alt="forest_alt">
+        <img class="landscape" width="1672" height="941" src="./photos/biobox.webp" fetchpriority="high" alt="ภาพจำลองเตาปี๊บยามเย็นที่ลานบ้าน" data-alt="forest_alt">
         <img class="landscape accessory grill" src="./photos/grill.webp" fetchpriority="low" alt="">
         <img class="landscape accessory boil" src="./photos/boil.webp" fetchpriority="low" alt="">
-        <img class="landscape xray" src="./photos/core.webp" fetchpriority="low" alt="" aria-hidden="true">
         <div class="sparks" aria-hidden="true"></div>
         <button class="point point-lid" data-spot="lid" data-label="part_lid_name" aria-expanded="false" aria-controls="spot-card" data-icon="plus"></button>
         <button class="point point-wall" data-spot="outer" data-label="part_outer_name" aria-expanded="false" aria-controls="spot-card" data-icon="plus"></button>
@@ -39,10 +39,11 @@
           <p class="intro" aria-live="polite"><span data-i18n="home_lead">เริ่มจากปี๊บหนึ่งใบ ใช้กิ่งไม้แห้งเป็นเชื้อเพลิง</span> <span data-i18n="home_lead_end">ออกแบบให้ทำง่าย ซ่อมได้ในชุมชน</span></p>
           <div class="hero-actions">
             <a id="open-studio" href="./exploded.html" class="btn btn-primary"><span data-icon="cube"></span><span data-i18n="cta_explore3d">สำรวจโมเดล 3D</span></a>
-            <button class="btn btn-secondary" id="xray" type="button" aria-pressed="false"><span data-icon="scan"></span><span data-i18n="see_inside">ดูภาพ X-Ray</span></button>
+            <button class="btn btn-secondary" id="xray" type="button" aria-haspopup="dialog" aria-controls="xray-dialog"><span data-icon="scan"></span><span data-i18n="see_inside">ดูภาพ X-Ray</span></button>
           </div>
         </div>
         <div class="modes" role="group" data-label="choose_top">
+          <div class="mode-lens" aria-hidden="true"></div>
           <button data-top="open" aria-pressed="true">
             <i class="thumb fire-thumb"></i>
             <span><b data-i18n="open"></b><small data-i18n="open_small"></small></span>
@@ -78,20 +79,142 @@
       </div>
     </section>
     <section class="wrap inside" id="operation" aria-labelledby="insight-title">
-      <div class="cutaway-view">
-        <div class="comparison" style="--reveal:44%">
-          <img loading="lazy" src="./photos/core.webp" data-alt="cutaway_alt" alt="ภาพจำลองถังเผาไหม้ด้านใน">
-          <img loading="lazy" src="./photos/biobox.webp" data-alt="stove_alt" alt="ภาพตัวถังด้านนอก">
-          <span class="slice"><i data-icon="compare"></i></span>
-          <input type="range" min="0" max="100" value="44" data-label="slider_label" id="cut-slider">
-        </div>
-        <div class="cut-captions"><span data-i18n="outside"></span><span data-i18n="inside"></span></div>
+      <div class="cutaway-view" id="section-home">
+        <figure class="section-lens" id="stove-section">
+          <div class="comparison" style="--reveal:36%">
+            <svg class="elevation" viewBox="0 0 480 590" role="img" data-label="cutaway_alt" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="tin">
+                  <stop stop-color="#777a72"/><stop offset=".03" stop-color="#d5cfc2"/><stop offset=".09" stop-color="#acaaa1"/>
+                  <stop offset=".34" stop-color="#dfd9cd"/><stop offset=".63" stop-color="#b1afa7"/><stop offset=".91" stop-color="#d1cabe"/>
+                  <stop offset=".98" stop-color="#989990"/><stop offset="1" stop-color="#565851"/>
+                </linearGradient>
+                <linearGradient id="chamber">
+                  <stop stop-color="#262320"/><stop offset=".025" stop-color="#82796b"/><stop offset=".09" stop-color="#c1bcaf"/>
+                  <stop offset=".19" stop-color="#8a8376"/><stop offset=".29" stop-color="#d4cfc3"/><stop offset=".52" stop-color="#817768"/>
+                  <stop offset=".77" stop-color="#c9c8bb"/><stop offset=".92" stop-color="#797566"/><stop offset=".98" stop-color="#b1ae9d"/><stop offset="1" stop-color="#383833"/>
+                </linearGradient>
+                <linearGradient id="rim" x2="0" y2="1">
+                  <stop stop-color="#63594c"/><stop offset=".19" stop-color="#d8d6ce"/><stop offset=".34" stop-color="#faf8ed"/>
+                  <stop offset=".6" stop-color="#8d8984"/><stop offset=".83" stop-color="#3e403c"/><stop offset="1" stop-color="#131917"/>
+                </linearGradient>
+                <linearGradient id="case-light" x1="0" y1="0" x2=".4" y2="1">
+                  <stop stop-color="#080e1085"/><stop offset=".16" stop-color="#ebd6ac10"/>
+                  <stop offset=".42" stop-color="#fff4de38"/><stop offset=".5" stop-color="#8177631a"/><stop offset="1" stop-color="#1b221f52"/>
+                </linearGradient>
+                <linearGradient id="fire-edge" x2="0" y2="1">
+                  <stop stop-color="#f96120"/><stop offset=".28" stop-color="#e87027" stop-opacity=".23"/><stop offset=".55" stop-color="#fff3cc" stop-opacity=".03"/>
+                  <stop offset=".88" stop-color="#15171d" stop-opacity=".24"/><stop offset="1" stop-color="#080e0c" stop-opacity=".5"/>
+                </linearGradient>
+                <linearGradient id="dark-well" x2="0" y2="1">
+                  <stop stop-color="#0a0b0a"/><stop offset=".58" stop-color="#0e1213"/><stop offset="1" stop-color="#2c3331"/>
+                </linearGradient>
+                <linearGradient id="recess">
+                  <stop stop-color="#000" stop-opacity=".75"/><stop offset=".25" stop-color="#120a05" stop-opacity="0"/>
+                  <stop offset=".72" stop-color="#150e06" stop-opacity="0"/><stop offset="1" stop-opacity=".7"/>
+                </linearGradient>
+                <linearGradient id="fade-up" x2="0" y2="1">
+                  <stop stop-color="#000"/><stop offset=".19" stop-color="white"/><stop offset="1" stop-color="white"/>
+                </linearGradient>
+                <linearGradient id="fade-sides">
+                  <stop stop-color="black"/><stop offset=".19" stop-color="white"/><stop offset=".82" stop-color="white"/><stop offset="1" stop-color="black"/>
+                </linearGradient>
+                <radialGradient id="radiance"><stop stop-color="#ff6c1d" stop-opacity=".57"/><stop offset="1" stop-color="#ff5400" stop-opacity="0"/></radialGradient>
+                <radialGradient id="ground"><stop stop-color="#000" stop-opacity=".92"/><stop offset="1" stop-opacity="0"/></radialGradient>
+                <radialGradient id="fire-port" cx=".5" cy=".75"><stop stop-color="#ffc167"/><stop offset="1" stop-color="#7a2403"/></radialGradient>
+                <filter id="brush" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency=".54 .82" numOctaves="3" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                </filter>
+                <pattern id="marks" patternUnits="userSpaceOnUse" width="96" height="128">
+                  <rect width="96" height="128" filter="url(#brush)" opacity=".75"/>
+                  <path stroke="#413421" stroke-opacity=".28" stroke-width=".6" d="M7 91l21-4M39 49l24-4M80 27l-4 12M21 113l9-2M19 111l9-1M11 39l17-4M33 34l4-1M76 118l6 3"/>
+                  <path stroke="#fff" stroke-opacity=".46" stroke-width=".6" d="M8 93l21-4M42 49l21-3M81 27l-4 12M21 114l9-2M19 112l9-1M11 40l17-4M33 35l4-1M76 119l6 3"/>
+                </pattern>
+                <mask id="flame-top"><rect x="132" y="15" width="216" height="120" fill="url(#fade-up)"/></mask>
+                <mask id="flame-sides"><rect x="132" y="15" width="216" height="120" fill="url(#fade-sides)"/></mask>
+                <clipPath id="cut-window"><path d="M183 135H297V437H183Z"/></clipPath>
+                <clipPath id="face-limit"><rect id="cover-width" x="0" y="0" width="172.8" height="590"/></clipPath>
+                <path id="front-sheet" fill-rule="evenodd" d="M96 135h288v396H96Z M126 419h228v96H126Z"/>
+                <image id="fuel-texture" href="./photos/fuel.webp" x="132" y="15" width="216" height="432" preserveAspectRatio="xMidYMax slice"/>
+                <g id="hole-row">
+                  <ellipse cx="129" rx="2.7" ry="6.5"/><ellipse cx="144" rx="4.7" ry="6.5"/><ellipse cx="166" rx="6" ry="6.5"/>
+                  <ellipse cx="314" rx="6" ry="6.5"/><ellipse cx="336" rx="4.7" ry="6.5"/><ellipse cx="351" rx="2.7" ry="6.5"/>
+                </g>
+                <g id="ports" stroke-width="1.35">
+                  <use href="#hole-row" y="165"/><use href="#hole-row" y="207"/><use href="#hole-row" y="249"/>
+                  <use href="#hole-row" y="291"/><use href="#hole-row" y="333"/><use href="#hole-row" y="375"/><use href="#hole-row" y="417"/>
+                </g>
+                <pattern id="grate" patternUnits="userSpaceOnUse" width="10" height="8"><rect width="7" height="8" fill="url(#rim)"/></pattern>
+              </defs>
+              <!-- Front elevation at 12 drawing units per centimetre. Both views share the body, fire and intake. -->
+              <ellipse cx="240" cy="532" rx="203" ry="16" fill="url(#ground)"/>
+              <ellipse cx="240" cy="134" rx="150" ry="108" fill="url(#radiance)"/>
+              <g mask="url(#flame-top)" style="mix-blend-mode:screen"><g mask="url(#flame-sides)"><use href="#fuel-texture"/></g></g>
+              <rect id="case-elevation" x="96" y="135" width="288" height="396" rx="5" fill="url(#tin)"/>
+              <rect x="103" y="139" width="274" height="380" fill="url(#dark-well)"/>
+              <path d="M104 141h272v370l-19-22H122l-18 22Z" fill="#090e0e"/>
+              <path d="M105 144h270v5H105ZM104 518l18-29h235l19 29Z" fill="#999182" opacity=".24"/>
+              <path d="M121 154H110v340l12-10ZM359 154h11v340l-12-10Z" fill="#809896" opacity=".13"/>
+              <g id="drum-elevation">
+                <rect id="chamber-elevation" x="122.4" y="135" width="235.2" height="312" fill="url(#chamber)"/>
+                <rect x="122.4" y="135" width="235.2" height="312" fill="url(#fire-edge)" opacity=".68"/>
+                <rect x="122.4" y="135" width="235.2" height="312" fill="url(#marks)" opacity=".58" style="mix-blend-mode:overlay"/>
+                <use href="#ports" y="1.6" stroke="#ffefd3" fill="#f9ead6" opacity=".8"/>
+                <use href="#ports" fill="#0d100f" stroke="#342c27"/>
+                <use href="#hole-row" y="165" fill="url(#fire-port)"/><use href="#hole-row" y="207" fill="url(#fire-port)"/>
+                <rect x="181" y="135" width="118" height="304" fill="#443932" stroke="#d4c8aa"/>
+                <g clip-path="url(#cut-window)"><use href="#fuel-texture"/><rect x="183" y="135" width="114" height="302" fill="url(#recess)"/></g>
+                <rect x="181" y="437" width="118" height="6" fill="url(#grate)"/>
+                <rect x="120" y="441" width="240" height="6" rx="3" fill="url(#rim)"/>
+              </g>
+              <g id="steel-front" clip-path="url(#face-limit)">
+                <rect x="126" y="419" width="228" height="96" fill="url(#dark-well)"/>
+                <path d="M126 515 143 493H337L354 515Z" fill="#1e2423"/>
+                <rect x="126" y="419" width="228" height="96" fill="url(#recess)"/>
+                <use href="#front-sheet" fill="url(#tin)"/>
+                <use href="#front-sheet" fill="url(#case-light)"/>
+                <use href="#front-sheet" fill="url(#marks)" opacity=".65" style="mix-blend-mode:multiply"/>
+                <path d="M111 510V160Q111 155 116 155H364Q369 155 369 160V510" fill="none" stroke="#3e413a" stroke-width="3" opacity=".64"/>
+                <path d="M113 511V163Q113 158 118 158H362Q367 158 367 163V511" fill="none" stroke="#fff8e7" stroke-width="2" opacity=".67"/>
+                <rect x="126" y="419" width="228" height="96" fill="none" stroke="#1c201e" stroke-width="2"/>
+                <path d="M126 421H354M125 517H355" stroke="#f6f0df" stroke-width="1.25"/>
+              </g>
+              <rect x="118" y="122" width="244" height="12" fill="#30302d" stroke="#8b8c7c"/>
+              <rect x="116" y="121" width="248" height="5" fill="url(#rim)" rx="2.5"/>
+              <rect x="93" y="132" width="294" height="10" rx="4" fill="url(#rim)"/>
+              <rect x="94" y="523" width="292" height="9" rx="4" fill="url(#rim)"/>
+              <path d="M99 144v376M381 144v376" stroke="#faf2db" opacity=".71" stroke-width="1.6"/>
+              <g class="elevation-dims">
+                <path d="M85 135H51M85 531H51M61 135V531M56 140l10-10M56 536l10-10M96 540v24M384 540v24M96 556H384M90 562l12-12M378 562l12-12"/>
+                <path d="M394 135h35M367 447h62M419 135V447M413 141l12-12M413 453l12-12M122.4 458v29M357.6 458v29M122.4 474H357.6M116.4 480l12-12M351.6 480l12-12" class="drum-dims"/>
+                <g class="figures">
+                  <text transform="translate(48 333) rotate(-90)" data-i18n="height_case"></text>
+                  <text x="240" y="563" data-i18n="width_case"></text>
+                  <text transform="translate(448 291) rotate(-90)" class="drum-dims" data-i18n="height_drum"></text>
+                  <text x="240" y="481" class="drum-dims" data-i18n="width_drum"></text>
+                </g>
+              </g>
+            </svg>
+            <span class="slice"><i data-icon="compare"></i></span>
+            <input type="range" min="0" max="100" value="36" data-label="slider_label" id="cut-slider">
+            <button type="button" class="measure-switch" data-label="show_dims" data-icon="size" aria-pressed="true"></button>
+            <button type="button" class="full-switch" data-label="enlarge_section" data-icon="expand"></button>
+          </div>
+          <figcaption class="cut-captions" role="group" data-label="slider_label">
+            <button data-reveal="100"><span data-icon="cube"></span><span data-i18n="outside"></span></button>
+            <button data-reveal="36" aria-pressed="true"><span data-icon="compare"></span><span data-i18n="compare_view"></span></button>
+            <button data-reveal="0"><span data-icon="scan"></span><span data-i18n="inside"></span></button>
+          </figcaption>
+        </figure>
         <p class="caption" data-i18n="concept_note"></p>
       </div>
       <div class="explanation">
+        <div class="explain-intro">
         <span class="project-label"><i></i><span data-i18n="principle"></span></span>
         <h2 id="insight-title" data-i18n="inside_title"></h2>
         <p data-i18n="inside_intro"></p>
+        </div>
         <div class="parts">
           <details name="air" open><summary><span data-icon="wind"></span><span data-i18n="step_air"></span></summary><p data-i18n="step_air_desc"></p></details>
           <details name="air"><summary><span data-icon="layers"></span><span data-i18n="step_heat"></span></summary><p data-i18n="step_heat_desc"></p></details>
@@ -206,6 +329,10 @@
       <div class="safety-links"><a href="https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet" target="_blank" rel="noopener">CPSC · Carbon monoxide ↗</a>
         <a href="https://www.hse.gov.uk/safetybulletins/hotwork.htm" target="_blank" rel="noopener">HSE · Used containers ↗</a></div>
     </aside>
+    <dialog id="xray-dialog" data-label="cutaway_alt">
+      <div class="dialog-stage"></div>
+      <a class="btn btn-primary" href="./exploded.html?view=cutaway"><span data-icon="cube"></span><span data-i18n="air_cta"></span></a>
+    </dialog>
     <dialog id="blueprint" aria-labelledby="drawing-caption">
       <div class="drawing-toolbar"><strong id="drawing-caption" data-i18n="plan_tag"></strong>
         <button type="button" data-label="close" data-icon="close"></button>

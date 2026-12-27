@@ -1,3 +1,4 @@
+import { initGlass } from './glass.js';
 import { icon, renderIcons } from './icons.js';
 
 export const TRANSLATIONS = {
@@ -105,17 +106,14 @@ export const TRANSLATIONS = {
     "home_lead": "เริ่มจากปี๊บหนึ่งใบ ใช้กิ่งไม้แห้งเป็นเชื้อเพลิง",
     "home_lead_end": "ออกแบบให้ทำง่าย ซ่อมได้ในชุมชน",
     "see_inside": "ดูภาพ X-Ray",
-    "see_outside": "ดูภายนอก",
     "forest_alt": "ภาพจำลองเตาปี๊บจุดไฟด้านบนในลานบ้านกลางแจ้ง",
-    "forest_x_alt": "ภาพผ่าเตาปี๊บให้เห็นถังกลมเจาะรูหลายแถว มีไม้ด้านล่าง ถ่านด้านบน และช่องลมโล่งใต้ถัง",
-    "cutaway_alt": "ภาพตัดขวางแสดงถังเผาไหม้ด้านใน",
-    "stove_alt": "ภาพภายนอกของเตาเผาชีวมวล",
+    "cutaway_alt": "ภาพด้านหน้าปี๊บกว้าง 24 สูง 33 ซม. ถังกลมด้านในมีเส้นผ่านศูนย์กลาง 19.6 สูงประมาณ 26 ซม. เจาะรูรอบถังหลายแถว",
     "slider_label": "เลื่อนเปรียบเทียบตัวถังกับภาพตัดขวาง",
     "outside": "ภายนอก",
     "inside": "ภาพตัดขวาง",
     "principle": "หลักการทำงาน",
     "inside_title": "ทำไมถังกลมต้องเจาะรู",
-    "inside_intro": "กิ่งไม้แห้งคือชีวมวลที่เราใช้เป็นเชื้อเพลิง ลองลากเส้นกลางภาพดูรูหลายแถวรอบถังกลม แต่ละแถวเชื่อมช่องลมระหว่างผนังเข้ากับห้องเผาไหม้ที่ระดับต่างกัน",
+    "inside_intro": "ลากเส้นเพื่อเปิดผนังปี๊บ หรือแตะภาพตัดขวางเพื่อดูถังกลมทั้งใบ รูหลายแถวรอบถังเชื่อมช่องลมกับห้องเผาไหม้ที่ระดับต่างกัน",
     "step_air": "ใส่ไม้ในถังกลม จุดไฟด้านบน",
     "step_air_desc": "เมื่อแก๊สร้อนลอยออกทางปากเตา อากาศภายนอกจะไหลเข้าช่องสี่เหลี่ยมด้านล่าง ผ่านรอบถังกลมและเข้าสู่ชั้นไม้ทางรูที่อยู่ระดับเชื้อเพลิงได้",
     "step_heat": "ไม้ร้อนแล้วปล่อยแก๊สอะไร",
@@ -178,7 +176,7 @@ export const TRANSLATIONS = {
     "refs": "อ่านแหล่งอ้างอิง",
     "safe_title": "ก่อนนำไปใช้จริง",
     "safe_desc": "ทดลองเฉพาะกลางแจ้ง ห่างจากบ้าน เต็นท์ และวัสดุติดไฟ ควันไม้มีคาร์บอนมอนอกไซด์ที่มองไม่เห็นและไม่มีกลิ่น ให้ช่างตรวจโลหะ สารเคลือบ ขอบคม และความมั่นคงของขารอง หลีกเลี่ยงภาชนะที่เคยใส่สารเคมี เชื้อเพลิง หรือไม่ทราบประวัติ",
-    "concept_note": "ภาพจำลองเพื่ออธิบายโครงงาน",
+    "concept_note": "ภาพจำลองด้านหน้าอ้างอิงขนาดจากแบบของกลุ่ม",
     "cost_title": "ต้นทุนต่อใบ",
     "cost_note": "หน่วยเป็นบาท ตัวเลขเริ่มต้นเป็นตัวอย่างสำหรับลองคำนวณ ยังไม่มีราคาขายหรือใบเสนอราคาจริง",
     "tin": "ปี๊บโลหะพร้อมฝา",
@@ -197,7 +195,16 @@ export const TRANSLATIONS = {
     "reset_cost": "คืนค่าตัวอย่าง",
     "cost_error": "กรุณากรอกจำนวนเงินตั้งแต่ 0 ถึง 99,999 บาท และจำนวนเตา 1–500 ใบ",
     "cost_print": "พิมพ์ใบต้นทุน",
-    "cost_rule": "รวมค่าวัสดุ ค่าแรง ค่าใช้จ่ายอื่น และอุปกรณ์ที่เลือก แล้วคูณด้วยจำนวนเตา"
+    "cost_rule": "รวมค่าวัสดุ ค่าแรง ค่าใช้จ่ายอื่น และอุปกรณ์ที่เลือก แล้วคูณด้วยจำนวนเตา",
+    "compare_view": "เปรียบเทียบ",
+    "height_case": "33 ซม.",
+    "width_case": "24 ซม.",
+    "height_drum": "26 ซม.",
+    "width_drum": "Ø 19.6 ซม.",
+    "show_dims": "แสดงขนาด",
+    "enlarge_section": "ขยายภาพตัดขวาง",
+    "exterior_pct": "ภายนอก",
+    "section_pct": "ภายใน"
   },
   "en": {
     "nav_home": "Home",
@@ -303,17 +310,14 @@ export const TRANSLATIONS = {
     "home_lead": "A simple tin stove fuelled by dry twigs.",
     "home_lead_end": "Designed to be built and repaired locally.",
     "see_inside": "X-Ray view",
-    "see_outside": "Exterior view",
     "forest_alt": "Concept of a top-lit tin stove in an open yard",
-    "forest_x_alt": "Cutaway with a perforated drum, fresh wood under char and an empty air inlet below",
-    "cutaway_alt": "Cutaway of the combustion chamber",
-    "stove_alt": "The metal exterior of the biomass stove",
+    "cutaway_alt": "Front view of a 24 × 33 cm tin containing a perforated drum 19.6 cm across and about 26 cm tall.",
     "slider_label": "Slide to compare the exterior and the cutaway",
     "outside": "Exterior",
     "inside": "Cutaway",
     "principle": "How it works",
     "inside_title": "Why all the holes?",
-    "inside_intro": "Dry branches are the biomass that fuels this stove. Drag across the image to see how rows of holes connect the air gap to different levels of the inner drum.",
+    "inside_intro": "Drag to uncover the drum or select Cutaway for the whole view. Rows of holes connect the air gap to the chamber at different heights.",
     "step_air": "Wood in the drum, ignition at the top",
     "step_air_desc": "As hot gases rise out of the stove, fresh air is drawn through the rectangular inlet. It can move around the drum and through holes at the level of the fuel.",
     "step_heat": "What does hot wood release?",
@@ -376,7 +380,7 @@ export const TRANSLATIONS = {
     "refs": "Read the sources",
     "safe_title": "Before practical use",
     "safe_desc": "Test only outdoors away from homes, tents and combustible materials. Burning wood produces invisible, odourless carbon monoxide. Have a qualified maker check the metal, coatings, sharp edges and support stability. Avoid containers that held chemicals or fuel, or have an unknown history.",
-    "concept_note": "Concept illustration for the project",
+    "concept_note": "Front elevation based on the group’s reference dimensions",
     "cost_title": "Cost per stove",
     "cost_note": "All amounts are in Thai baht. The starting values are examples for the calculator, with no confirmed prices or quotes.",
     "tin": "Tin and lid",
@@ -395,7 +399,16 @@ export const TRANSLATIONS = {
     "reset_cost": "Restore examples",
     "cost_error": "Enter amounts from 0 to 99,999 baht and a whole number of stoves from 1 to 500.",
     "cost_print": "Print cost sheet",
-    "cost_rule": "The budget multiplies materials, labour, other costs and selected extras per stove by the quantity."
+    "cost_rule": "The budget multiplies materials, labour, other costs and selected extras per stove by the quantity.",
+    "compare_view": "Compare",
+    "height_case": "33 cm",
+    "width_case": "24 cm",
+    "height_drum": "26 cm",
+    "width_drum": "Ø 19.6 cm",
+    "show_dims": "Show dimensions",
+    "enlarge_section": "Enlarge the section",
+    "exterior_pct": "Exterior",
+    "section_pct": "Interior"
   }
 };
 
@@ -450,6 +463,7 @@ export function initNavigation(activePage) {
   document.getElementById('site-footer').innerHTML = `<div class="container footer-inner">${brand}<p class="footer-copy" data-i18n="footer_copy"></p></div>`;
   renderIcons();
   applyTranslations();
+  initGlass();
 
   const menu = header.querySelector('#nav-toggle');
   const lang = header.querySelector('#lang-toggle');

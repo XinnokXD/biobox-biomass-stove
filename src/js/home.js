@@ -1,20 +1,30 @@
 import { initNavigation, translate } from './i18n.js';
 
+import { initSection } from './section-view.js';
+
 initNavigation('home');
+initSection();
 
 const hero = document.querySelector('.hero');
-const toggle = document.getElementById('xray');
 const pointCard = document.getElementById('spot-card');
-const wall = hero.querySelector('.point-wall');
 let currentPoint = null;
 let cooking = 'open';
 const lid = hero.querySelector('.point-lid');
 const modes = hero.querySelectorAll('[data-top]');
+const dock=hero.querySelector('.modes');
+const lens=dock.querySelector('.mode-lens');
+function placeLens() {
+  const selected=dock.querySelector('[aria-pressed=true]');
+  lens.style.setProperty('--lens-x',selected.offsetLeft+'px');
+  lens.style.setProperty('--lens-y',selected.offsetTop+'px');
+  lens.style.width=selected.offsetWidth+'px';
+  lens.style.height=selected.offsetHeight+'px';
+}
+new ResizeObserver(placeLens).observe(dock);
 const [firstLine, secondLine] = hero.querySelectorAll('.intro span');
 
 function selectMode(mode) {
   cooking = mode;
-  toggle.setAttribute('aria-pressed', 'false');
   showPoint(null);
   updateView();
   if (matchMedia('(max-width:740px)').matches && window.scrollY > 45) {
@@ -37,34 +47,21 @@ function showPoint(point) {
 }
 
 function updateView() {
-  const on = toggle.getAttribute('aria-pressed') === 'true';
-  hero.classList.toggle('show-core', on);
   const image = hero.querySelector('.landscape');
-  const active = on ? 'open' : cooking;
+  const active = cooking;
   hero.dataset.cooking = active;
-  image.dataset.alt = on ? 'forest_x_alt' : active === 'open' ? 'forest_alt' : active + '_alt';
+  image.dataset.alt = active === 'open' ? 'forest_alt' : active + '_alt';
   modes.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.top === active));
+  placeLens();
   lid.dataset.spot = active === 'open' ? 'lid' : active;
   lid.dataset.label = 'part_' + lid.dataset.spot + '_name';
   lid.setAttribute('aria-label', translate(lid.dataset.label));
   firstLine.textContent = translate(active === 'open' ? 'home_lead' : active + '_lead');
   secondLine.textContent = translate(active === 'open' ? 'home_lead_end' : active + '_end');
-  document.getElementById('open-studio').href = './exploded.html?' + (on ? 'view=cutaway' : 'top=' + active);
+  document.getElementById('open-studio').href = './exploded.html?top=' + active;
   image.alt = translate(image.dataset.alt);
-  toggle.querySelector('[data-i18n]').textContent = translate(on ? 'see_outside' : 'see_inside');
-  wall.dataset.spot = on ? 'inner' : 'outer';
-  wall.dataset.label = 'part_' + wall.dataset.spot + '_name';
-  wall.setAttribute('aria-label', translate(wall.dataset.label));
   if (currentPoint) showPoint(currentPoint);
 }
-toggle.addEventListener('click', () => {
-  showPoint(null);
-  toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
-  updateView();
-  if (matchMedia('(max-width: 740px)').matches && hero.getBoundingClientRect().top < -60) {
-    hero.scrollIntoView({block:'start'});
-  }
-});
 window.addEventListener('biobox:langchange', updateView);
 updateView();
 document.addEventListener('click', e => {
@@ -86,9 +83,6 @@ for (let i = 0; i < 6; i++) {
   spark.style.cssText = `left:${Math.random()*85}%;--drift:${Math.random()*100-45}px;animation-duration:${1.9+Math.random()*3.1}s;animation-delay:${-Math.random()*5}s`;
   sparks.append(spark);
 }
-const comparison = document.querySelector('.comparison');
-const slider = document.getElementById('cut-slider');
-slider.addEventListener('input', () => comparison.style.setProperty('--reveal', slider.value + '%'));
 const drawing = document.getElementById('blueprint');
 document.querySelector('.drawing').onclick = () => drawing.showModal();
 drawing.querySelector('button').onclick = () => drawing.close();
