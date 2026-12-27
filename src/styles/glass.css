@@ -199,3 +199,44 @@
     .mode-lens{transition:none}
   }
 }
+
+/* The edge lens samples the page beneath each control. The reflection and
+   response to touch stay in their own layer, leaving the text undistorted. */
+@layer glass {
+  @media screen {
+    .nav-inner,.modes{
+      backdrop-filter:blur(8px) saturate(1.65) var(--lens-filter,);
+      box-shadow:inset 1px 2px 3px #ffffff62,inset -1px -2px 4px #ddffff36,inset 0 -8px 18px #092c2b27,0 13px 34px #030d0d33,0 2px 9px #02131c45;
+    }
+    .nav-inner{background-color:#10231f63}
+    .mode-lens{
+      backdrop-filter:blur(5px) saturate(1.45) var(--lens-filter,);
+      background:radial-gradient(ellipse 92% 67% at var(--light-x) -8%,#fff6d985,transparent),
+        linear-gradient(131deg,#ffeed43a,#ffd09e17 58%,#ffc38334),#ec85221c;
+      box-shadow:inset 1px 2px 4px #fff6d684,inset -1px -3px 7px #ffac5775,0 6px 14px #050a0052,0 0 26px #ff812119;
+      transition:transform .56s cubic-bezier(.23,1.07,.28,1.08),width .32s,height .32s,--light-x .36s;
+    }
+    @keyframes glass-tap{
+      0%{opacity:0} 12%{opacity:1} 100%{opacity:0}
+    }
+    .glass-contact::after{
+      content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;opacity:0;
+      background:radial-gradient(ellipse 105px 52px at var(--touch-x) var(--touch-y),#fffffa52,#cafffc17 48%,transparent);
+      animation:glass-tap .63s ease-out;
+    }
+    .btn-primary.glass-contact::after{mix-blend-mode:screen}
+    .modes button:active,.tool-picks button:active,.step-picker button:active{scale:.945}
+    @media(min-width:991px) and (max-width:1260px){
+      .nav-links{gap:1.35vw}.nav-link{font-size:.9rem}
+      .nav-inner{padding-inline:19px 12px;gap:9px}
+      .nav-actions{gap:11px}.present-btn{font-size:.87rem}
+    }
+    @media(max-height:545px) and (max-width:990px){
+      .nav-links.open{max-height:calc(100dvh - 110px);overflow-y:auto}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .mode-lens,.nav-inner,.modes,.btn,.section-lens,.present-hud{transition:none}
+      .glass-contact::after{animation:none}
+    }
+  }
+}

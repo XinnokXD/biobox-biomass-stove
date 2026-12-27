@@ -33,7 +33,7 @@ function mountRefraction() {
   svg.setAttribute('aria-hidden','true');
   svg.style.cssText='position:absolute;pointer-events:none;width:0;height:0;overflow:hidden';
   document.body.append(svg);
-  const nodes=document.querySelectorAll('.nav-inner,.modes,.slice i');
+  const nodes=document.querySelectorAll('.nav-inner,.modes,.slice i,.journey-console,.tool-picks,.mode-lens');
   const defs=new Map();
   const observer=new ResizeObserver(entries=>{
     for(const {target} of entries) {
@@ -56,7 +56,7 @@ function mountRefraction() {
     filter.setAttribute('color-interpolation-filters','sRGB');
     filter.setAttribute('x','0');filter.setAttribute('y','0');
     filter.setAttribute('width','100%');filter.setAttribute('height','100%');
-    filter.innerHTML='<feImage x="0" y="0" preserveAspectRatio="none" result="edge"/><feDisplacementMap in="SourceGraphic" in2="edge" scale="22" xChannelSelector="R" yChannelSelector="G"/>';
+    filter.innerHTML='<feImage x="0" y="0" preserveAspectRatio="none" result="edge"/><feDisplacementMap in="SourceGraphic" in2="edge" scale="30" xChannelSelector="R" yChannelSelector="G"/>';
     svg.append(filter);
     defs.set(node,{filter});
     observer.observe(node);
@@ -66,7 +66,7 @@ function mountRefraction() {
 export function initGlass() {
   mountRefraction();
   const still=matchMedia('(prefers-reduced-motion: reduce)');
-  const targets=document.querySelectorAll('.nav-inner,.modes,.btn,.section-lens,.present-hud');
+  const targets=document.querySelectorAll('.nav-inner,.modes,.btn,.section-lens,.present-hud,.journey-console,.tool-picks');
   for(const element of targets) {
     let frame=0;
     let x=0;
@@ -85,7 +85,18 @@ export function initGlass() {
       cancelAnimationFrame(frame);frame=0;
       element.style.removeProperty('--light-x');
     };
-    element.addEventListener('pointerdown',track,{passive:true});
+    // Highlight travels from the contact point, even on screens with no hover.
+    element.addEventListener('pointerdown',event=>{
+      track(event);
+      if(still.matches || !element.matches('.modes,.nav-inner,.tool-picks,.journey-console,.btn'))return;
+      const rect=element.getBoundingClientRect();
+      element.style.setProperty('--touch-x',(event.clientX-rect.left)+'px');
+      element.style.setProperty('--touch-y',(event.clientY-rect.top)+'px');
+      element.getAnimations().filter(a=>a.animationName==='glass-tap').forEach(a=>a.cancel());
+      element.classList.remove('glass-contact');
+      void element.offsetWidth;
+      element.classList.add('glass-contact');
+    },{passive:true});
     element.addEventListener('pointermove',track,{passive:true});
     element.addEventListener('pointerleave',leave,{passive:true});
     element.addEventListener('pointercancel',leave,{passive:true});

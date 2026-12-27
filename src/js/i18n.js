@@ -4,6 +4,43 @@ import { icon, renderIcons } from './icons.js';
 export const TRANSLATIONS = {
   "th": {
     "nav_home": "หน้าแรก",
+    "nav_journey": "ดูทีละขั้น",
+    "j_watch": "ชมการทำงาน",
+    "j_tag": "แบบจำลองแนวคิด",
+    "j_skip": "ข้ามไปที่โครงงาน",
+    "j_alt": "แบบจำลองเตาปี๊บ ถังกลมเจาะรู และอุปกรณ์ปรุงอาหาร",
+    "j_drag": "ลากซ้ายขวาเพื่อหมุน",
+    "j_inlet": "ปรับช่องลมจำลอง",
+    "j_gauge": "เปิด",
+    "j_low": "ช่องแคบ ลมเข้าน้อย เปลวไฟในภาพจึงเล็กลง",
+    "j_mid": "ลมส่วนหนึ่งผ่านรูระดับกองไม้ อีกส่วนไหลขึ้นข้างถัง",
+    "j_high": "ลมเข้าได้มากขึ้น เปอร์เซ็นต์นี้แทนสัดส่วนช่องที่เปิด",
+    "j_cold": "ลมเข้า",
+    "j_warm": "ลมอุ่น",
+    "j_gas": "แก๊สไม้",
+    "j_hint": "เลื่อนลงหรือเลือกช่วงที่อยากดู",
+    "j_steps": "ขั้นตอนของเตาชีวมวล",
+    "j_again": "เล่นอีกครั้ง",
+    "j_s0": "ตัวปี๊บ",
+    "j_s1": "แยกชิ้น",
+    "j_s2": "ใส่ไม้",
+    "j_s3": "จุดไฟ",
+    "j_s4": "ทางลม",
+    "j_s5": "ทำอาหาร",
+    "j_h0": "เริ่มจากปี๊บหนึ่งใบ",
+    "j_d0": "ปี๊บขนาด 24 × 24 × 33 ซม. เป็นโครงเตา ช่องสี่เหลี่ยมด้านหน้ารับลมเข้าใต้ถังกลมที่ซ่อนอยู่ข้างใน",
+    "j_h1": "ข้างในมีถังอีกใบ",
+    "j_d1": "ถังกลมกว้าง 19.6 ซม. สูงประมาณ 26 ซม. มีรูเจาะหลายแถว ช่องว่างรอบถังเว้นไว้ให้อากาศไหลขึ้น",
+    "j_h2": "กิ่งไม้ลงถังกลม",
+    "j_d2": "กิ่งไม้แห้งอยู่ในถังกลม เว้นที่ว่างเหนือกองไม้ให้แก๊สผสมกับอากาศ ช่องด้านล่างยังเปิดไว้รับลม",
+    "j_h3": "จุดไฟจากด้านบน",
+    "j_d3": "ความร้อนทำให้ไม้ปล่อยแก๊สที่ติดไฟได้ เมื่อแนวความร้อนค่อย ๆ ลงไปในกองไม้ แก๊สจะลอยขึ้นมาด้านบน",
+    "j_h4": "ลมผ่านรูไหนบ้าง",
+    "j_d4": "รูระดับกองไม้ให้ลมเข้าถึงเชื้อเพลิง รูด้านบนอาจช่วยให้ลมอุ่นผสมกับแก๊สไม้และเผาไหม้ต่อ",
+    "j_h5": "หนึ่งเตา สามแบบ",
+    "j_fire": "หัวเตาเปิดเผยให้เห็นเปลวไฟเหนือถังกลม ลองเลือกอุปกรณ์ให้เหมาะกับมื้อถัดไป",
+    "j_grill": "ตะแกรงยกเหนือปากเตาให้ความร้อนถึงฝักข้าวโพด ขารองช่วยเว้นช่องให้แก๊สร้อนออก",
+    "j_boil": "ขารองสามจุดยกก้นกาขึ้นจากปากเตา เว้นช่องรอบฐานให้แก๊สร้อนระบายออก",
     "nav_exploded": "โมเดล 3D",
     "nav_impact": "ต้นทุนและชุมชน",
     "nav_order": "ทีมผู้จัดทำ",
@@ -208,6 +245,43 @@ export const TRANSLATIONS = {
   },
   "en": {
     "nav_home": "Home",
+    "nav_journey": "Walkthrough",
+    "j_watch": "Play tour",
+    "j_tag": "Concept model",
+    "j_skip": "Skip to project",
+    "j_alt": "Model of the tin stove, its perforated drum and cooking attachments",
+    "j_drag": "Drag sideways to rotate",
+    "j_inlet": "Simulated inlet",
+    "j_gauge": "Open",
+    "j_low": "A narrow inlet admits less air. The illustrated flame shrinks.",
+    "j_mid": "Some air reaches the wood. The rest rises around the drum.",
+    "j_high": "More air can enter. The percentage describes the opening only.",
+    "j_cold": "Inlet air",
+    "j_warm": "Warm air",
+    "j_gas": "Wood gas",
+    "j_hint": "Scroll or choose a step below",
+    "j_steps": "Stove walkthrough",
+    "j_again": "Replay tour",
+    "j_s0": "Tin",
+    "j_s1": "Parts",
+    "j_s2": "Fuel",
+    "j_s3": "Ignite",
+    "j_s4": "Airflow",
+    "j_s5": "Cook",
+    "j_h0": "It starts with a tin",
+    "j_d0": "A 24 × 24 × 33 cm tin forms the shell. The front opening admits air beneath a round chamber inside.",
+    "j_h1": "A drum inside",
+    "j_d1": "The drum is 19.6 cm across and about 26 cm tall. Rows of holes connect it to the air gap around it.",
+    "j_h2": "Wood goes in from above",
+    "j_d2": "Dry sticks sit inside the drum. Space above the wood allows gas and air to mix. The lower inlet stays clear.",
+    "j_h3": "Light the top",
+    "j_d3": "Heated wood releases combustible gas. As the hot zone moves down into the fuel, gas rises towards the flame.",
+    "j_h4": "Follow the air",
+    "j_d4": "Lower holes admit air to the fuel. Above the wood, warm air can mix with wood gas and help it burn.",
+    "j_h5": "One stove, three ways",
+    "j_fire": "The open top reveals the flame above the drum. Pick a cooking attachment to see how it fits.",
+    "j_grill": "A raised grate holds the corn above the heat. Short legs leave space for hot gases to escape.",
+    "j_boil": "Three supports lift the kettle above the opening, leaving a gap for hot gases to escape.",
     "nav_exploded": "3D model",
     "nav_impact": "Community costs",
     "nav_order": "Our team",
@@ -437,7 +511,7 @@ export function initNavigation(activePage) {
   const header = document.getElementById('site-header');
   const brand = '<a href="./" class="brand-logo"><img src="./favicon.svg" alt="" width="34" height="40">BIOBOX</a>';
   const links = [
-    ['home', './'], ['operation', './#operation'], ['exploded', './exploded.html'],
+    ['home', './'], ['journey','./#journey'], ['operation', './#operation'], ['exploded', './exploded.html'],
     ['impact', './impact.html'], ['order', './order.html']
   ];
   const nav = links.map(([key, url]) =>
@@ -496,7 +570,12 @@ export function initNavigation(activePage) {
   let selected;
   function onScroll() {
     header.classList.toggle('scrolled', window.scrollY > 30);
-    const current = activePage === 'home' && document.getElementById('operation').getBoundingClientRect().top < innerHeight * .35 ? 'operation' : activePage;
+    let current=activePage;
+    if (activePage==='home') {
+      const crossing = id=>document.getElementById(id).getBoundingClientRect().top < innerHeight*.35;
+      if (crossing('operation')) current='operation';
+      else if (crossing('journey') && !crossing('community')) current='journey';
+    }
     if (selected === current) return;
     selected = current;
     header.querySelector('[aria-current]')?.removeAttribute('aria-current');

@@ -1,9 +1,11 @@
 import { initNavigation, translate } from './i18n.js';
 
+import { initJourney } from './journey.js';
 import { initSection } from './section-view.js';
 
 initNavigation('home');
 initSection();
+const journey = initJourney();
 
 const hero = document.querySelector('.hero');
 const pointCard = document.getElementById('spot-card');
@@ -25,6 +27,7 @@ const [firstLine, secondLine] = hero.querySelectorAll('.intro span');
 
 function selectMode(mode) {
   cooking = mode;
+  journey.select(mode);
   showPoint(null);
   updateView();
   if (matchMedia('(max-width:740px)').matches && window.scrollY > 45) {
@@ -58,10 +61,16 @@ function updateView() {
   lid.setAttribute('aria-label', translate(lid.dataset.label));
   firstLine.textContent = translate(active === 'open' ? 'home_lead' : active + '_lead');
   secondLine.textContent = translate(active === 'open' ? 'home_lead_end' : active + '_end');
-  document.getElementById('open-studio').href = './exploded.html?top=' + active;
+
+  document.querySelector('[data-key="exploded"]').href='./exploded.html?top='+active;
   image.alt = translate(image.dataset.alt);
   if (currentPoint) showPoint(currentPoint);
 }
+document.getElementById('journey').addEventListener('biobox:tool',event=>{
+  cooking=event.detail;
+  showPoint(null);
+  updateView();
+});
 window.addEventListener('biobox:langchange', updateView);
 updateView();
 document.addEventListener('click', e => {

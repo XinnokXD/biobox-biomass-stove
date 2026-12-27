@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/home.css">
   <link rel="stylesheet" href="./src/styles/glass.css">
+  <link rel="stylesheet" href="./src/styles/journey.css">
 </head>
 <body class="home">
   <header class="site-header" id="site-header"></header>
@@ -38,7 +39,7 @@
           <h1 id="hero-title"><span data-i18n="headline_first">เตาปี๊บ</span><span data-i18n="headline_second">ชีวมวล</span></h1>
           <p class="intro" aria-live="polite"><span data-i18n="home_lead">เริ่มจากปี๊บหนึ่งใบ ใช้กิ่งไม้แห้งเป็นเชื้อเพลิง</span> <span data-i18n="home_lead_end">ออกแบบให้ทำง่าย ซ่อมได้ในชุมชน</span></p>
           <div class="hero-actions">
-            <a id="open-studio" href="./exploded.html" class="btn btn-primary"><span data-icon="cube"></span><span data-i18n="cta_explore3d">สำรวจโมเดล 3D</span></a>
+            <a id="play-journey" href="#journey" class="btn btn-primary"><span data-icon="start"></span><span data-i18n="j_watch">ชมการทำงาน</span></a>
             <button class="btn btn-secondary" id="xray" type="button" aria-haspopup="dialog" aria-controls="xray-dialog"><span data-icon="scan"></span><span data-i18n="see_inside">ดูภาพ X-Ray</span></button>
           </div>
         </div>
@@ -62,7 +63,64 @@
         </div>
       </div>
     </section>
-    <section class="community">
+    <section id="journey" aria-labelledby="journey-title">
+      <span id="airflow" class="chapter-link" data-jump="4" aria-hidden="true"></span>
+      <span id="cooking" class="chapter-link" data-jump="5" aria-hidden="true"></span>
+      <div class="journey-pin">
+        <div class="journey-stage wrap">
+          <div class="journey-top">
+            <span class="journey-count"><b id="chapter-number">01</b><i></i>06</span>
+            <span data-i18n="j_tag"></span>
+            <a href="#community" class="journey-skip"><span data-i18n="j_skip"></span><span data-icon="down"></span></a>
+          </div>
+          <div class="journey-visual">
+            <canvas id="stove-movie" role="img" data-label="j_alt"></canvas>
+            <div class="swipe-note"><span data-icon="compare"></span><span data-i18n="j_drag"></span></div>
+            <div class="stream-key" hidden>
+              <span data-i18n="j_cold"></span><span data-i18n="j_warm"></span><span data-i18n="j_gas"></span>
+            </div>
+          </div>
+          <div class="journey-info">
+            <div class="journey-script" aria-live="polite" aria-atomic="true">
+              <h2 id="journey-title"></h2>
+              <p id="journey-text"></p>
+            </div>
+            <div id="air-control" hidden>
+              <div class="air-title">
+                <label for="inlet"><span data-icon="wind"></span><span data-i18n="j_inlet"></span></label>
+                <output for="inlet" id="inlet-label"></output>
+              </div>
+              <input type="range" id="inlet" min="10" max="100" step="1" value="75">
+              <p id="air-result"></p>
+            </div>
+            <div id="tools-control" hidden>
+              <div class="tool-picks" role="group" data-label="choose_top">
+                <i class="pick-glass"></i>
+                <button data-tool="open"><span data-icon="flame"></span><span data-i18n="open"></span></button>
+                <button data-tool="grill"><span data-icon="rack"></span><span data-i18n="grill"></span></button>
+                <button data-tool="boil"><span data-icon="kettle"></span><span data-i18n="boil"></span></button>
+              </div>
+              <a id="open-studio" href="./exploded.html?top=grill"><span data-i18n="cta_explore3d"></span><span data-icon="forward"></span></a>
+            </div>
+            <div class="scroll-tip"><span data-icon="down"></span><span data-i18n="j_hint"></span></div>
+          </div>
+          <div class="journey-console">
+            <button id="journey-play" data-label="play" aria-pressed="false"><span data-icon="start"></span></button>
+            <div class="step-picker" role="group" data-label="j_steps">
+              <i class="step-glass"></i>
+            <button type="button" data-scene="0" data-label="j_s0"><span data-icon="cube"></span><span data-i18n="j_s0"></span></button>
+            <button type="button" data-scene="1" data-label="j_s1"><span data-icon="layers"></span><span data-i18n="j_s1"></span></button>
+            <button type="button" data-scene="2" data-label="j_s2"><span data-icon="sticks"></span><span data-i18n="j_s2"></span></button>
+            <button type="button" data-scene="3" data-label="j_s3"><span data-icon="flame"></span><span data-i18n="j_s3"></span></button>
+            <button type="button" data-scene="4" data-label="j_s4"><span data-icon="wind"></span><span data-i18n="j_s4"></span></button>
+            <button type="button" data-scene="5" data-label="j_s5"><span data-icon="rack"></span><span data-i18n="j_s5"></span></button>
+            </div>
+            <div class="journey-track"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="community" id="community">
       <div class="wrap story">
         <div>
           <div class="project-label"><i></i><span data-i18n="why_tag"></span></div>
