@@ -347,3 +347,9 @@ html:has(dialog[open]){overflow:hidden}
   #xray-dialog .comparison .measure-switch,#xray-dialog .comparison .full-switch{width:42px;height:42px}
 }
 }
+
+@layer pages {
+  .live-flame{position:absolute;pointer-events:none;opacity:0;transition:opacity .42s}
+  .hero[data-cooking=open] .live-flame.lit{opacity:1}
+  @media(prefers-reduced-motion:reduce){.live-flame{display:none}}
+}
