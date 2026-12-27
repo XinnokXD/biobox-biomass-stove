@@ -102,3 +102,14 @@ p,.lead{color:var(--text-secondary);line-height:1.8;text-wrap:pretty}
 body:not(.home){background-image:linear-gradient(180deg,#071310a8,#07110f min(56vw,690px)),url('/photos/biobox.webp')}
 
 }
+
+/* Entry to the standalone, scrubbable film. */
+.film-link{display:inline-flex;gap:10px;min-height:44px;align-items:center;font-size:.95rem;margin-top:13px;color:#d8eae3;border-radius:24px}
+.film-link b,.film-link i{color:#ffbb7a}
+.film-link i:first-child{padding:7px;display:grid;border-radius:50%;background:#ffa4511a;border:1px solid #ffc88363;font-size:.65rem}
+.film-link i:last-child{transition:translate .2s}
+.film-link:hover i:last-child{translate:4px}
+.film-link span{font-size:.95em;padding-left:10px;border-left:1px solid #e7fff54d}
+.studio-top .film-link{margin-top:2px}
+@media(max-width:420px){.film-link{font-size:.86rem;gap:7px}.film-link span{padding-left:7px}}
+@media(max-width:360px){.film-link{font-size:.81rem}.film-link i:last-child{display:none}}

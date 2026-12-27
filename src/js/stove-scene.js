@@ -83,7 +83,7 @@ export class StoveScene {
     const part=(a,b)=>at(p,a,b);
     const split=shot?.split??part(.34,.99)*(1-part(1.06,1.66));
     const coverLift=part(.03,.45)*8+part(.28,1)*30;
-    const lidOpacity=shot?1:1-part(1.12,1.52)+part(2.10,2.77);
+    const lidOpacity=shot?.drumOnly?0:shot?1:1-part(1.12,1.52)+part(2.10,2.77);
     const lid=shot?33+41*shot.lift:33+(1-part(1.24,1.94))*coverLift+8*part(1.94,2.1)*(1-part(2.1,2.77));
     const core=7+(shot?31.5:30)*split;
     const opened=shot?.open??part(1.16,1.66)*(1-part(4.11,4.72));
@@ -147,7 +147,7 @@ export class StoveScene {
     c.lineJoin='round';c.lineCap='round';
     // Ground plane and dial remain fixed in world space as the view changes.
     const view={quality:this.quality,c,w,h,s,pos,poly,line,metal,alpha,dot,shine,ramp,trace,angle,ce,se,ox,oy,fire,time,opened,core,lid};
-    if(shot)shot.finish.stage(view);
+    if(shot)shot.finish.stage(shot.drumOnly?{...view,oy:oy-s*ce*core}:view);
     else {
       shine([0,0,0],22,['#010808f2','#000709ad','#040b0b00'],.32);
       const rad=18.8;
@@ -168,13 +168,13 @@ export class StoveScene {
       return [point(y0,inset),point(y0,1-inset),point(y1,1-inset),point(y1,inset)];
     };
     const near=i=>{const [x,,z]=bottom[i],[u,,v]=bottom[(i+1)%4];return (x+u)*sy+(v+z)*cy>0};
-    poly(bottom,metal(12,iron),'#8d948d');
-    for(let i=0;i<4;i++)if(!near(i)){
+    if(!shot?.drumOnly)poly(bottom,metal(12,iron),'#8d948d');
+    for(let i=0;i<4;i++)if(!shot?.drumOnly&&!near(i)){
       const f=face(i);
       poly(f,ramp(f[0],f[2],['#0c1719','#35413f','#111c20']),'#879693');
       poly(f,this.grain);
     }
-    line([...squares(33),squares(33)[0]],'#dde0d7',1.4);
+    if(!shot?.drumOnly)line([...squares(33),squares(33)[0]],'#dde0d7',1.4);
     alpha(split,()=>{
       c.setLineDash([3,5]);
       for(const x of [-8,8])line([[x,32.8,0],[x,lid,0]],'#e6c09095',1);
@@ -207,7 +207,7 @@ export class StoveScene {
         const y=core+layer+(1-land*land)*stick.drop;
         const dx=cos(r)*len/2,dz=sin(r)*len/2,dy=len*stick.tilt*.5+(1-land)*3;
         const a=[stick.x-dx,y-dy,stick.z-dz],b=[stick.x+dx,y+dy,stick.z+dz];
-        const char=fire>.2&&layer>fill*mix(15,10.5,shot?.burn??part(2.4,4));
+        const char=fire>.2&&layer>(shot?.front??fill*mix(15,10.5,shot?.burn??part(2.4,4)));
         alpha(min(land*5,1),()=>{
           if(shot)return shot.finish.stick(view,a,b,char,i);
           line([a,b],char?'#160e0c':'#482913',s*2.05);
@@ -220,7 +220,7 @@ export class StoveScene {
       }
       c.restore();
     }
-    const heatLine=core+fill*mix(16.8,11.2,shot?.burn??part(2.5,4));
+    const heatLine=core+(shot?.front??fill*mix(16.8,11.2,shot?.burn??part(2.5,4)));
     alpha(exposure,()=>{
       c.globalCompositeOperation='lighter';
       shine([0,heatLine,1],10,['#ffb02b','#ff4606a8','#ff360000'],.24);
@@ -251,7 +251,7 @@ export class StoveScene {
     // Cut a sector from the drum wall. Its rolled edges and seven rows of
     // perforations stay on the same radius as the body turns.
     const frontA=angle-PI/2,frontB=angle+PI/2;
-    const gap=opened*.81;
+    const gap=(shot?.section??opened)*.81;
     for(const [lo,hi] of [[frontA,angle-gap],[angle+gap,frontB]]){
       band(core,lip,9.8,chamber,'#bbc5bd',lo,hi);
       if(this.quality.level>0)band(core,lip,9.8,this.grain,null,lo,hi);
@@ -271,7 +271,7 @@ export class StoveScene {
     line(circle(core+.48,10,frontA,frontB),'#fff4d8',.9);
     ring(lip,9.82,'#f9f9ee',max(1.2,s*.17));
     // Brushed tin, a folded seam, pressed panel and rolled bottom edge.
-    for(let i=0;i<4;i++)if(near(i)){
+    for(let i=0;i<4;i++)if(!shot?.drumOnly&&near(i)){
       const f=face(i);
       const ventHole=face(0,1.4,10.4,2.5/24);
       const color=i===0?silver:['#767e76','#b0ab9b','#747970','#4b5551'];
@@ -294,8 +294,8 @@ export class StoveScene {
         }
       });
     }
-    if(shot)shot.finish.seams(view);
-    alpha(opened,()=>{
+    if(shot&&!shot.drumOnly)shot.finish.seams(view);
+    alpha(shot?.drumOnly?0:opened,()=>{
       for(const x of [-12,12])line([[x,.14,12],[x,33,12]],'#fbead0b0',s*.18);
       line([[-12,.21,12],[12,.21,12]],'#b7c4b9',s*.36);
       line([[-12,33,12],[12,33,12]],'#fff1d1',.8);

@@ -252,7 +252,7 @@ export class BiomassStoveViewer {
     this.setCutaway(this.state.cutaway);
     this.setRenderMode(this.state.mode);
     this.setFlameLevel(this.state.flameLevel);
-    this._animate();
+    if (!this.options.manualRender) this._animate();
   }
 
   _initScene() {
@@ -292,7 +292,8 @@ export class BiomassStoveViewer {
         const w=this.container.clientWidth || canvas.clientWidth || width;
         const h=this.container.clientHeight || canvas.clientHeight || height;
         this.renderer.setSize(w,h);
-        this.renderer.render(this.scene,this.camera);
+        if (this.options.manualRender) this.options.manualRender();
+        else this.renderer.render(this.scene,this.camera);
         canvas.replaceWith(this.renderer.domElement);
         this.controls.domElement = this.renderer.domElement;
         this.controls.connect();

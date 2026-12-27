@@ -6,6 +6,7 @@ export const TRANSLATIONS = {
   "th": {
     "nav_home": "หน้าแรก",
     "nav_journey": "ดูทีละขั้น",
+    "film_link": "สำรวจเตาใน 5 ฉาก",
     "j_watch": "ชมการทำงาน",
     "j_tag": "แบบจำลองแนวคิด",
     "j_skip": "ข้ามไปที่โครงงาน",
@@ -263,6 +264,7 @@ export const TRANSLATIONS = {
   "en": {
     "nav_home": "Home",
     "nav_journey": "Walkthrough",
+    "film_link": "Explore in 5 scenes",
     "j_watch": "Play tour",
     "j_tag": "Concept model",
     "j_skip": "Skip to project",

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071715">
+  <title>Inside the Fire — BIOBOX</title>
+  <meta name="description" content="สำรวจเตาปี๊บชีวมวลใน 5 ฉาก จากถังเจาะรูถึงแนวเผาไหม้ ลองปรับทางลมและเลื่อนดูชั้นเชื้อเพลิง">
+  <link rel="icon" href="./favicon.svg">
+  <link rel="preload" href="./fonts/thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/inside.css">
+</head>
+<body class="cinema">
+  <header>
+    <a href="./" class="wordmark"><img src="./favicon.svg" alt="">BIOBOX</a>
+    <span class="film-name">Inside the Fire</span>
+    <nav>
+      <button id="info" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg></button>
+      <button id="lang"><span id="current-lang">TH</span></button>
+      <button id="full" data-icon="expand"></button>
+      <a id="exit" href="./" data-icon="close"></a>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <div id="model"></div>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <button id="reset-camera" data-icon="reload" hidden></button>
+      <span id="motion-hint"><i data-icon="compare"></i><span data-text="rotate"></span></span>
+    </div>
+    <section class="copy">
+      <div class="chapter"><span id="index"></span><i></i><span id="name"></span><span class="simulation" data-text="sim"></span></div>
+      <h1 aria-live="polite"></h1>
+      <p id="detail"></p>
+      <div id="key" hidden></div>
+      <div id="lab" hidden>
+        <div id="parts" role="group"></div>
+        <label for="air"><i data-icon="wind"></i><span data-text="air"></span><input type="range" id="air" min="10" max="100" value="75"><output for="air"></output></label>
+        <label for="burn"><i data-icon="flame"></i><span data-text="burn"></span><input type="range" id="burn" min="0" max="100" value="45"><output for="burn"></output></label>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="ruler">
+      <span id="counter"></span>
+      <input type="range" id="seek" min="0" max="44" step=".01" value="0">
+      <span id="total">00:44</span>
+    </div>
+    <div class="dock">
+      <button id="prev" data-icon="down"></button>
+      <button id="play"></button>
+      <button id="next" data-icon="down"></button>
+      <div id="chapters" role="group"></div>
+    </div>
+  </footer>
+  <dialog id="notes">
+    <form method="dialog"><button data-icon="close"></button></form>
+    <span class="chapter">BIOBOX &nbsp; / &nbsp; INSIDE THE FIRE</span>
+    <h2 data-text="notes"></h2>
+    <p data-text="facts"></p>
+    <p data-text="scope"></p>
+    <p data-text="caution"></p>
+    <h3 data-text="sources"></h3>
+    <a href="https://d-lab.mit.edu/sites/default/files/inline-files/biomass-cookstove-r-d-handbook-screen.pdf#page=20" target="_blank" rel="noopener">MIT D-Lab · Biomass Cookstove R&amp;D Handbook ↗</a>
+    <a href="https://www.mdpi.com/1996-1073/10/10/1529" target="_blank" rel="noopener">Energies 10 (2017), 1529 · TLUD ↗</a>
+    <a href="https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet" target="_blank" rel="noopener">CPSC · Carbon Monoxide Fact Sheet ↗</a>
+  </dialog>
+  <script type="module" src="./src/js/inside.js"></script>
+</body>
+</html>
