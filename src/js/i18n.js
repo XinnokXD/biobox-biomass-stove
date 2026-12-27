@@ -1,3 +1,4 @@
+import { projectCopy } from './project-copy.js';
 import { initGlass } from './glass.js';
 import { icon, renderIcons } from './icons.js';
 
@@ -48,7 +49,7 @@ export const TRANSLATIONS = {
     "cta_present": "โหมดนำเสนอ",
     "cta_impact": "ลองคิดต้นทุนต่อเตา",
     "exp_title": "สำรวจเตาแบบ 3D",
-    "exp_sub": "ลากเพื่อหมุน ใช้สองนิ้วเพื่อซูม หรือแตะจุดบนเตาเพื่อดูรายละเอียด",
+    "exp_sub": "ลากเพื่อหมุน ใช้สองนิ้วซูม แตะ + เพื่อดูชิ้นส่วน",
     "btn_present_mode": "เริ่มนำเสนอ",
     "btn_exit_present": "จบการนำเสนอ",
     "ctrl_render_mode": "มุมมอง",
@@ -518,6 +519,10 @@ export const TRANSLATIONS = {
   }
 };
 
+for(const [key,[th,en]] of Object.entries(projectCopy)){
+  TRANSLATIONS.th[key]=th;
+  TRANSLATIONS.en[key]=en;
+}
 let language = 'th';
 try { if (localStorage.getItem('biobox_lang') === 'en') language = 'en'; } catch {}
 export const getLang = () => language;

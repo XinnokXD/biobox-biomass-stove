@@ -179,3 +179,32 @@ body.present-mode>:is(.site-header,.studio-page,.site-footer){display:none}
 .show.immersive .show-story,.show.immersive .show-dock{display:none}
 .show.immersive .show-stage{grid-area:2 / 1 / -1 / -1}
 @media(prefers-reduced-motion:reduce){.show *{animation:none!important;transition:none!important}}
+#ask{color:#ffcb8e;border-radius:28px;font-weight:650;width:auto;min-width:46px;padding:0 12px;background:#ffd2a319;box-shadow:inset 0 1px 4px #ffdda730}
+#questions{margin:auto;color:var(--milk);width:min(92vw,510px);padding:14px 21px;border-radius:29px;max-height:92dvh;background-color:#102824ed}
+#questions::backdrop{background:#000907a8;backdrop-filter:blur(9px)}
+#questions>div{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:0 0 10px}
+#questions h2{font-size:clamp(19px,5vw,24px)}
+#questions>div button{height:42px;width:42px;background:#d5fff014}
+#questions>button{padding:18px 3px;border-top:1px solid #d8fff324;width:100%;justify-content:flex-start;gap:15px;border-radius:0;text-align:left;font-size:clamp(16px,4vw,20px)}
+#questions>button>span:first-child{color:#ffb778}
+#questions>button>span:last-child{margin-left:auto;color:#c9ddd6}
+#qa-actions{display:flex;align-items:center;gap:12px}
+#qa-actions button{min-height:43px;padding:8px 14px;background:#e6fff010;box-shadow:inset 0 0 0 1px #f5fffc40}
+#qa-actions #qa-back{gap:7px;color:#ffc98d;background:#fbb06614}
+.answering #present-title{font-size:clamp(26px,min(4.3vw,7.2dvh),80px)}
+@media(max-width:680px),(max-height:490px){
+  #ask{font-size:13px;padding:0 9px}
+  #qa-actions{gap:6px}
+  #qa-actions button{min-height:38px;font-size:clamp(12px,3.6vw,15px);padding:7px 10px}
+  #questions>button{padding:13px 3px}
+  .answering #present-title{font-size:clamp(22px,6.8vw,31px)}
+}
+@media(max-width:370px){
+  .show-brand{font-size:17px;gap:4px}.show-tools button{width:37px}
+  #ask{padding:0 7px}
+}
+@media(max-height:490px){
+  .answering #present-title{font-size:clamp(19px,3.3vw,31px)}
+  #questions>button{padding:9px 3px}
+  #qa-actions button{font-size:13px}
+}

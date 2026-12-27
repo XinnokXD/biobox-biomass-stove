@@ -80,6 +80,7 @@ export class StoveScene {
     const lid=shot?33+41*shot.lift:33+(1-part(1.24,1.94))*coverLift+8*part(1.94,2.1)*(1-part(2.1,2.77));
     const core=7+(shot?31.5:30)*split;
     const opened=shot?.open??part(1.16,1.66)*(1-part(4.11,4.72));
+    const fill=shot?.fill??1;
     const fuel=shot?.fuel??part(1.42,1.98);
     const fire=shot?.fire??part(2.25,2.95);
     const vent=shot?.flow??part(3.06,3.86)*(1-part(4.18,4.6));
@@ -183,7 +184,7 @@ export class StoveScene {
       c.save();
       c.beginPath();trace([[[-10,core,0],[10,core,0],[10,core+59,0],[-10,core+59,0]].map(([x,y])=>[x*cy,y,-x*sy])]);c.clip();
       alpha(at(fuel,.26,.94),()=>{
-        band(core+.2,core+.2+fuel*14.9,9.04,metal(9,['#221912','#59361d','#26140b']),null);
+        band(core+.2,core+.2+fuel*14.9*fill,9.04,metal(9,['#221912','#59361d','#26140b']),null);
         for(let row=0;row<3;row++){
           const a=angle-1,b=angle+.92;
           const y=core+1.02+row*1.48;
@@ -195,11 +196,11 @@ export class StoveScene {
         const land=unit(fuel*1.65-i/this.logs.length*.65);
         if(!land)continue;
         const r=stick.r+3*(1-land),len=stick.height;
-        const layer=Math.floor(i/3)*1.19+1.23;
+        const layer=(Math.floor(i/3)*1.19+1.23)*fill;
         const y=core+layer+(1-land*land)*stick.drop;
         const dx=cos(r)*len/2,dz=sin(r)*len/2,dy=len*stick.tilt*.5+(1-land)*3;
         const a=[stick.x-dx,y-dy,stick.z-dz],b=[stick.x+dx,y+dy,stick.z+dz];
-        const char=fire>.2&&layer>mix(15,10.5,shot?.burn??part(2.4,4));
+        const char=fire>.2&&layer>fill*mix(15,10.5,shot?.burn??part(2.4,4));
         alpha(min(land*5,1),()=>{
           if(shot)return shot.finish.stick(view,a,b,char,i);
           line([a,b],char?'#160e0c':'#482913',s*2.05);
@@ -212,7 +213,7 @@ export class StoveScene {
       }
       c.restore();
     }
-    const heatLine=core+mix(16.8,11.2,shot?.burn??part(2.5,4));
+    const heatLine=core+fill*mix(16.8,11.2,shot?.burn??part(2.5,4));
     alpha(exposure,()=>{
       c.globalCompositeOperation='lighter';
       shine([0,heatLine,1],10,['#ffb02b','#ff4606a8','#ff360000'],.24);
@@ -229,9 +230,9 @@ export class StoveScene {
       // The two synchronized cutaway passes share the same flame field.
       if(!shot?.reuseFire)this.fireTexture=this.fireColumn(time,air,fire,angle,accessory);
       const texture=this.fireTexture;
-      const bed=core+13.2;
-      const left=ox-10*s,top=oy-(bed+30)*s*ce;
-      drawFire=()=>c.drawImage(texture,left,top,20*s,30*s*ce);
+      const bed=core+13.2*fill;
+      const left=ox-10*s,rise=30+11*(1-fill),top=oy-(bed+rise)*s*ce;
+      drawFire=()=>c.drawImage(texture,left,top,20*s,rise*s*ce);
       // Keep the flow arrows legible when viewed through the hot chamber.
       // The seam between passes is hidden behind the solid rolled rim.
       alpha(opened*fire*(1-.38*vent),()=>{
@@ -332,7 +333,7 @@ export class StoveScene {
       });
     }
     this.ctx3={s,pos,poly,alpha,line,metal,band,ring,dot,shine,ramp,angle,time,view,finish:shot?.finish};
-    if(vent>0)this.streams(vent,air,time);
+    if(vent>0)this.streams(vent,shot?.inlet??air,time);
     if(accessory>0){
       const base=lid+.45+(current==='grill'?9:4)*(1-fitted);
       alpha(unit(accessory*1.7),()=>current==='grill'?this.grill(base,accessory):this.kettle(base,accessory));

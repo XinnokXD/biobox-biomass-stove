@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./src/styles/secondary.css" />
     <link rel="stylesheet" href="./src/styles/glass.css" />
     <link rel="stylesheet" href="./src/styles/show.css">
+    <link rel="stylesheet" href="./src/styles/workshop.css" />
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
@@ -27,10 +28,15 @@
           <button type="button" class="btn btn-primary" id="btn-enter-present" data-i18n="btn_present_mode"></button>
         </div>
 
+        <div class="work-mode crystal" role="group" data-label="exp_title">
+          <button id="view-model" aria-pressed="true"><span data-icon="cube"></span><span data-i18n="explore"></span></button>
+          <button id="view-lab" aria-pressed="false"><span data-icon="flame"></span><span data-i18n="lab"></span></button>
+        </div>
         <div class="studio-layout">
           <div class="studio-viewport-card">
             <div class="studio-canvas" id="studio-3d-canvas" aria-label="Full Interactive 3D Biomass Stove Studio"></div>
 
+            <canvas class="studio-canvas" id="lab-canvas" data-label="lab_turn" tabindex="0" hidden></canvas>
             <div class="part-info" hidden>
               <button type="button" data-label="close" data-icon="close"></button>
               <b></b><span></span><p></p>
@@ -62,6 +68,23 @@
 
           </div>
 
+          <aside id="fuel-lab" class="panel-box" hidden>
+            <h2 data-i18n="lab_fuel"></h2>
+            <div class="btn-group-3" role="group" data-label="lab_fuel">
+              <button class="chip-btn" data-fuel="twigs" data-i18n="twigs"></button>
+              <button class="chip-btn" data-fuel="chips" data-i18n="chips"></button>
+              <button class="chip-btn" data-fuel="pellets" data-i18n="pellets"></button>
+            </div>
+            <label for="lab-depth"><span data-i18n="lab_depth"></span><output for="lab-depth"></output></label>
+            <input id="lab-depth" type="range" min="8" max="19" value="15">
+            <label for="lab-air"><span data-i18n="lab_open"></span><output for="lab-air"></output></label>
+            <input id="lab-air" type="range" min="10" max="100" value="65" step="5">
+            <p id="lab-lesson" aria-live="polite"></p>
+            <div id="lab-saved" hidden><span></span><button data-label="lab_forget" data-icon="close"></button></div>
+            <div class="lab-tools"><button id="lab-compare" class="btn btn-secondary"></button>
+              <button id="lab-reset" data-i18n="lab_reset"></button></div>
+            <small data-i18n="lab_rule"></small>
+          </aside>
           <aside class="studio-panel">
             <div class="panel-box top-config">
               <div class="panel-title" data-i18n="choose_top"></div>
@@ -180,11 +203,19 @@
       <header class="show-head">
         <div class="show-brand"><img src="./favicon.svg" alt="" width="30" height="35">BIOBOX</div>
         <div class="show-tools crystal">
+          <button id="ask" data-label="qa_head" aria-haspopup="dialog" aria-controls="questions" data-i18n="ask"></button>
           <button id="show-lang" data-label="language">TH</button>
           <button id="show-full" data-icon="expand" data-label="ps_full" aria-pressed="false"></button>
           <button id="btn-exit-present" data-label="btn_exit_present" data-icon="close"></button>
         </div>
       </header>
+      <dialog class="crystal" id="questions" aria-labelledby="qa-heading">
+        <div><h2 id="qa-heading" data-i18n="qa_head"></h2><button data-icon="close" data-label="close"></button></div>
+        <button data-question="holes"><span data-icon="wind"></span><span data-i18n="why_holes"></span><span data-icon="forward"></span></button>
+        <button data-question="top"><span data-icon="flame"></span><span data-i18n="why_top"></span><span data-icon="forward"></span></button>
+        <button data-question="cost"><span data-icon="layers"></span><span data-i18n="how_much"></span><span data-icon="forward"></span></button>
+        <button data-question="local"><span data-icon="leaf"></span><span data-i18n="community_who"></span><span data-icon="forward"></span></button>
+      </dialog>
       <div class="show-stage">
         <canvas id="show-stove" tabindex="0" data-label="ps_orbit"></canvas>
         <div id="show-measures" hidden>
@@ -204,6 +235,10 @@
           <p id="present-desc"></p>
         </div>
         <div class="scene-details">
+          <div id="qa-actions" hidden>
+            <button data-i18n="qa_list"></button>
+            <button id="qa-back"><span data-i18n="qa_back"></span><span data-icon="forward"></span></button>
+          </div>
           <span class="show-tip" data-detail="0"><span data-icon="compare"></span><span data-i18n="ps_drag"></span></span>
           <span class="show-tip" data-detail="1" hidden><span data-icon="size"></span><span data-i18n="ps_units"></span></span>
           <div class="show-key" data-detail="2" hidden>

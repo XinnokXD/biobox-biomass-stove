@@ -1,3 +1,4 @@
+import { readEstimate, budget, money } from './budget.js';
 import { initNavigation, getLang, setLang, translate as t } from './i18n.js';
 import { icon } from './icons.js';
 import { StoveScene } from './stove-scene.js';
@@ -56,13 +57,59 @@ function airLabel(){
   $('.show-air output').textContent=inlet.value+'%';
   inlet.style.setProperty('--air',(inlet.value-10)/.9+'%');
 }
+// Keep the presenter's place, including partially revealed and rotated views.
+const questions=$('#questions');
+const answers={holes:[2,'why_holes'],top:[3,'why_top'],cost:[1,'how_much'],local:[4,'community_who']};
+let bookmark,question,continueOnClose=false;
+function ask(){
+  if(questions.open)return;
+  continueOnClose=playing;
+  pause();
+  questions.showModal();
+}
+function resume(){
+  const back=bookmark;
+  if(!back)return;
+  question=null;bookmark=null;
+  jump(back.slide);
+  ({elapsed,playing,ended,turn,tilt,air,tool,oldTool,swap,manualTool,wipeTouched,shotTime,previous,transitionTime,initial}=back);
+  inlet.value=back.inlet;reveal.value=back.reveal;
+  last=0;refresh();render();wake();
+  $('#ask').focus({preventScroll:true});
+}
+function answer(key){
+  bookmark??={slide,elapsed,playing:continueOnClose,ended,turn,tilt,air,tool,oldTool,swap,manualTool,
+    wipeTouched,shotTime,previous,transitionTime,initial,inlet:inlet.value,reveal:reveal.value};
+  continueOnClose=false;
+  questions.close();
+  question=key;
+  jump(answers[key][0],true);
+  if(key==='holes'){wipeTouched=true;reveal.value='100'}
+  $('#qa-back').focus({preventScroll:true});
+}
+function answerText(){
+  const estimate=readEstimate(),cost=budget(estimate);
+  const data={unit:money(cost.unit),wages:money(cost.wages),labor:money(estimate.input[3]),count:estimate.count};
+  return t('qa_'+question).replace(/\{(\w+)\}/g,(_,key)=>data[key]);
+}
+$('#ask').onclick=ask;
+$('#qa-actions button').onclick=ask;
+$('#qa-back').onclick=resume;
+questions.querySelector('button').onclick=()=>questions.close();
+questions.addEventListener('close',()=>{
+  if(continueOnClose&&!root.hidden){playing=true;playback();wake()}
+  continueOnClose=false;
+});
+for(const b of questions.querySelectorAll('[data-question]'))b.onclick=()=>answer(b.dataset.question);
 function refresh(){
   root.dataset.slide=slide;
+  root.classList.toggle('answering',!!question);
+  $('#qa-actions').hidden=!question;
   const key='ps'+(slide+1);
   $('#show-number').textContent='0'+(slide+1)+' / 05';
-  $('#show-chapter').textContent=t(key+'_k');
-  $('#present-title').textContent=t(key+'_t');
-  $('#present-desc').textContent=t(key+'_d');
+  $('#show-chapter').textContent=question?t('ask'):t(key+'_k');
+  $('#present-title').textContent=t(question?answers[question][1]:key+'_t');
+  $('#present-desc').textContent=question?answerText():t(key+'_d');
   $('#show-lang').textContent=getLang().toUpperCase();
   $('#show-lang').title=getLang()==='th'?'English':'ภาษาไทย';
   steps.forEach((b,i)=>{
@@ -71,7 +118,7 @@ function refresh(){
     b.querySelector('span').textContent=t('ps_tabs')[i];
     b.setAttribute('aria-current',i===slide?'step':'false');
   });
-  for(const el of root.querySelectorAll('[data-detail]'))el.hidden=Number(el.dataset.detail)!==slide;
+  for(const el of root.querySelectorAll('[data-detail]'))el.hidden=!!question||Number(el.dataset.detail)!==slide;
   $('#present-prev').disabled=slide===0;
   label($('#present-next'),slide===4?'ps_toStart':'next');
   $('#present-next').innerHTML=icon(slide===4?'reload':'down');
@@ -85,7 +132,7 @@ function resetAir(){
   air=Number(inlet.value)/100;
 }
 function jump(next,auto=false){
-  if(!auto)pause();
+  if(!auto){question=null;bookmark=null;pause()}
   previous={...pose,angle:pose.angle+turn,elevation:pose.elevation+tilt};
   turn=tilt=0;drag=null;
   slide=Math.max(0,next)%5;
@@ -116,6 +163,8 @@ function samplePose(){
     result[key]=mix(from[key],next[key],u);
   }
   // A push-in settles into a still composition that the presenter can orbit.
+  if(question==='holes')result.angle=mix(from.angle,0,ease(f));
+  if(question==='top')result.elevation=mix(from.elevation,.39,ease(f));
   if(!motion.matches){
     result.angle+=(slide===2 ? .045 : .115)*ease((shotTime-transitionTime)/5);
   }
@@ -220,6 +269,7 @@ function openDeck(){
   play.focus({preventScroll:true});
 }
 async function showStudio(){
+  question=null;bookmark=null;continueOnClose=false;
   if(raf)cancelAnimationFrame(raf);
   raf=0;drag=null;playing=false;
   if(document.fullscreenElement===root||document.webkitFullscreenElement===root)await toggleFull();
@@ -249,6 +299,7 @@ $('#present-prev').onclick=prev;$('#present-next').onclick=next;
 $('#show-lang').onclick=()=>setLang(getLang()==='th'?'en':'th');
 full.onclick=toggleFull;
 play.onclick=()=>{
+  if(bookmark){bookmark.playing=true;resume();return}
   if(ended)jump(0);
   playing=!playing;playback();wake();
 };
@@ -292,7 +343,9 @@ $('.show-story').onpointerup=e=>{
 $('.show-story').onpointercancel=()=>{swipe=null};
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
-  if(e.key==='Escape'&&!root.hidden){showStudio();return}
+  if(questions.open)return;
+  if(e.key==='Escape'&&!root.hidden){if(question)resume();else showStudio();return}
+  if(e.key.toLowerCase()==='q'&&!root.hidden){ask();return}
   if(e.target.matches('input,select,textarea'))return;
   const key=e.key.toLowerCase();
   if(key==='p'){root.hidden?openDeck():showStudio();return}

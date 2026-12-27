@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
     <link rel="stylesheet" href="./src/styles/secondary.css" />
   <link rel="stylesheet" href="./src/styles/glass.css">
+    <link rel="stylesheet" href="./src/styles/field.css" />
   </head>
   <body class="budget">
     <header class="site-header" id="site-header"></header>
@@ -22,6 +23,7 @@
           <span class="spec-tag" data-i18n="imp_eyebrow"></span>
           <h1 data-i18n="imp_h1"></h1>
           <p class="lead" data-i18n="imp_lead"></p>
+          <a class="field-link" href="#community-impact"><span data-i18n="impact_sim"></span><span data-icon="down"></span></a>
         </div>
       </section>
 
@@ -75,6 +77,7 @@
                 <p role="alert" data-i18n="cost_error" hidden></p>
               </div>
               <p data-i18n="cost_rule"></p>
+              <p data-i18n="tab_note"></p>
               <div class="sheet-actions">
                 <button type="button" class="btn btn-primary" id="print-cost" data-i18n="cost_print"></button>
                 <button type="reset" data-i18n="reset_cost"></button>
@@ -84,6 +87,33 @@
         </div>
       </section>
 
+      <section id="community-impact" class="section">
+        <div class="container">
+          <h2 data-i18n="impact_sim"></h2>
+          <p data-i18n="impact_note"></p>
+          <div class="field-columns">
+            <form id="impact-form">
+              <div class="cost-field"><label for="households" data-i18n="families"></label><input id="households" type="number" value="1" inputmode="numeric" min="1" max="500" step="1" required></div>
+              <div class="cost-field"><label for="before-fuel" data-i18n="monthly_before"></label><input id="before-fuel" type="number" inputmode="decimal" min="0" max="99999" value="200" step=".01" required></div>
+              <div class="cost-field"><label for="after-fuel" data-i18n="monthly_after"></label><input id="after-fuel" type="number" inputmode="decimal" min="0" max="99999" value="150" step=".01" required></div>
+              <div class="fuel-comparison">
+                <label><span data-i18n="prior_sum"></span><output id="monthly-before"></output></label>
+                <div><i id="before-bar"></i></div>
+                <label><span data-i18n="next_sum"></span><output id="monthly-after"></output></label>
+                <div><i id="after-bar"></i></div>
+              </div>
+            </form>
+            <div class="community-totals" aria-live="polite">
+              <span data-i18n="impact_annual"></span><output id="annual-difference"></output>
+              <div><span data-i18n="cost_all"></span><output id="community-investment"></output></div>
+              <div><span data-i18n="wage_share"></span><output id="community-wages"></output></div>
+              <div><span data-i18n="first_year"></span><output id="year-one"></output></div>
+              <p id="estimate-status"></p>
+              <a href="#cost-title" class="field-link"><span data-i18n="edit_prices"></span><span data-icon="forward"></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- Social Business Model Canvas -->
       <section class="section">
         <div class="container">

@@ -367,3 +367,21 @@ html:has(dialog[open]){overflow:hidden}
   :is(.live-flame,.live-plume).lit{opacity:1}
   @media(prefers-reduced-motion:reduce){.live-flame,.live-plume{display:none}}
 }
+
+/* A single opening cue, followed by the live cooking scene. */
+html.lighting:not(:has(#kindle[open])) body.home{visibility:hidden}
+#kindle{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;background:none;border:0;border-radius:0;margin:0;overflow:hidden;touch-action:none}
+#kindle::backdrop{background:none;backdrop-filter:none}
+#kindle canvas{position:absolute;inset:0;width:100%;height:100%}
+#kindle strong{position:absolute;top:0;left:0;display:flex;align-items:center;font-size:clamp(44px,9vw,130px);font-weight:700;color:#fffbf2;gap:.32em;letter-spacing:-.05em;text-shadow:0 6px 50px #fa99442b;white-space:nowrap}
+#kindle strong img{width:1em}
+#kindle button{display:flex;align-items:center;gap:10px;position:absolute;bottom:max(5%,env(safe-area-inset-bottom));right:5%;color:#fff;border:1px solid #fffa;border-radius:32px;background:#0c1918bb;padding:9px 18px;backdrop-filter:blur(18px)}
+.home-links,.home-links>*,.record-link{display:flex;align-items:center;gap:9px}
+.home-links{justify-content:center;gap:12px 44px;flex-wrap:wrap;margin-top:48px;color:#cddbd5}
+.home-links>*{min-height:42px}
+.record-link{margin-top:16px;color:#ffc184;width:fit-content}
+.home-links .icon{color:#ffb76b}
+.home-links>*:hover,.record-link:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#replay-opening{display:none}}
+@keyframes arrive-after-flame{0%,74%{opacity:0}96%,100%{opacity:1}}
+body:has(#kindle[open]) :is(.site-header,.hero .point,.hero-inner){animation:arrive-after-flame 2.5s both}

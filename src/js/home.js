@@ -1,3 +1,4 @@
+import {initOpening} from './opening.js';
 import { initHearth } from './hearth.js';
 import { initNavigation, translate } from './i18n.js';
 
@@ -10,6 +11,7 @@ const journey = initJourney();
 
 const hero = document.querySelector('.hero');
 initHearth(hero);
+initOpening();
 const pointCard = document.getElementById('spot-card');
 let currentPoint = null;
 let cooking = 'open';

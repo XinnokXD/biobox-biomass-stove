@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
     <link rel="stylesheet" href="./src/styles/secondary.css" />
   <link rel="stylesheet" href="./src/styles/glass.css">
+    <link rel="stylesheet" href="./src/styles/field.css" />
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
@@ -21,6 +22,7 @@
         <div class="container">
           <span class="spec-tag" data-i18n="ord_eyebrow"></span>
           <h1 data-i18n="ord_h1"></h1>
+          <a class="field-link" href="#evidence"><span data-i18n="evidence"></span><span data-icon="down"></span></a>
           <p class="lead" data-i18n="ord_lead"></p>
         </div>
       </section>
@@ -73,6 +75,49 @@
         </div>
       </section>
 
+      <section class="section" id="evidence" aria-labelledby="record-heading">
+        <div class="container">
+          <h2 id="record-heading" data-i18n="evidence_title"></h2>
+          <p data-i18n="evidence_sub"></p>
+          <div class="record-head">
+            <div role="group" class="record-tabs" data-label="record_kind">
+              <button data-log="build" data-i18n="build_log"></button>
+              <button data-log="prototype" data-i18n="prototype_log"></button>
+              <button data-log="test" data-i18n="test_log"></button>
+            </div>
+            <button id="record-new" class="btn btn-primary"><span data-icon="plus"></span><span data-i18n="record_new"></span></button>
+          </div>
+          <div id="record-list" aria-live="polite"></div>
+          <p id="record-status" role="status"></p>
+          <p data-i18n="local_notice" class="record-privacy"></p>
+          <button id="record-export" class="field-link" hidden><span data-icon="download"></span><span data-i18n="record_export"></span></button>
+        </div>
+      </section>
+      <dialog id="record-editor" aria-labelledby="edit-title">
+        <form id="entry-form">
+          <div class="record-head"><h2 id="edit-title" data-i18n="record_new"></h2>
+            <button type="button" data-label="close" data-icon="close"></button></div>
+          <div class="entry-pair">
+            <label><span data-i18n="record_kind"></span>
+              <select id="entry-type"><option value="build" data-i18n="build_log"></option><option value="prototype" data-i18n="prototype_log"></option><option value="test" data-i18n="test_log"></option></select>
+            </label>
+            <label><span data-i18n="record_date"></span><input id="entry-date" type="date" required></label>
+          </div>
+          <label><span data-i18n="record_file"></span><input id="entry-photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <small data-i18n="record_types"></small>
+          <label><span data-i18n="record_note"></span><textarea id="entry-note" maxlength="900" rows="3" required></textarea></label>
+          <fieldset id="measurements" hidden>
+            <legend data-i18n="record_optional"></legend>
+            <label><span data-i18n="record_water"></span><input name="water" type="number" min="0" step="any" inputmode="decimal"></label>
+            <label><span data-i18n="record_fuel"></span><input name="fuel" type="number" min="0" step="any" inputmode="decimal"></label>
+            <label><span data-i18n="record_time"></span><input name="time" type="number" min="0" step="any" inputmode="decimal"></label>
+          </fieldset>
+          <small data-i18n="local_notice"></small>
+          <p id="entry-error" role="alert"></p>
+          <button class="btn btn-primary" id="entry-save" data-i18n="record_save"></button>
+        </form>
+      </dialog>
+      <dialog id="record-photo" data-label="record_view"><img src="./favicon.svg" alt=""><button data-icon="close" data-label="close"></button></dialog>
       <section class="section">
         <div class="container team-tail">
           <h2 data-i18n="why_title"></h2>

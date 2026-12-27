@@ -1,3 +1,5 @@
+import { StoveScene } from './stove-scene.js';
+import { ShowFinish } from './show-finish.js';
 import { Vector3 } from 'three';
 
 // Software view for devices without WebGL2. Share the studio camera, dimensions,
@@ -7,6 +9,8 @@ export class CanvasView {
     this.stove = stove;
     this.domElement = document.createElement('canvas');
     this.ctx = this.domElement.getContext('2d');
+    this.stage = new StoveScene(this.domElement);
+    this.finish = new ShowFinish();
     this.domElement.dataset.view = 'illustration';
   }
   setSize(width, height) {
@@ -18,11 +22,27 @@ export class CanvasView {
     this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.w = width;
     this.h = height;
+    this.stage.w=width;this.stage.h=height;
   }
   dispose() {}
   render(scene, camera) {
     const {ctx: c, stove: model, w, h} = this;
     const {mode, fire, airflow, cutaway, explode} = model.state;
+    if(mode==='standard'){
+      const eye=camera.position.clone().sub(model.controls.target);
+      const elevation=Math.asin(eye.y/eye.length());
+      const scale=h/(20*eye.length()*Math.tan(camera.fov*Math.PI/360));
+      const time=model.reducedMotion.matches?0:model.clock.elapsedTime;
+      const shot={
+        angle:Math.atan2(eye.x,eye.z),elevation,scale,
+        origin:h*.5+scale*(model.controls.target.y+.4*explode)*10*Math.cos(elevation),
+        split:explode,lift:explode,installed:model.state.top==='open'?0:1,
+        open:cutaway&&eye.z>0?1:0,flow:airflow&&explode<.03?1:0,
+        fire:fire?1:0,fuel:fire?1:0,burn:.4,finish:this.finish
+      };
+      this.stage.draw(4,time,model.state.flameLevel===2 ? .86 : .42,model.state.top,model.state.top,1,0,shot);
+      return;
+    }
     const wire = mode === 'blueprint', heat = mode === 'thermal';
     const edge = wire ? '#92deff' : heat ? '#ffdd85' : '#ebf5f8';
     const bottom = model.outerGroup.position.y, top = bottom + 3.3;
@@ -133,39 +153,11 @@ export class CanvasView {
     path(arc(lid+.04,1.11),'#172126',edge);
     path(arc(lid+.1,1),wire?'#12283a':fire && explode<.3?'#bd4917':'#111b1e',edge,2);
     for(let j=0;j<8;j++)dot([Math.sin(j*Math.PI/4)*1.075,lid+.06,Math.cos(j*Math.PI/4)*1.075],2,edge);
-    const scale = h/camera.position.distanceTo(model.controls.target);
+
     const particles = (points, draw) => {
       const attr = points.geometry.attributes.position;
       for(let i=0;i<attr.count;i++) draw([attr.getX(i),attr.getY(i),attr.getZ(i)],i);
     };
-    if(fire) {
-      // Project the bases on the rim so the flame stays attached during orbit.
-      const time=model.reducedMotion.matches?0:model.clock.elapsedTime;
-      const intensity=model.state.flameLevel===2 ? 1 : .73;
-      const height=model.state.top==='open'?intensity*1.48:.36;
-      for (let j=0;j<14;j++) {
-        const phi = j*2.4, swirl=time*4.3+phi;
-        const xx=.53*Math.cos(phi), zz=.48*Math.sin(phi);
-        const [x,y] = project([xx,lid+.11,zz]);
-        const [u,v] = project([xx*.72,lid+.11+height*(.81+.21*Math.sin(swirl)),zz*.76]);
-        const span=scale*.24, sway=scale*.13*Math.cos(swirl);
-        const flame=c.createLinearGradient(x,y,u,v);
-        flame.addColorStop(0,'#ffd074df');flame.addColorStop(.46,'#ff9126bd');flame.addColorStop(1,'#f752154d');
-        c.fillStyle=flame;c.beginPath();c.moveTo(x-span,y);
-        c.bezierCurveTo(x-span*1.6,y+(v-y)*.32,u+sway*2,v+(y-v)*.32,u-sway,v);
-        c.bezierCurveTo(u+sway*3,v+(y-v)*.48,x+span*.8,y+(v-y)*.6,x+span,y);
-        c.quadraticCurveTo(x,y+span*.5,x-span,y);c.fill();
-      }
-      c.globalCompositeOperation='lighter';
-      particles(model.flamePoints,(p,i)=>{
-        const [x,y]=project(p), r=scale*.44*(1-model.flameParticles[i].y/3);
-        const glow=c.createRadialGradient(x,y,0,x,y,r);
-        glow.addColorStop(0,model.state.top==='open'?'#ff740a30':'#ff66060c');glow.addColorStop(1,'#fa420000');
-        c.fillStyle=glow;c.fillRect(x-r,y-r,r*2,r*2);
-      });
-      particles(model.sparkPoints,p=>dot(p,1.1,'#ff9148b0'));
-      c.globalCompositeOperation='source-over';
-    }
     if (model.state.top === 'grill') {
       path(arc(lid+.33,1.23),null,edge,2.6);
       for(let j=-8;j<=8;j++) {

@@ -15,8 +15,21 @@
   <link rel="stylesheet" href="./src/styles/home.css">
   <link rel="stylesheet" href="./src/styles/glass.css">
   <link rel="stylesheet" href="./src/styles/journey.css">
+  <script>
+    try {
+      if(!location.hash&&!location.search&&!sessionStorage.getItem('biobox.opened.1')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+        document.documentElement.classList.add('lighting');
+        setTimeout(()=>document.documentElement.classList.remove('lighting'),3500);
+      }
+    } catch {}
+  </script>
 </head>
 <body class="home">
+  <dialog id="kindle" aria-label="BIOBOX">
+    <canvas aria-hidden="true"></canvas>
+    <strong aria-hidden="true"><img src="./favicon.svg" alt="">BIOBOX</strong>
+    <button autofocus><span data-i18n="intro_skip"></span><span data-icon="forward"></span></button>
+  </dialog>
   <header class="site-header" id="site-header"></header>
   <main>
     <section class="hero" data-cooking="open" id="overview" aria-labelledby="hero-title">
@@ -135,6 +148,7 @@
             <a class="btn btn-primary" href="./impact.html" data-i18n="cta_impact"></a>
             <a class="btn btn-secondary" href="./order.html" data-i18n="cta_team"></a>
           </div>
+          <a class="record-link" href="./order.html#evidence"><span data-i18n="evidence"></span><span data-icon="forward"></span></a>
         </div>
       </div>
     </section>
@@ -391,6 +405,11 @@
       <div class="safety-links"><a href="https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet" target="_blank" rel="noopener">CPSC · Carbon monoxide ↗</a>
         <a href="https://www.hse.gov.uk/safetybulletins/hotwork.htm" target="_blank" rel="noopener">HSE · Used containers ↗</a></div>
     </aside>
+    <div class="wrap home-links">
+      <a href="./exploded.html?lab=1"><span data-icon="flame"></span><span data-i18n="lab_link"></span></a>
+      <a href="./order.html#evidence"><span data-icon="scan"></span><span data-i18n="evidence"></span></a>
+      <button id="replay-opening"><span data-icon="reload"></span><span data-i18n="intro_replay"></span></button>
+    </div>
     <dialog id="xray-dialog" data-label="cutaway_alt">
       <div class="dialog-stage"></div>
       <a class="btn btn-primary" href="./exploded.html?view=cutaway"><span data-icon="cube"></span><span data-i18n="air_cta"></span></a>

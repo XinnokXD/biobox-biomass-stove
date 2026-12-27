@@ -1,3 +1,4 @@
+import { initLab } from './lab.js';
 import { getLang, TRANSLATIONS, translate } from './i18n.js';
 import { BiomassStoveViewer } from './stove3d.js';
 
@@ -162,7 +163,7 @@ presetCutaway.addEventListener('click', () => {
   viewer.setAirflow(true);
   airflowLegend.classList.add('visible');
   setActiveGroup([presetAssembled, presetExploded, presetCutaway], presetCutaway);
-  viewer.flyTo([2.75, 4.55, 8.3],[0,2.18,0]);
+  viewer.resetCamera();
 });
 
 // Toggles
@@ -224,3 +225,5 @@ window.addEventListener('biobox:langchange', () => {
 });
 renderPartInspector('outer');
 if (params.get('view') === 'cutaway') presetCutaway.click();
+
+initLab();
