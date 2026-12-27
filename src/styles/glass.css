@@ -83,7 +83,7 @@
   }
   .hero .scene{mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent)}
   .hero[data-cooking=boil] .scene{
-    mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent),linear-gradient(transparent,#000 8%);
+    mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent),linear-gradient(transparent,#000 3.4%);
     mask-composite:intersect;
   }
   .community{background:radial-gradient(95% 166% at 1% 18%,#3858466e,transparent 74%),linear-gradient(123deg,#12221f,#0b1915)}

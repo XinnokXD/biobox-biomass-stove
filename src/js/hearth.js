@@ -1,17 +1,39 @@
 // The plate stays fixed. Only the light emitted by gas over the opening changes.
 // Coordinates refer to the uncropped 1672 × 941 cover image.
-const left=1080, top=67, width=252, height=316;
-const count=width*height;
+const views=[
+  {mode:'open',selector:'.scene > .landscape:not(.accessory)',left:1080,top:67,width:252,height:316},
+  {mode:'grill',selector:'.scene .grill',left:1104,top:339,width:198,height:46,
+    plume:{left:1092,top:66,width:236,height:184,source:106}},
+  {mode:'boil',selector:'.scene .boil img',left:1134,top:343,width:156,height:42,
+    plume:{left:905,top:14,width:188,height:164,source:149}},
+];
 const {min,max,abs,sin,cos,exp,sqrt}=Math;
 const sat=x=>max(0,min(1,x));
 const fade=x=>sat(x)**2*(3-2*sat(x));
 const mix=(a,b,t)=>a+(b-a)*t;
-const grid=()=>new Float32Array(count);
-
-function sourceField(pixels){
-  const heat=grid(),mask=grid(),feed=grid(),ambient=new Uint8ClampedArray(count*3);
+function sourceField(pixels,{mode,left,top,width,height}){
+  const count=width*height,heat=new Float32Array(count),mask=heat.slice(),feed=heat.slice();
+  const ambient=new Uint8ClampedArray(count*3);
   for(let i=0;i<count;i++){
     const x=i%width+left+.5, y=(i/width|0)+top+.5;
+    const r=pixels[i*4],g=pixels[i*4+1],b=pixels[i*4+2];
+    if(mode!=='open'){
+      // The rack and the kettle occlude different arcs of the fire. Keep the
+      // iron supports, lip and metal reflections outside the moving light.
+      const kettle=mode==='boil';
+      const dx=(x-1201)/105;
+      const front=349+33.5*sqrt(max(0,1-dx*dx))-.015*(x-1201);
+      const ceiling=kettle?max(347,350-.0011*(x-1218)**2):345.5-.00048*(x-1200)**2;
+      const sides=kettle?min(x-1139,1289-x):min(x-1105,1298-x);
+      mask[i]=fade((y-ceiling)/2)*fade((front-y)/2.2)*fade(sides/9);
+      const warm=fade((r-g-3)/22)*fade((r-b-6)/28);
+      heat[i]=max(0,(r+g-31)/320)*warm*mask[i];
+      feed[i]=fade(1-(front-y)/9);
+      ambient[3*i]=mix(r,28,warm);
+      ambient[3*i+1]=mix(g,12,warm);
+      ambient[3*i+2]=mix(b,5,warm);
+      continue;
+    }
     const dx=(x-1205)/105;
     // Project the front lip of the stove. Fade the new light to zero before
     // the steel edge, including the two fasteners in the foreground.
@@ -20,7 +42,6 @@ function sourceField(pixels){
     const air=fade((y-70)/31)*fade((121-abs(x-1206))/22);
     const inside=fade((y-305)/32);
     mask[i]=air*mix(1,opening,inside);
-    const r=pixels[i*4],g=pixels[i*4+1],b=pixels[i*4+2];
     // Discriminate orange emission from leaves, grey metal and reflections.
     const tree=fade((x-1252)/56);
     const warm=fade((r-g-4-tree*9)/24)*fade((r-b-9)/30);
@@ -55,17 +76,19 @@ function makeNoise(){
     return mix(mix(tile[y0+x0],tile[y0+x1],u),mix(tile[y1+x0],tile[y1+x1],u),v);
   };
 }
-const sample=(field,x,y)=>{
+const sample=(field,x,y,width,height)=>{
   x=max(0,min(width-1.01,x));y=max(0,min(height-1.01,y));
   const i=(y|0)*width+(x|0),u=x-(x|0),v=y-(y|0);
   return mix(mix(field[i],field[i+1],u),mix(field[i+width],field[i+width+1],u),v);
 };
-function makeVolume(photo){
-  const {heat,mask,feed,ambient}=sourceField(photo.data);
+function makeVolume(photo,view){
+  const {width,height,top,mode}=view;
+  const compact=mode!=='open';
+  const {heat,mask,feed,ambient}=sourceField(photo.data,view);
   const noise=makeNoise();
   const frame=new ImageData(width,height);
   const output=frame.data;
-  const planes=[0,1].map(()=>({gas:heat.slice(),next:grid()}));
+  const planes=[0,1].map(()=>({gas:heat.slice(),next:new Float32Array(heat.length)}));
   const stride=6,cols=Math.ceil(width/stride)+1,rows=Math.ceil(height/stride)+1;
   const horizontal=new Float32Array(cols*rows),vertical=horizontal.slice(),fuel=horizontal.slice();
   // Adjacent cells share their stream-function samples. Interpolate flow once
@@ -75,8 +98,8 @@ function makeVolume(photo){
   const rim=new Float32Array(height),exposure=rim.slice();
   for(let row=0;row<height;row++){
     const y=row+top;
-    rim[row]=.8*fade((y-274)/10)*(1-fade((y-301)/24));
-    exposure[row]=.963-.095*fade((y-300)/38);
+    rim[row]=compact?0:.8*fade((y-274)/10)*(1-fade((y-301)/24));
+    exposure[row]=compact ? .91 : .963-.095*fade((y-300)/38);
   }
   const wind=(x,y,time,z)=>
     noise(x/54+z+time*.55,y/56+time*2.35)
@@ -90,7 +113,7 @@ function makeVolume(photo){
     }
     for(let row=0,i=0;row<rows;row++){
       const y=row*stride;
-      const lift=(1-.56*fade((y-191)/115))*(1-.88*fade((y-286)/26));
+      const lift=compact ? .48*(1-.8*fade(y/height)) : (1-.56*fade((y-191)/115))*(1-.88*fade((y-286)/26));
       const sway=42*sin(3.7*time+.022*y+z)+23*sin(6*time+.044*y);
       for(let col=0;col<cols;col++,i++){
         const x=col*stride;
@@ -115,7 +138,7 @@ function makeVolume(photo){
         const ax=(dxRow[j+1]-dx)/stride,ay=(dyRow[j+1]-dy)/stride,af=(feedRow[j+1]-f)/stride;
         for(let u=0;u<stride&&x<width;u++,i++,x++,dx+=ax,dy+=ay,f+=af){
           if(!mask[i])continue;
-          const upstream=sample(gas,x-dx,y+dy+34*gas[i]*dt);
+          const upstream=sample(gas,x-dx,y+dy+34*gas[i]*dt,width,height);
           const source=heat[i]*(1+f);
           next[i]=max(0,mix(upstream,source,refresh+.61*feed[i])-dt*.225);
         }
@@ -161,47 +184,117 @@ function makeVolume(photo){
   };
 }
 
-export function initHearth(hero){
-  const image=hero.querySelector('.landscape:not(.accessory)');
+function placeCanvas(after,area,className,resolution=1){
+  const {left,top,width,height}=area;
   const canvas=document.createElement('canvas');
-  canvas.width=width;canvas.height=height;
-  canvas.className='live-flame';
+  canvas.width=width*resolution;canvas.height=height*resolution;
+  canvas.className=className;
   canvas.setAttribute('aria-hidden','true');
   Object.assign(canvas.style,{
     left:left/1672*100+'%',top:top/941*100+'%',
     width:width/1672*100+'%',height:height/941*100+'%'
   });
-  image.after(canvas);
+  after.after(canvas);
+  return canvas;
+}
+
+// Soft, rising wisps. The jet bends from the spout, while warm air over
+// the corn rises from a broader area. A half-resolution field diffuses gently.
+function makePlume(canvas,view){
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const {width,height}=canvas,frame=ctx.createImageData(width,height);
+  const noise=makeNoise(),steam=view.mode==='boil';
+  const source=view.plume.source;
+  for(let k=0;k<frame.data.length;k+=4){
+    frame.data[k]=238;frame.data[k+1]=240;frame.data[k+2]=236;
+  }
+  return time=>{
+    for(let y=0;y<height;y++){
+      const rise=(height-y)*2-1,t=rise/(height*2);
+      const flow=rise-time*(steam?61:37);
+      const spread=steam?7+rise*.25:40+rise*.16;
+      const drift=steam?-rise*.42:rise*.14;
+      const center=source+drift+noise(time*.63,flow/49)*spread*.78;
+      const strength=(steam?62:28)*fade(rise/12)*(1-fade(t));
+      for(let x=0;x<width;x++){
+        const k=(y*width+x)*4+3,d=(2*x-center)/spread;
+        if(abs(d)>1.6){frame.data[k]=0;continue}
+        const eddy=noise(x/12,flow/29)+.49*noise(x/6+time*.41,flow/16);
+        const density=fade(1-abs(d+eddy*.43))*fade(.61+noise(x/9+time*.22,flow/23)*.72+eddy*.24);
+        frame.data[k]=strength*density;
+      }
+    }
+    ctx.putImageData(frame,0,0);
+  };
+}
+
+export function initHearth(hero){
   const still=matchMedia('(prefers-reduced-motion: reduce)');
-  let draw,ctx,id=0,visible=false,last=0,elapsed=0;
+  const layers=views.map(view=>createLayer(hero,view));
+  let current=null,id=0,last=0;
   function tick(now){
     id=requestAnimationFrame(tick);
     if(last && now-last<31)return;
     const dt=last?min(.05,(now-last)/1000):1/30;
-    last=now;elapsed+=dt;
-    ctx.putImageData(draw(elapsed,dt),0,0);
-    if(!canvas.classList.contains('lit'))canvas.classList.add('lit');
+    last=now;
+    current.paint(dt);
   }
   function sync(){
-    const active=visible&&!document.hidden&&!still.matches&&hero.dataset.cooking==='open'&&image.naturalWidth===1672&&image.naturalHeight===941;
-    if(!active || !canvas.isConnected){
-      cancelAnimationFrame(id);id=last=0;canvas.classList.remove('lit');
-      return;
+    const active=layers.find(layer=>layer.mode===hero.dataset.cooking);
+    const next=!still.matches&&!document.hidden&&active?.ready()?active:null;
+    if(next===current)return;
+    cancelAnimationFrame(id);
+    current?.canvas.classList.remove('lit');
+    current?.plume?.classList.remove('lit');
+    current=next;
+    last=0;
+    if(current)id=requestAnimationFrame(tick);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      layers.find(layer=>layer.canvas===entry.target).visible=entry.isIntersecting;
     }
-    if(id)return;
-    if(!draw){
+    sync();
+  });
+  for(const layer of layers){
+    observer.observe(layer.canvas);
+    layer.image.addEventListener('load',sync);
+  }
+  new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['data-cooking']});
+  still.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+}
+
+function createLayer(hero,view){
+  const {mode,selector,left,top,width,height}=view;
+  const image=hero.querySelector(selector);
+  const canvas=placeCanvas(image,view,'live-flame');
+  canvas.dataset.fire=mode;
+  const plume=view.plume&&placeCanvas(image.closest('.accessory'),view.plume,'live-plume',.5);
+  let draw,drawPlume,ctx,elapsed=0;
+  return {
+    mode,image,canvas,plume,visible:false,
+    ready(){
+      if(!this.visible||!canvas.isConnected||image.naturalWidth!==1672||image.naturalHeight!==941)return false;
+      if(draw)return true;
       // If the source cannot be read, keep the original cover as-is.
       try{
         ctx=canvas.getContext('2d');
         ctx.drawImage(image,left,top,width,height,0,0,width,height);
-        draw=makeVolume(ctx.getImageData(0,0,width,height));
-      }catch{canvas.remove();return}
+        draw=makeVolume(ctx.getImageData(0,0,width,height),view);
+        if(plume)drawPlume=makePlume(plume,view);
+        return true;
+      }catch{canvas.remove();return false}
+    },
+    paint(dt){
+      elapsed+=dt;
+      ctx.putImageData(draw(elapsed,dt),0,0);
+      drawPlume?.(elapsed);
+      if(!canvas.classList.contains('lit')){
+        canvas.classList.add('lit');
+        plume?.classList.add('lit');
+      }
     }
-    id=requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
-  new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['data-cooking']});
-  image.addEventListener('load',sync);
-  still.addEventListener('change',sync);
-  document.addEventListener('visibilitychange',sync);
+  };
 }

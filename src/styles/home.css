@@ -149,10 +149,20 @@ html:has(dialog[open]){overflow:hidden}
 /* The cooking top changes in place. Keep the reflected light and contact shadow aligned. */
 .accessory{opacity:0;transition:opacity .55s}
 [data-cooking=grill] .grill,[data-cooking=boil] .boil{opacity:1}
+.accessory.boil,.accessory.boil::after{position:absolute;inset:0;pointer-events:none}
+@supports (mask-image: url("")) {
+  /* Keep the kettle seated at (1216, 347) on the original iron supports. */
+  .accessory.boil::after{
+    content:"";background:url('/photos/boil.webp') 0 0 / 100% 100% no-repeat;
+    mask:url('/photos/kettle-mask.svg') 0 0 / 100% 100% no-repeat;
+    transform-origin:72.73% 36.88%;transform:scale(1.14)
+  }
+}
+[data-cooking=boil] .point-lid{left:81%;top:36%}
 [data-cooking=boil] .sparks{display:none}
 [data-cooking=grill] .sparks{opacity:.35}
 .scene{transform-origin:72% 85%;transition:transform .65s cubic-bezier(.22,.72,.18,1)}
-[data-cooking=boil] .scene{transform:translateX(-72%) scale(.88)}
+[data-cooking=boil] .scene{transform:translate(-72%,max(0px,102px - 13.3%)) scale(.88)}
 [data-cooking=boil]::before{background-image:linear-gradient(#06110e22,#07110f77),url('/photos/boil.webp')}
 [data-cooking=boil] .scene{mask-image:linear-gradient(90deg,transparent,#000 8% 95%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
 .modes{
@@ -194,12 +204,13 @@ html:has(dialog[open]){overflow:hidden}
   .thumb{width:35px;height:35px;background-size:430% auto;background-position:78% 21%;border-radius:9px}
   .grill-thumb{background-position:78% 27%}
   .boil-thumb{background-position:78% 10%}
-  .hero-inner{padding-top:calc(var(--stage) * .915)}
+  /* Leave room between the handle, the fixed header and the mode picker. */
+  .hero-inner{padding-top:max(var(--stage) * .73 + 86px,var(--stage) * .915)}
   .hero .project-label{font-size:.73rem}
   .hero-actions{margin-top:21px}
   .hero-copy{margin-top:0}
   .hero::before{display:block;top:-2%;height:calc(var(--stage) + 115px);background-size:cover;background-position:84% 50%;mask-image:linear-gradient(black 78%,transparent)}
-  [data-cooking=boil] .scene{transform:translateX(-72%) scale(.85)}
+  [data-cooking=boil] .scene{transform:translate(-72%,max(0px,78px - 15.7%)) scale(.85)}
   .intro{min-height:3.4em}
   .inside{padding-top:50px}
 }
@@ -262,11 +273,14 @@ html:has(dialog[open]){overflow:hidden}
 #operation{scroll-margin-top:-65px}
 @media(max-width:740px){#operation{scroll-margin-top:-55px}}
 @media(min-width:961px) and (max-height:790px){
-  .hero-inner{padding-top:103px;padding-bottom:20px}
+  .hero-inner{padding-top:103px}
   .hero-copy{padding-block:20px 25px}
   .hero-copy .hero-actions{margin-top:22px}
   .hero h1{margin-block:18px 15px}
   .modes{padding:8px}.modes button{padding-block:8px}
+}
+@media(min-width:961px) and (max-height:825px){
+  .hero-inner{padding-bottom:clamp(10px,30svh - 212px,36px)}
 }
 
 /* Fixed front elevation. The exposed and closed views share one physical silhouette. */
@@ -349,7 +363,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 @layer pages {
-  .live-flame{position:absolute;pointer-events:none;opacity:0;transition:opacity .42s}
-  .hero[data-cooking=open] .live-flame.lit{opacity:1}
-  @media(prefers-reduced-motion:reduce){.live-flame{display:none}}
+  :is(.live-flame,.live-plume){position:absolute;pointer-events:none;opacity:0;transition:opacity .42s}
+  :is(.live-flame,.live-plume).lit{opacity:1}
+  @media(prefers-reduced-motion:reduce){.live-flame,.live-plume{display:none}}
 }

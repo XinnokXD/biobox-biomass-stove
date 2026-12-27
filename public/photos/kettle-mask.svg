@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none">
+  <!-- Blend through the defocused trees. Follow the lower edge at the stand. -->
+  <defs>
+    <radialGradient id="blend" gradientUnits="userSpaceOnUse" cx="1194" cy="203" r="250">
+      <stop offset=".65" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".74" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="trees"><rect x="920" width="540" height="304" fill="url(#fade)"/></mask>
+  </defs>
+  <rect x="920" width="540" height="304" fill="url(#blend)" mask="url(#trees)"/>
+  <path fill="white" d="M1073 211H1305L1319 233Q1326 243 1325 261V287
+    Q1325 319 1310 330L1280 334L1276 344
+    Q1216 355 1153 344L1142 335L1139 330L1125 328
+    Q1116 318 1116 298Q1086 286 1082 244Q1080 220 1073 211Z"/>
+</svg>
