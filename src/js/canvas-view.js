@@ -9,20 +9,16 @@ export class CanvasView {
     this.stove = stove;
     this.domElement = document.createElement('canvas');
     this.ctx = this.domElement.getContext('2d');
-    this.stage = new StoveScene(this.domElement);
+    this.stage = new StoveScene(this.domElement,stove.quality);
     this.finish = new ShowFinish();
     this.domElement.dataset.view = 'illustration';
   }
   setSize(width, height) {
-    const ratio = Math.min(devicePixelRatio, 2);
-    this.domElement.width = width * ratio;
-    this.domElement.height = height * ratio;
+    this.stage.resize(width,height);
     this.domElement.style.width = width + 'px';
     this.domElement.style.height = height + 'px';
-    this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.w = width;
     this.h = height;
-    this.stage.w=width;this.stage.h=height;
   }
   dispose() {}
   render(scene, camera) {

@@ -13,11 +13,16 @@ class FuelFinish extends ShowFinish {
       this.stick(back,[1.8,y,2],[8.1,y,2],char,i+82);
     }
     const pellet=this.kind==='pellets', n=pellet?8:4;
+    const simple=view.quality.level===0;
     // Use the same centre lines for each fill, split into chips or small pellets.
     for(let j=0;j<n;j++){
       const f=j/n;
       const [x,y]=pos(a.map((v,k)=>v+(b[k]-v)*f));
       c.save();c.translate(x,y+.43*s*Math.sin(i*4+j*23));c.rotate(Math.sin(i*34+j*71)*.78);c.scale(s,s);
+      if(simple){
+        c.fillStyle=char?'#492b1e':pellet?(j%2?'#b17d52':'#ce9965'):(j%2?'#f2c480':'#c89354');
+        c.fillRect(-.91,-.48,pellet?1.82:2.6,1);c.restore();continue;
+      }
       const shade=c.createLinearGradient(0,-.72,0,.62);
       shade.addColorStop(0,char?'#684935':pellet?'#d8b28a':'#ffe0a0');
       shade.addColorStop(1,char?'#170e08':pellet?'#865026':'#986239');
@@ -33,8 +38,9 @@ class FuelFinish extends ShowFinish {
 function plume(scene,time,air,scale,top,density) {
   const c=scene.c;
   c.save();
-  for(let i=0;i<15;i++){
-    const u=(time*.32+i/15)%1;
+  const count=Math.ceil(15*scene.quality.detail.scale);
+  for(let i=0;i<count;i++){
+    const u=(time*.32+i/count)%1;
     const x=scene.w/2+scale*(Math.sin(time*1.4+u*6)*(1+3*u)+Math.sin(21*i)*2);
     const y=top-scale*(2+u*14);
     const r=scale*(1.8+u*3);
@@ -51,12 +57,13 @@ export function initLab(){
   const panel=$('#fuel-lab'),canvas=$('#lab-canvas'),depth=$('#lab-depth'),inlet=$('#lab-air');
   const compare=$('#lab-compare'),saved=$('#lab-saved'),layout=$('.studio-layout');
   const lowMotion=matchMedia('(prefers-reduced-motion:reduce)');
-  let on=false,scene,finish,kind='twigs',turn=.11,raf=0,last=0,clock=0,reference=null;
+  let on=false,visible=true,scene,finish,kind='twigs',turn=.11,raf=0,last=0,clock=0,reference=null;
   const current=()=>({kind,depth:depth.value,air:inlet.value});
   function draw(now){
     raf=0;
-    if(!on||document.hidden||document.body.classList.contains('present-mode'))return;
+    if(!on||!visible||document.hidden||document.body.classList.contains('present-mode'))return;
     if(now-last>=38||!last||lowMotion.matches){
+      if(!lowMotion.matches)scene.adapt(now,50);
       if(last&&!lowMotion.matches)clock+=Math.min(.12,(now-last)/1000);
       last=now;
       const {w,h}=scene;
@@ -90,7 +97,7 @@ export function initLab(){
     wake();
   }
   function choose(active){
-    on=active;
+    on=active;last=0;scene?.quality.pause();
     const url=new URL(location.href);
     if(on)url.searchParams.set('lab','1');else url.searchParams.delete('lab');
     history.replaceState(history.state,'',url);
@@ -123,7 +130,13 @@ export function initLab(){
   canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rotate(turn+(e.key==='ArrowLeft'?-.1:.1))}};
   new ResizeObserver(()=>{if(on&&canvas.clientWidth){scene.resize();wake()}}).observe(canvas);
   window.addEventListener('biobox:langchange',sync);
-  document.addEventListener('visibilitychange',wake);
-  lowMotion.addEventListener('change',wake);
+  function resume(){last=0;scene?.quality.pause();wake()}
+  document.addEventListener('visibilitychange',resume);
+  lowMotion.addEventListener('change',resume);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    resume();
+  }).observe(canvas);
+  new MutationObserver(resume).observe(document.body,{attributes:true,attributeFilter:['class']});
   if(new URL(location.href).searchParams.get('lab')==='1')choose(true);
 }

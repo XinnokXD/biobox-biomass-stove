@@ -140,6 +140,7 @@ export function initJourney(){
       wake();return;
     }
     lastPaint=now;
+    if(!motion.matches)scene.adapt(now);
     if(chapter!==Math.round(position)){
       chapter=Math.round(position);refresh();
       if(!motion.matches)script.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:245,easing:'ease-out'});
@@ -160,6 +161,7 @@ export function initJourney(){
     const swap=motion.matches?1:clamp((now-pickAt)/820);
     scene.draw(position,time,airy,selected,oldPick,swap,turn);
     if(glide || running || (!motion.matches && (turn!==0&&!drag || swap<1 || airy!==airTarget || position>2.2)))wake();
+    else scene.quality.pause();
   }
   for(const [i,button] of steps.entries())button.onclick=()=>moveTo(i);
   for(const button of tools)button.onclick=()=>{
@@ -217,10 +219,12 @@ export function initJourney(){
   new ResizeObserver(()=>{scene.resize();scroll()}).observe(canvas);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
+    scene.quality.pause();
     if(visible)scroll();
     else if(!glide){pinned=false;pause()}
   },{rootMargin:'0px'}).observe(root);
   document.addEventListener('visibilitychange',()=>{
+    scene.quality.pause();
     if(document.hidden){pause();cancelAnimationFrame(raf);raf=0}else if(visible)wake();
   });
   motion.addEventListener('change',()=>{pause();turn=velocity=0;wake()});

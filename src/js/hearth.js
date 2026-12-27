@@ -1,5 +1,7 @@
 // The plate stays fixed. Only the light emitted by gas over the opening changes.
 // Coordinates refer to the uncropped 1672 × 941 cover image.
+import { RenderQuality } from './render-quality.js';
+
 const views=[
   {mode:'open',selector:'.scene > .landscape:not(.accessory)',left:1080,top:67,width:252,height:316},
   {mode:'grill',selector:'.scene .grill',left:1104,top:339,width:198,height:46,
@@ -152,8 +154,18 @@ function makeVolume(photo,view){
     const d=n*scale;
     return 1/(1+d*d);
   }
-  return (time,dt)=>{
-    for(let i=0;i<planes.length;i++)move(planes[i],i*.38,time,dt);
+  // Stagger the two flow fields under load, retaining the original
+  // photograph and the same rim mask at every detail level.
+  let tick=0;
+  const pending=[0,0];
+  return (time,dt,level)=>{
+    tick++;
+    for(let i=0;i<planes.length;i++){
+      pending[i]+=dt;
+      if(level<2 && (level===0||i===0) && tick%2===i)continue;
+      move(planes[i],i*.38,time,min(.1,pending[i]));
+      pending[i]=0;
+    }
     const far=planes[0].gas,near=planes[1].gas;
     const ref=photo.data;
     const pulse=1+.038*sin(time*12)+.027*sin(time*19.2);
@@ -238,6 +250,7 @@ export function initHearth(hero){
     if(last && now-last<31)return;
     const dt=last?min(.05,(now-last)/1000):1/30;
     last=now;
+    current.quality.sample(now);
     current.paint(dt);
   }
   function sync(){
@@ -249,7 +262,7 @@ export function initHearth(hero){
     current?.plume?.classList.remove('lit');
     current=next;
     last=0;
-    if(current)id=requestAnimationFrame(tick);
+    if(current){current.quality.pause();id=requestAnimationFrame(tick)}
   }
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -274,7 +287,7 @@ function createLayer(hero,view){
   const plume=view.plume&&placeCanvas(image.closest('.accessory'),view.plume,'live-plume',.5);
   let draw,drawPlume,ctx,elapsed=0;
   return {
-    mode,image,canvas,plume,visible:false,
+    mode,image,canvas,plume,visible:false,quality:new RenderQuality(canvas),
     ready(){
       if(!this.visible||!canvas.isConnected||image.naturalWidth!==1672||image.naturalHeight!==941)return false;
       if(draw)return true;
@@ -289,7 +302,7 @@ function createLayer(hero,view){
     },
     paint(dt){
       elapsed+=dt;
-      ctx.putImageData(draw(elapsed,dt),0,0);
+      ctx.putImageData(draw(elapsed,dt,this.quality.level),0,0);
       drawPlume?.(elapsed);
       if(!canvas.classList.contains('lit')){
         canvas.classList.add('lit');

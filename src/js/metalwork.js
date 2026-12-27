@@ -56,7 +56,7 @@ export function flameVolume() {
   noise.wrapS=noise.wrapT=T.RepeatWrapping;
   noise.minFilter=noise.magFilter=T.LinearFilter;noise.needsUpdate=true;
   const material=new T.ShaderMaterial({
-    uniforms:{t:{value:0},noiseField:{value:noise},height:{value:2.5},strength:{value:1}},
+    uniforms:{raySteps:{value:10},t:{value:0},noiseField:{value:noise},height:{value:2.5},strength:{value:1}},
     transparent:true,depthWrite:false,toneMapped:false,
     vertexShader:`
       varying vec3 start;
@@ -67,6 +67,7 @@ export function flameVolume() {
     fragmentShader:`
       uniform sampler2D noiseField;
       uniform float height,strength,t;
+      uniform int raySteps;
       varying vec3 start;
       float noise(vec3 p){
         vec3 cell=floor(p),f=fract(p);
@@ -90,10 +91,11 @@ export function flameVolume() {
           if(dir.y>=0.)discard;
           offset=(height-start.y)/dir.y;
         }
-        float stepSize=(span-offset)/10.;
+        float stepSize=(span-offset)/float(raySteps);
         if(stepSize<=0.)discard;
         vec4 outColor=vec4(0.);
         for(int i=0;i<10;i++){
+          if(i>=raySteps)break;
           vec3 p=start+dir*(offset+stepSize*(float(i)+.5));
           float v=clamp(p.y/height,0.,1.);
           vec3 u=p*vec3(2.65,1.42,2.65)-vec3(0.,t*2.7,0.);

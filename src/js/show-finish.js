@@ -49,9 +49,9 @@ export class ShowFinish {
     this.grain=brushedSteel();
     this.labels=Array.from(document.querySelectorAll('#show-measures > div'));
   }
-  stage({c,w,h,s,ox,oy,se,ce,fire,time,shine}){
+  stage({c,w,h,s,ox,oy,se,ce,fire,time,shine,quality}){
     const glint=fire*(.87+.095*sin(time*9)+.035*sin(time*16));
-    shine([0,23,0],32,['#91dcbe23','#63d1c211','#3fa19200'],.9);
+    if(quality.level>0)shine([0,23,0],32,['#91dcbe23','#63d1c211','#3fa19200'],.9);
     if(fire)shine([0,33,0],24,['rgba(255,117,25,'+glint*.24+')','#f979220c','#ff6a0500'],.83);
     c.save();c.translate(ox,oy);
     // Ground the can with an elliptical, blackened steel turntable.
@@ -63,7 +63,8 @@ export class ShowFinish {
     };
     c.save();c.scale(1,max(.19,se));
     c.fillStyle=stops(c.createRadialGradient(0,0,0,0,0,radius*1.42),['#000908db','#010707e6','#0108089c','#02090700']);
-    c.fillRect(-w,-h*2,w*2,h*4);c.restore();
+    const extent=radius*1.42;
+    c.fillRect(-extent,-extent,extent*2,extent*2);c.restore();
     const wall=stops(c.createLinearGradient(-radius,0,radius,0),
       ['#374a46','#182322','#050d0e','#232f2b','#0b1415','#030809','#38453e']);
     ellipse(1,thick,wall,'#b8e1cf25');
@@ -72,7 +73,7 @@ export class ShowFinish {
     ellipse(.951,0,null,'#99cebf4a',.7);
     c.save();c.scale(1,se);
     c.beginPath();c.arc(0,0,radius,0,TAU);c.clip();
-    c.globalAlpha=.59;c.drawImage(this.grain,-radius,-radius,2*radius,2*radius);
+    if(quality.level===2){c.globalAlpha=.59;c.drawImage(this.grain,-radius,-radius,2*radius,2*radius)}
     c.globalAlpha=1;
     c.fillStyle=stops(c.createRadialGradient(-s,0,0,0,0,radius*.97),['#010908','#010706fa','#020808a6','#02080800']);
     c.fillRect(-radius,-radius,2*radius,2*radius);
@@ -103,7 +104,7 @@ export class ShowFinish {
     };
     emboss(26,'#fff9e860',10,3);emboss(26,'#2b282045',7,-1);emboss(26,'#2d211336',2,-4);
     emboss(26,'#fff9ee8a',2,3);
-    c.drawImage(this.grain,0,0,width,height);
+    if(view.quality.level>0)c.drawImage(this.grain,0,0,width,height);
     // Rolled side seams, the dark crease at each shoulder, and spot welds.
     for(const direction of [1,-1]){
       c.save();if(direction<0){c.translate(width,0);c.scale(-1,1)}
@@ -164,7 +165,7 @@ export class ShowFinish {
       line([cover[i],cover[(i+1)%4]],'#c9c7ba',s*.09);
     }
   }
-  stick({c,pos,s,angle},a,b,char,i){
+  stick({c,pos,s,angle,quality},a,b,char,i){
     // Project each twig along its own axis so the grain stays attached.
     if((a[0]-b[0])*sin(angle)+(a[2]-b[2])*cos(angle)>0)[a,b]=[b,a];
     const [x,y]=pos(a),[u,v]=pos(b);
@@ -175,7 +176,7 @@ export class ShowFinish {
       ['#553318',i%2?'#daa664':'#c08c54','#916038','#6b4125','#2e180c'];
     c.fillStyle=stops(c.createLinearGradient(0,-1,0,1),bark);
     c.beginPath();c.roundRect(-.6,-.93,length+1.14,1.86,.62);c.fill();
-    for(let j=1;j<9;j++){
+    for(let j=1;j<9;j+=quality.level===0?4:1){
       const sy=sin(11*i+32*j)*.8,t=cos(i+j)*.2+.24;
       c.strokeStyle=char?(j%4?'#120d09a6':'#cc572a70'):(j%2?'#44200677':'#f4c38280');
       c.lineWidth=.036+(j%3)*.017;
@@ -187,17 +188,23 @@ export class ShowFinish {
     }
     c.restore();
   }
-  kernel({c,s,angle},x,y,brown,light){
+  kernel({c,s,angle,quality},x,y,brown,light){
+    // On small drawing buffers one kernel is only a few pixels across.
+    // Preserve its silhouette and shading without a gradient per kernel.
+    if(quality.level===0){
+      c.fillStyle=brown?'#904009':light<.3?'#bd6616':light<.6?'#e8871a':light<.85?'#ffad29':'#ffcf58';
+      c.beginPath();c.arc(x,y,s*.57,0,TAU);c.fill();return;
+    }
     const size=s*.48;
     c.fillStyle=stops(c.createRadialGradient(x-size*.32,y-size*.48,0,x,y,size*1.17),
       brown?['#bb6921','#7f3708','#552006']:['#ffe587','#f7ac28','#ae4c06']);
     c.beginPath();c.ellipse(x,y,size,size*.95,angle,0,TAU);c.fill();
     if(light<.72){c.fillStyle='rgba(70,22,2,'+(.72-light)*.72+')';c.fill()}
   }
-  steam({c,s,pos,time},point,jet){
+  steam({c,s,pos,time,quality},point,jet){
     const [x,y]=pos(point);
     c.save();
-    for(let j=0;j<(jet?35:62);j++){
+    for(let j=0;j<(jet?35:62)*quality.detail.scale;j++){
       const t=(j*.618+time*(jet?.45:.31))%1;
       const push=t*t*(sin(t*6.5-time*2.7)*1.35+.53*sin(j*9));
       const dx=jet?-t*3.2+push:sin(j*7.2)*3.7+push*2.5;

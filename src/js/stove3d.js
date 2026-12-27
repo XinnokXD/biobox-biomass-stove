@@ -1,3 +1,4 @@
+import { RenderQuality } from './render-quality.js';
 import { CanvasView } from './canvas-view.js';
 import { translate } from './i18n.js';
 import * as THREE from 'three';
@@ -235,6 +236,7 @@ export class BiomassStoveViewer {
     this.cameraFlight = null;
     this.disposed = false;
 
+    this.quality = new RenderQuality(this.container);
     this._initScene();
     this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     this._buildStove();
@@ -268,7 +270,7 @@ export class BiomassStoveViewer {
       const context = canvas.getContext('webgl2', { antialias:true, alpha:true });
       if (!context) throw new Error('WebGL2 unavailable');
       this.renderer = new THREE.WebGLRenderer({canvas, context, antialias:true, alpha:true});
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5, 1650/Math.max(width,height)));
+
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = .94;
       this.renderer.shadowMap.enabled = false;
@@ -283,18 +285,24 @@ export class BiomassStoveViewer {
         if (this.disposed || this.renderer.domElement !== canvas) return;
         this.controls.disconnect();
         this.renderer.dispose();
+        this.quality.pause();
         this.renderer = new CanvasView(this);
+        // The compositor may still be draining queued WebGL frames. Paint
+        // the replacement before attaching it, even if the lab is showing.
+        const w=this.container.clientWidth || canvas.clientWidth || width;
+        const h=this.container.clientHeight || canvas.clientHeight || height;
+        this.renderer.setSize(w,h);
+        this.renderer.render(this.scene,this.camera);
         canvas.replaceWith(this.renderer.domElement);
         this.controls.domElement = this.renderer.domElement;
         this.controls.connect();
-        this._onResize();
         this._bindPicking();
       }, {once:true});
     } catch {
       this.renderer?.dispose();
       this.renderer = new CanvasView(this);
     }
-    this.renderer.setSize(width,height);
+    this._sizeRenderer(width,height);
     this.container.appendChild(this.renderer.domElement);
 
     // OrbitControls
@@ -920,6 +928,18 @@ export class BiomassStoveViewer {
     });
   }
 
+  _sizeRenderer(w,h) {
+    const renderer=this.renderer;
+    if (renderer.isWebGLRenderer) {
+      const surface=renderer.domElement;
+      const ratio=this.quality.ratio(w,h,true);
+      if(surface.style.width===w+'px' && surface.style.height===h+'px' && renderer.getPixelRatio()===ratio)return;
+      surface.style.width=w+'px';
+      surface.style.height=h+'px';
+      renderer.setDrawingBufferSize(w,h,ratio);
+    } else renderer.setSize(w,h);
+  }
+
   _bindEvents() {
     this._onResize = () => {
       if (this.disposed || !this.container) return;
@@ -928,10 +948,15 @@ export class BiomassStoveViewer {
       if (!w || !h) return;
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
-      this.renderer.setSize(w, h);
+      this._sizeRenderer(w,h);
     };
     window.addEventListener('resize', this._onResize);
-    this.visibilityObserver=new IntersectionObserver(([entry])=>{this.offscreen=!entry.isIntersecting});
+    this._resetTiming=()=>this.quality.pause();
+    document.addEventListener('visibilitychange',this._resetTiming);
+    this.visibilityObserver=new IntersectionObserver(([entry])=>{
+      this.offscreen=!entry.isIntersecting;
+      if(this.offscreen)this.quality.pause();
+    });
     this.visibilityObserver.observe(this.container);
     this.sizeObserver = new ResizeObserver(this._onResize);
     this.sizeObserver.observe(this.container);
@@ -1060,11 +1085,23 @@ export class BiomassStoveViewer {
     }
   }
 
-  _animate() {
+  _animate(now = performance.now()) {
     if (this.disposed) return;
-    requestAnimationFrame(() => this._animate());
+    requestAnimationFrame(stamp => this._animate(stamp));
 
-    if (document.hidden || this.container.hidden || this.offscreen || document.body.classList.contains('present-mode')) return;
+    if (document.hidden || this.container.hidden || this.offscreen || document.body.classList.contains('present-mode')) {
+      this.quality.pause();
+      return;
+    }
+    if (this.quality.sample(now)) {
+      this._onResize();
+      const {detail,level}=this.quality;
+      this.column.material.uniforms.raySteps.value=detail.raySteps;
+      this.sparkPoints.geometry.setDrawRange(0,Math.min(this.sparks.length,detail.sparks));
+      // The contact shadow is a single textured plane. Keep it at all levels.
+      this.shadow.children[0].visible=level>0;
+      this.halo.visible=level>0;
+    }
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const t = this.reducedMotion.matches ? 0 : this.clock.elapsedTime;
     const particleDelta = this.reducedMotion.matches ? 0 : dt;
@@ -1112,9 +1149,9 @@ export class BiomassStoveViewer {
       uniforms.t.value=t;
       this.halo.material.opacity=(.15+.024*Math.sin(10*t)+.016*Math.cos(16*t))*(turbo?1:.69);
       this.steam.forEach((v,i)=>{
-        v.visible=this.state.top==='boil';
+        v.visible=this.state.top==='boil'&&i<this.quality.detail.steam;
         if(!v.visible)return;
-        const age=(t*.64+i/12)%1,size=.16+age*.47;
+        const age=(t*.64+i/this.quality.detail.steam)%1,size=.16+age*.47;
         v.position.set(-1.61-.42*age+.13*age*Math.sin(3.2*t+5*age),4.93+age*.91,.06*age*Math.sin(i));
         v.scale.set(size,size*1.21,1);
         v.material.opacity=.075*Math.sin(age*Math.PI);
@@ -1123,7 +1160,7 @@ export class BiomassStoveViewer {
       this.flameGroup.visible=this.state.mode!=='blueprint';
       // Rising sparks
       const sPos = this.sparkPoints.geometry.attributes.position;
-      for (let i = 0; i < this.sparks.length; i++) {
+      for (let i = 0; i < Math.min(this.sparks.length,this.quality.detail.sparks); i++) {
         const s = this.sparks[i];
         s.y += s.vy * speedMul * particleDelta;
         if (s.y > maxH+.3) {
@@ -1200,6 +1237,7 @@ export class BiomassStoveViewer {
 
   dispose() {
     this.disposed = true;
+    document.removeEventListener('visibilitychange',this._resetTiming);
     this.sizeObserver.disconnect();
     this.visibilityObserver.disconnect();
     window.removeEventListener('resize', this._onResize);

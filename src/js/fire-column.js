@@ -40,11 +40,15 @@ function sheet(gas){
 export function createFireColumn(){
   const noise=turbulence();
   const canvas=document.createElement('canvas');
-  const width=canvas.width=144,height=canvas.height=216;
   const ctx=canvas.getContext('2d');
-  const frame=ctx.createImageData(width,height);
-  const pixels=frame.data;
-  return (time,air,ignition,angle,accessory)=>{
+  let frame;
+  return (time,air,ignition,angle,accessory,width)=>{
+    const height=width*1.5;
+    if(!frame||frame.width!==width){
+      canvas.width=width;canvas.height=height;
+      frame=ctx.createImageData(width,height);
+    }
+    const pixels=frame.data;
     const reach=1+ignition*(15.8+11.8*air);
     const drift=sin(time*2.6)*.59+sin(time*4.7)*.28;
     const yaw=sin(angle)*11;

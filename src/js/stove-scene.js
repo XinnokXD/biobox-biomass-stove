@@ -1,3 +1,4 @@
+import { RenderQuality } from './render-quality.js';
 import { createFireColumn } from './fire-column.js';
 
 // Orthographic product illustration. All geometry (including the fuel and fittings)
@@ -48,7 +49,8 @@ const hole=(theta,y,r=.68,n=12)=>Array.from({length:n},(_,i)=>{
 });
 
 export class StoveScene {
-  constructor(canvas){
+  constructor(canvas,quality=new RenderQuality(canvas)){
+    this.quality=quality;
     this.el=canvas;
     this.c=canvas.getContext('2d');
     this.grain=this.c.createPattern(steelGrain(),'repeat');
@@ -63,9 +65,14 @@ export class StoveScene {
     }));
     this.resize();
   }
-  resize(){
-    const w=this.w=this.el.clientWidth, h=this.h=this.el.clientHeight;
-    const dpr=min(2,devicePixelRatio,1450/max(1,w,h));
+  adapt(now,budget){
+    if(this.quality.sample(now,budget))this.resize();
+  }
+  resize(w=this.el.clientWidth,h=this.el.clientHeight){
+    if(!w||!h)return;
+    const dpr=this.quality.ratio(w,h);
+    if(this.w===w&&this.h===h&&this.dpr===dpr)return;
+    this.w=w;this.h=h;this.dpr=dpr;
     this.el.width=Math.round(w*dpr);
     this.el.height=Math.round(h*dpr);
     this.c.setTransform(dpr,0,0,dpr,0,0);
@@ -139,7 +146,7 @@ export class StoveScene {
     c.clearRect(0,0,w,h);
     c.lineJoin='round';c.lineCap='round';
     // Ground plane and dial remain fixed in world space as the view changes.
-    const view={c,w,h,s,pos,poly,line,metal,alpha,dot,shine,ramp,trace,angle,ce,se,ox,oy,fire,time,opened,core,lid};
+    const view={quality:this.quality,c,w,h,s,pos,poly,line,metal,alpha,dot,shine,ramp,trace,angle,ce,se,ox,oy,fire,time,opened,core,lid};
     if(shot)shot.finish.stage(view);
     else {
       shine([0,0,0],22,['#010808f2','#000709ad','#040b0b00'],.32);
@@ -228,7 +235,7 @@ export class StoveScene {
     if(fire>0){
       this.fireColumn??=createFireColumn();
       // The two synchronized cutaway passes share the same flame field.
-      if(!shot?.reuseFire)this.fireTexture=this.fireColumn(time,air,fire,angle,accessory);
+      if(!shot?.reuseFire)this.fireTexture=this.fireColumn(time,air,fire,angle,accessory,this.quality.detail.flameWidth);
       const texture=this.fireTexture;
       const bed=core+13.2*fill;
       const left=ox-10*s,rise=30+11*(1-fill),top=oy-(bed+rise)*s*ce;
@@ -247,7 +254,7 @@ export class StoveScene {
     const gap=opened*.81;
     for(const [lo,hi] of [[frontA,angle-gap],[angle+gap,frontB]]){
       band(core,lip,9.8,chamber,'#bbc5bd',lo,hi);
-      band(core,lip,9.8,this.grain,null,lo,hi);
+      if(this.quality.level>0)band(core,lip,9.8,this.grain,null,lo,hi);
       alpha(exposure*.68,()=>band(core+15,lip,9.8,stops(c.createLinearGradient(...pos([0,lip,0]),...pos([0,core+15,0])),['#eb6328','#ff943508']),null,lo,hi));
     }
     c.save();c.translate(0,-s*core*ce);
@@ -255,7 +262,7 @@ export class StoveScene {
       if(cos(theta-angle)<.06 || (gap>.001&&cos(theta-angle)>cos(gap+.055)))continue;
       for(let i=0;i<ports.length;i++){
         const warm=i>=5&&fire>.4;
-        c.save();c.translate(0,s*.11);poly(ports[i],'#ffffeca3');c.restore();
+        if(this.quality.level>0){c.save();c.translate(0,s*.11);poly(ports[i],'#ffffeca3');c.restore()}
         poly(ports[i],warm?'#ba4e0f':'#091313',warm?'#ffb665':'#3c463f',.68);
       }
     }
@@ -325,7 +332,7 @@ export class StoveScene {
         shine([0,lid+height*.42,0],13,['#ff8a1524','#ff610714','#ff620000'],1);
       });
       alpha(exposure*(1-accessory*.88),()=>{
-        for(let i=0;i<20;i++){
+        for(let i=0;i<this.quality.detail.sparks;i++){
           const t=(time*(.26+.12*sin(i*5))+i*.623)%1;
           const x=(7-3*t)*sin(i*9.73)+t*2*sin(t*6+i);
           alpha(1-t,()=>dot([x,lid+3+t*height*1.15,cos(i*2.44)*3],.06+.06*(1-t),'#ffbe59'));
@@ -407,7 +414,7 @@ export class StoveScene {
         for(let i=0;i<17;i++){
           const z=(i/16-.5)*length;
           const rad=1.9-.52*(abs(i-8)/8)**3;
-          const kernels=finish?18:14;
+          const kernels=finish?(this.quality.level===0?12:18):14;
           for(let k=0;k<kernels;k++){
             const theta=k*TAU/kernels+.035*(i%2);
             const lighting=sin(theta)*sin(angle)*.85+cos(theta)*.42;

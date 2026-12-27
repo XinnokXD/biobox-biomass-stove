@@ -213,6 +213,9 @@ function frame(now){
   raf=0;
   if(root.hidden||document.hidden)return;
   if(last&&now-last<30){wake();return}
+  // The cutaway paints two layers during a single display frame.
+  if(!last||motion.matches)scene.quality.pause();
+  if(!motion.matches)scene.adapt(now);
   const delta=last?Math.min(now-last,110):0;last=now;
   if(playing){
     elapsed+=delta;
