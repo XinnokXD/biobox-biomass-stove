@@ -154,3 +154,38 @@ export function drawRoast(view,food,top,progress){
   const [x,y]=pos([0,lift+2.6,0]);
   c.drawImage(r.canvas,x-w*s/(2*size),y-h*s/(2*size),w*s/size,h*s/size);
 }
+
+// Shared centimetre coordinates for the WebGL sprites and the canvas projection.
+// Each wisp starts on a crown. Drift grows as it leaves the food.
+export function grillMist(food,time,i,count){
+  const beef=food==='beef',chicken=food==='chicken';
+  const lanes=beef?2:3,lane=i%lanes;
+  const age=(time*(.53+.075*lane)+Math.floor(i/lanes)/Math.ceil((count-lane)/lanes)+lane*.31)%1;
+  const phase=lane*4.6+time*2.3-5*age;
+  const x=(lane-(lanes-1)*.5)*(beef?8.6:chicken?6.12:5.21);
+  const y=beef?2.78:chicken?5.12:4.38;
+  return {x:x+age*(1.1+1.36*sin(phase)),y:y+age*9.2,z:(chicken?-2:0)+sin(lane*5+time)*1.3,
+    size:2.45+age*3.6,opacity:(beef||chicken ? .17 : .115)*sin(PI*age)*(.8+.2*cos(phase))};
+}
+
+// Precompute a soft, split ribbon once. The two renderers move the same
+// translucent texture, without repainting a noise field for every particle.
+let vapour;
+export function wispTexture(){
+  if(vapour)return vapour;
+  vapour=document.createElement('canvas');
+  vapour.width=64;vapour.height=128;
+  const c=vapour.getContext('2d'),frame=c.createImageData(64,128);
+  for(let y=0;y<128;y++){
+    const u=y/128,width=12-7*u,axis=32+6*sin(u*7)+3*cos(u*13);
+    for(let x=0;x<64;x++){
+      const first=(x-axis)/width,second=(x-axis-8*sin(u*6))/width;
+      const density=.63*Math.exp(-first*first)+.37*Math.exp(-2*second*second);
+      const index=4*(y*64+x);
+      frame.data[index]=frame.data[index+1]=frame.data[index+2]=255;
+      frame.data[index+3]=255*density*sin(PI*u)**1.4;
+    }
+  }
+  c.putImageData(frame,0,0);
+  return vapour;
+}

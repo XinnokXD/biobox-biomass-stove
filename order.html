@@ -117,7 +117,14 @@
           <button class="btn btn-primary" id="entry-save" data-i18n="record_save"></button>
         </form>
       </dialog>
-      <dialog id="record-photo" data-label="record_view"><img src="./favicon.svg" alt=""><button data-icon="close" data-label="close"></button></dialog>
+      <dialog id="record-photo" data-label="record_view">
+        <button data-icon="close" data-label="close"></button>
+        <div class="photo-pair">
+          <figure><img id="saved-photo" alt=""><figcaption data-i18n="record_actual"></figcaption></figure>
+          <figure id="concept-photo" hidden><img data-alt="record_concept" alt=""><figcaption data-i18n="record_concept"></figcaption></figure>
+        </div>
+        <button id="compare-record" aria-controls="concept-photo" aria-expanded="false" data-i18n="record_compare"></button>
+      </dialog>
       <section class="section">
         <div class="container team-tail">
           <h2 data-i18n="why_title"></h2>

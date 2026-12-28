@@ -43,6 +43,13 @@ export function tinTexture() {
   const aging=c.createLinearGradient(0,0,0,896);
   for(const [u,tint] of [[0,'#241300b0'],[.046,'#17120530'],[.13,'#532e0b00'],[.89,'#38170000'],[1,'#38170080']])aging.addColorStop(u,tint);
   c.fillStyle=aging;c.fillRect(0,0,768,896);
+  // Small patches of oxidation collect under the folded rim and at the feet.
+  for(let i=0;i<180;i++){
+    const x=random()*768,y=random()>.45?random()**2*90:896-random()**2*56;
+    const wash=c.createRadialGradient(x,y,0,x,y,4+random()*36);
+    wash.addColorStop(0,'#51260933');wash.addColorStop(1,'#65301400');
+    c.fillStyle=wash;c.fillRect(x-40,y-40,80,80);
+  }
   const tex=new T.CanvasTexture(sheet);
   tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;
 }
@@ -201,7 +208,7 @@ export function roast(food){
     map.colorSpace=T.SRGBColorSpace;
     map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipMapLinearFilter;
     map.generateMipmaps=true;map.needsUpdate=true;
-    const material=new T.MeshStandardMaterial({map,roughness:.51,metalness:0,envMapIntensity:.33,color:0xd3b99e});
+    const material=new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.002,roughness:.39,metalness:0,envMapIntensity:.29,color:0xc7ab91});
     const mesh=new T.Mesh(geometry,material);
     mesh.position.y=3.701;mesh.scale.setScalar(.1);group.add(mesh);
   }

@@ -163,7 +163,8 @@ export class FilmScene {
       u.raySteps.value=quality.detail.raySteps;u.t.value=time;
       u.strength.value=fire*(.55+.48*air);
       u.height.value=fire*(shot.grill?1.18+.31*air:1.03+1.58*air);
-      m.fireLight.position.y=2.87;
+      m.updateVapour(shot.grill?'grill':'open',time,quality.detail.steam,fire);
+      m.fireLight.position.set(.12*sin(time*6.2),shot.grill?3.42:2.87,.08*sin(time*4.1));
       m.fireLight.intensity=fire*(.45+air)*(.85+.06*sin(time*10));
       this.heat.position.set(0,.7+front/10,.81);
       this.heat.intensity=.24*fire*(.75+air*.35);

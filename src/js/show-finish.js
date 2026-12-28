@@ -155,6 +155,9 @@ export class ShowFinish {
     mapPanel(c,pos,cover,480,480);
     c.fillStyle=stops(c.createLinearGradient(0,0,480,480),['#1b1e21','#686760','#323638','#656259']);
     c.fillRect(0,0,480,480);c.drawImage(this.grain,0,0,480,480);
+    c.fillStyle=stops(c.createRadialGradient(240,240,195,240,240,242),
+      ['#170d09c9','#4d2b1869','#42332c00']);
+    c.fillRect(0,0,480,480);
     const hot=fire*(.8+.12*sin(time*11)+.07*sin(time*19));
     c.fillStyle=stops(c.createRadialGradient(240,240,194,240,240,292),
       ['rgba(255,122,27,'+hot*.88+')','rgba(224,82,20,'+hot*.17+')','#210d0000']);

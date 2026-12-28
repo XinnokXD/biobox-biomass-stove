@@ -161,10 +161,45 @@ html:has(dialog[open]){overflow:hidden}
 [data-cooking=boil] .point-lid{left:81%;top:36%}
 [data-cooking=boil] .sparks{display:none}
 [data-cooking=grill] .sparks{opacity:.35}
+.hero:not([data-cooking=boil]) .scene{mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent)}
 .scene{transform-origin:72% 85%;transition:transform .65s cubic-bezier(.22,.72,.18,1)}
 [data-cooking=boil] .scene{transform:translate(-72%,max(0px,102px - 13.3%)) scale(.88)}
 [data-cooking=boil]::before{background-image:linear-gradient(#06110e22,#07110f77),url('/photos/boil.webp')}
-[data-cooking=boil] .scene{mask-image:linear-gradient(90deg,transparent,#000 8% 95%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
+/* The smaller kettle view pivots around the burner. Extend only the scenery
+   beyond the right wall. Never stretch the stove, support or touch targets. */
+[data-cooking=boil] .scene{
+  --right-space:31.82vw; /* (100% - 72%) / .88 */
+  --kettle-edge:max(14%,calc(var(--right-space) - 14% + 2px));
+  mask-image:none
+}
+@media(min-width:1890px){
+  [data-cooking=boil] .scene{--right-space:calc((50vw - 410px) / .88)}
+}
+@media(max-width:740px){
+  [data-cooking=boil] .scene{--right-space:58.83vw} /* 50% / .85 */
+}
+[data-cooking=boil] .landscape,[data-cooking=boil] .scene::after{
+  mask-image:linear-gradient(90deg,transparent,#000 8%),linear-gradient(transparent,#000 6% 92%,transparent);
+  mask-composite:intersect
+}
+[data-cooking=boil] .landscape{
+  mask-image:linear-gradient(90deg,transparent,#000 8% 98%,transparent),linear-gradient(transparent,#000 6% 92%,transparent)
+}
+[data-cooking=boil] .scene::after{width:calc(86% + var(--kettle-edge))}
+.accessory.boil::before{
+  content:"";position:absolute;left:86%;top:0;height:100%;width:var(--kettle-edge,14%);z-index:1;
+  background:url('/photos/boil.webp') right top / 714.286% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 7px),linear-gradient(transparent,#000 6% 92%,transparent);
+  mask-composite:intersect
+}
+/* On short, wide phones blend in the garden from the left of the same plate
+   instead of stretching the little house all the way across the screen. */
+@media(max-width:740px) and (min-aspect-ratio:7/10){
+  .accessory.boil::before{
+    left:86%;width:57%;background-position:left top;background-size:175.439% 100%;
+    mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 6% 92%,transparent)
+  }
+}
 .modes{
   pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   position:relative;isolation:isolate;align-self:center;width:min(100%,1020px);

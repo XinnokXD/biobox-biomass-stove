@@ -1,3 +1,4 @@
+import {grillMist,wispTexture} from './grill-food.js';
 import { RenderQuality } from './render-quality.js';
 import { CanvasView } from './canvas-view.js';
 import { translate } from './i18n.js';
@@ -132,13 +133,24 @@ function createHeatLidTexture() {
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
-  const rad = ctx.createRadialGradient(256, 256, 80, 256, 256, 320);
-  rad.addColorStop(0, '#1c1f24');
-  rad.addColorStop(0.55, '#343a42');
-  rad.addColorStop(0.85, '#58606a');
-  rad.addColorStop(1, '#3e444d');
-  ctx.fillStyle = rad;
-  ctx.fillRect(0, 0, 512, 512);
+  const rad=ctx.createRadialGradient(256,256,201,256,256,350);
+  for(const [stop,tone] of [[0,'#181516'],[.12,'#362c26'],[.27,'#484449'],[.49,'#606369'],[1,'#37383d']]){
+    rad.addColorStop(stop,tone);
+  }
+  ctx.fillStyle=rad;ctx.fillRect(0,0,512,512);
+  let seed=107;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  for(let i=0;i<9000;i++){
+    const x=rand()*512,y=rand()*512;
+    ctx.fillStyle=rand()<.6?'#180c0650':'#fff3d549';
+    ctx.fillRect(x,y,1+rand()**7*15,.4+rand()*1.4);
+  }
+  for(let i=0;i<120;i++){
+    const a=rand()*Math.PI*2;
+    ctx.beginPath();ctx.arc(256,256,211+rand()*27,a,a+rand()*.48);
+    ctx.strokeStyle=rand()<.8?'#140a053d':'#b69c8126';
+    ctx.lineWidth=rand()*3;ctx.stroke();
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -415,7 +427,7 @@ export class BiomassStoveViewer {
     });
 
     const lidMat = new THREE.MeshStandardMaterial({
-      map: lidTex,
+      map: lidTex, bumpMap: lidTex, bumpScale: .002,
       metalness: 0.84,
       roughness: 0.34,
     });
@@ -683,6 +695,12 @@ export class BiomassStoveViewer {
       bevelSize: 0.015,
       bevelSegments: 2,
     });
+    // ExtrudeGeometry defaults to object coordinates, clamping most of our
+    // lid to a single edge texel. Map the complete square before rotating.
+    const {position,uv}=lidGeo.attributes;
+    for(let i=0;i<position.count;i++){
+      uv.setXY(i,.5+position.getX(i)/(2*hw),.5+position.getY(i)/(2*hd));
+    }
     lidGeo.rotateX(Math.PI / 2);
 
     const lidPlate = new THREE.Mesh(lidGeo, lidMat);
@@ -801,9 +819,30 @@ export class BiomassStoveViewer {
     this.halo.position.y=3.56;this.halo.scale.set(3.7,3.4,1);
     this.halo.renderOrder=2;
     this.flameGroup.add(this.halo);
+    this.vapourMap=new THREE.CanvasTexture(wispTexture());
     this.steam=Array.from({length:12},()=>{
       const v=new THREE.Sprite(new THREE.SpriteMaterial({map:mist,color:0xf5fffb,transparent:true,opacity:0,depthWrite:false}));
       this.flameGroup.add(v);return v;
+    });
+  }
+
+  updateVapour(top,t,count,power=1) {
+    this.steam.forEach((v,i)=>{
+      v.visible=top!=='open'&&i<count&&power>0;
+      if(!v.visible)return;
+      v.material.map=top==='grill'?this.vapourMap:this.halo.material.map;
+      v.material.rotation=top==='grill' ? .17*Math.sin(t*2.5+i):0;
+      if(top==='grill'){
+        const w=grillMist(this.state.food,t,i,count);
+        v.position.set(w.x/10,3.7+w.y/10,w.z/10);
+        v.scale.set(w.size*.16,w.size*.24,1);
+        v.material.opacity=w.opacity*power;
+      }else{
+        const age=(t*.64+i/count)%1,size=.16+age*.47;
+        v.position.set(-1.61-.42*age+.13*age*Math.sin(3.2*t+5*age),4.93+age*.91,.06*age*Math.sin(i));
+        v.scale.set(size,size*1.21,1);
+        v.material.opacity=.075*Math.sin(age*Math.PI);
+      }
     });
   }
 
@@ -1159,14 +1198,7 @@ export class BiomassStoveViewer {
       uniforms.strength.value=turbo?1.05:.88;
       uniforms.t.value=t;
       this.halo.material.opacity=(.15+.024*Math.sin(10*t)+.016*Math.cos(16*t))*(turbo?1:.69);
-      this.steam.forEach((v,i)=>{
-        v.visible=this.state.top==='boil'&&i<this.quality.detail.steam;
-        if(!v.visible)return;
-        const age=(t*.64+i/this.quality.detail.steam)%1,size=.16+age*.47;
-        v.position.set(-1.61-.42*age+.13*age*Math.sin(3.2*t+5*age),4.93+age*.91,.06*age*Math.sin(i));
-        v.scale.set(size,size*1.21,1);
-        v.material.opacity=.075*Math.sin(age*Math.PI);
-      });
+      this.updateVapour(ex<.03?this.state.top:'open',t,this.quality.detail.steam);
       this.sparkGroup.visible=this.state.top==='open'&&this.state.mode!=='blueprint';
       this.flameGroup.visible=this.state.mode!=='blueprint';
       // Rising sparks
@@ -1190,7 +1222,7 @@ export class BiomassStoveViewer {
 
       const baseGlow = turbo ? 2.8 : 1.65;
       this.fireLight.intensity = baseGlow + Math.sin(t * 15) * 0.65 + Math.cos(t * 25) * 0.4;
-      this.fireLight.position.y = baseFireY + 0.15;
+      this.fireLight.position.set(.12*Math.sin(t*6.2),baseFireY+.15,.09*Math.cos(t*4.1));
     }
 
     // Air can reach the bed via the grate and lower side holes. Above the front the central
@@ -1258,6 +1290,7 @@ export class BiomassStoveViewer {
     }
     if (this.envTex) this.envTex.dispose();
     this.halo.material.map.dispose();this.halo.material.dispose();
+    this.vapourMap.dispose();
     for(const puff of this.steam)puff.material.dispose();
     this.column.material.uniforms.noiseField.value.dispose();
     this.column.material.dispose();this.column.geometry.dispose();

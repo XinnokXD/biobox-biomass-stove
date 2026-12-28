@@ -39,13 +39,27 @@ const node=(tag,text)=>{
   if(text!=null)el.textContent=text;
   return el;
 };
+const compare=$('compare-record'),concept=$('concept-photo'),saved=$('saved-photo');
+function toggleComparison(show){
+  if(show)concept.querySelector('img').src='./photos/biobox.webp';
+  concept.hidden=!show;
+  compare.setAttribute('aria-expanded',String(show));
+  compare.dataset.i18n=show?'record_only':'record_compare';
+  compare.textContent=t(compare.dataset.i18n);
+}
+compare.onclick=()=>toggleComparison(concept.hidden);
+zoom.onclose=()=>{saved.removeAttribute('src');toggleComparison(false)};
 function card(record){
   const article=node('article');
   if(record.photo){
     const thumb=node('button'),img=node('img');
     img.alt=record.note;img.loading='lazy';img.src=record.photo;
     thumb.append(img);thumb.setAttribute('aria-label',t('record_view'));
-    thumb.onclick=()=>{const large=zoom.querySelector('img');large.src=record.photo;large.alt=record.note;zoom.showModal()};
+    thumb.onclick=()=>{
+      saved.src=record.photo;saved.alt=record.note;
+      compare.hidden=record.kind==='build';
+      zoom.showModal();
+    };
     article.append(thumb);
   }
   const date=new Intl.DateTimeFormat(getLang()==='th'?'th-TH':'en-GB',{dateStyle:'medium'}).format(new Date(record.date+'T12:00'));

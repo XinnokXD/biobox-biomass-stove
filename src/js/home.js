@@ -76,7 +76,13 @@ function updateView() {
 
   document.querySelector('[data-key="exploded"]').href=studioUrl(active);
   document.querySelector('.present-btn').href='./exploded.html?present=1'+(active==='grill'?'&food='+dish:'');
-  hero.querySelector('.film-link').href='./inside.html'+(active==='grill'?'?food='+dish:'');
+  const detail=hero.querySelector('.film-link');
+  detail.href=active==='boil'?studioUrl(active):active==='grill'
+    ?'./inside.html?scene=5&top=grill&food='+dish:'./inside.html';
+  detail.querySelector('b').textContent=active==='boil'?'BIOBOX 3D':'Inside the Fire';
+  const label=detail.querySelector('span');
+  label.dataset.i18n=active==='open'?'film_link':'inspect_'+active;
+  label.textContent=translate(label.dataset.i18n);
   image.alt = translate(image.dataset.alt);
   if (currentPoint) showPoint(currentPoint);
 }

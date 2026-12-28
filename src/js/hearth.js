@@ -5,7 +5,7 @@ import { RenderQuality } from './render-quality.js';
 const views=[
   {mode:'open',selector:'.scene > .landscape:not(.accessory)',left:1080,top:67,width:252,height:316},
   {mode:'grill',selector:'.scene .grill',left:1104,top:339,width:198,height:46,
-    plume:{left:1092,top:66,width:236,height:184,source:106}},
+    plume:{left:1032,top:60,width:346,height:322}},
   {mode:'boil',selector:'.scene .boil img',left:1134,top:343,width:156,height:42,
     plume:{left:905,top:14,width:188,height:164,source:149}},
 ];
@@ -210,13 +210,68 @@ function placeCanvas(after,area,className,resolution=1){
   return canvas;
 }
 
-// Soft, rising wisps. The jet bends from the spout, while warm air over
-// the corn rises from a broader area. A half-resolution field diffuses gently.
-function makePlume(canvas,view){
+// Coordinates on the original plate, one cluster per piece of food.
+const glaze={
+  corn:[[1142,273],[1125,292],[1209,279],[1196,298],[1275,281],[1260,300]],
+  beef:[[1140,288],[1169,266],[1120,303],[1272,283],[1248,302],[1302,267]],
+  chicken:[[1123,286],[1143,267],[1213,284],[1227,265],[1291,282],[1306,270]]
+};
+
+function grillPlume(ctx,area,hero){
+  const {width:w,height:h}=ctx.canvas,frame=ctx.createImageData(w,h),noise=makeNoise();
+  const pixels=frame.data;
+  for(let i=0;i<pixels.length;i+=4){
+    pixels[i]=255;pixels[i+1]=238;pixels[i+2]=214;
+  }
+  function sheen(x,y,rx,ry,color,amount){
+    ctx.save();ctx.translate((x-area.left)/2,(y-area.top)/2);
+    ctx.rotate(-.35);ctx.scale(rx/2,ry/2);
+    const light=ctx.createRadialGradient(0,0,0,0,0,1);
+    light.addColorStop(0,color);light.addColorStop(1,'transparent');
+    ctx.fillStyle=light;ctx.globalAlpha=amount;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  return (time,level)=>{
+    const dish=hero.dataset.dish,meat=dish!=='corn';
+    const sources=dish==='beef'?[1140,1270]:[1136,1211,1283];
+    // Advect a narrow, uneven stream from each hot spot. Visit only the
+    // portion of a scanline inside that stream, even on high-DPI screens.
+    for(let k=3;k<pixels.length;k+=4)pixels[k]=0;
+    for(let j=0;j<sources.length;j++){
+      const phase=7*j+time,rate=66+j*8;
+      const foot=282-area.top-7*(j%2);
+      for(let y=0;y<foot/2;y++){
+        const rise=foot-y*2,u=rise/foot,flow=rise-time*rate;
+        const width=12+u*25;
+        const axis=sources[j]-area.left+u*22+width*1.26*noise(phase*.68,flow/54)
+          +9*sin(flow/26+j*3+time)*fade(u*5);
+        const opacity=(meat?91:65)*fade(rise/23)*(1-fade(u))*(.73+.27*sin(phase*2.8-u*8));
+        const end=min(w,Math.ceil((axis+width*1.6)/2));
+        for(let x=max(0,Math.floor((axis-width*1.6)/2));x<end;x++){
+          const eddy=noise(x/11+j,flow/23)+.46*noise(x/5+time*.57,flow/11);
+          const d=abs((2*x-axis)/width+eddy*.58);
+          const density=fade(1-d)*fade(.64+eddy*.36+noise(x/15,flow/36)*.54);
+          pixels[(y*w+x)*4+3]+=opacity*density*fade((w-x)/10);
+        }
+      }
+    }
+    ctx.putImageData(frame,0,0);
+    const flicker=.5+.27*sin(9*time)+.23*sin(16.3*time);
+    sheen(1202+12*sin(4*time),334,112,34,'#ff8426',.10+.17*flicker);
+    const points=glaze[dish]||glaze.corn;
+    for(let i=0;i<points.length;i++){
+      const [x,y]=points[i],pulse=(.5+.5*sin(time*(3.1+i*.21)+i*2.4))**4;
+      sheen(x,y,12,5,'#ffba60',.06+.21*pulse);
+      if(level>0)sheen(x+1.6*pulse,y,5,2.8,'#fff4d2',.09+.71*pulse);
+    }
+  };
+}
+
+function makePlume(canvas,view,hero){
   const ctx=canvas.getContext('2d');
   if(!ctx)return;
+  if(view.mode==='grill')return grillPlume(ctx,view.plume,hero);
   const {width,height}=canvas,frame=ctx.createImageData(width,height);
-  const noise=makeNoise(),steam=view.mode==='boil';
+  const noise=makeNoise();
   const source=view.plume.source;
   for(let k=0;k<frame.data.length;k+=4){
     frame.data[k]=238;frame.data[k+1]=240;frame.data[k+2]=236;
@@ -224,11 +279,11 @@ function makePlume(canvas,view){
   return time=>{
     for(let y=0;y<height;y++){
       const rise=(height-y)*2-1,t=rise/(height*2);
-      const flow=rise-time*(steam?61:37);
-      const spread=steam?7+rise*.25:40+rise*.16;
-      const drift=steam?-rise*.42:rise*.14;
+      const flow=rise-time*61;
+      const spread=7+rise*.25;
+      const drift=-rise*.42;
       const center=source+drift+noise(time*.63,flow/49)*spread*.78;
-      const strength=(steam?62:28)*fade(rise/12)*(1-fade(t));
+      const strength=62*fade(rise/12)*(1-fade(t));
       for(let x=0;x<width;x++){
         const k=(y*width+x)*4+3,d=(2*x-center)/spread;
         if(abs(d)>1.6){frame.data[k]=0;continue}
@@ -284,7 +339,7 @@ function createLayer(hero,view){
   const image=hero.querySelector(selector);
   const canvas=placeCanvas(image,view,'live-flame');
   canvas.dataset.fire=mode;
-  const plume=view.plume&&placeCanvas(image.closest('.accessory'),view.plume,'live-plume',.5);
+  const plume=view.plume&&placeCanvas(mode==='grill'?hero.querySelector('.rack-chicken'):image.closest('.accessory'),view.plume,'live-plume',.5);
   let draw,drawPlume,ctx,elapsed=0;
   return {
     mode,image,canvas,plume,visible:false,quality:new RenderQuality(canvas),
@@ -296,14 +351,14 @@ function createLayer(hero,view){
         ctx=canvas.getContext('2d');
         ctx.drawImage(image,left,top,width,height,0,0,width,height);
         draw=makeVolume(ctx.getImageData(0,0,width,height),view);
-        if(plume)drawPlume=makePlume(plume,view);
+        if(plume)drawPlume=makePlume(plume,view,hero);
         return true;
       }catch{canvas.remove();return false}
     },
     paint(dt){
       elapsed+=dt;
       ctx.putImageData(draw(elapsed,dt,this.quality.level),0,0);
-      drawPlume?.(elapsed);
+      drawPlume?.(elapsed,this.quality.level);
       if(!canvas.classList.contains('lit')){
         canvas.classList.add('lit');
         plume?.classList.add('lit');

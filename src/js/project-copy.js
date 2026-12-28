@@ -66,5 +66,8 @@ export const projectCopy={
   remove_record:['ลบบันทึก','Delete entry'],confirm_record:['ลบบันทึกนี้ออกจากเครื่องหรือไม่','Delete this entry from this device?'],
   no_record:['ยังไม่มีรูปต้นแบบหรือผลวัดที่กลุ่มเผยแพร่ ภาพเตาที่ใช้ในเว็บเป็นภาพจำลอง','The team has not published prototype photos or measurements yet. The stove visuals on the site are illustrations.'],
   record_error:['โหลดบันทึกที่เผยแพร่ไม่สำเร็จ ลองเปิดหน้านี้อีกครั้ง','Unable to load published entries. Try reopening the page.'],
+  record_compare:['เทียบกับภาพจำลอง','Compare with concept'],
+  record_only:['ดูเฉพาะรูปที่บันทึก','Show recorded photo only'],
+  record_actual:['รูปที่บันทึก','Recorded photo'],record_concept:['ภาพจำลองเตา','Stove concept'],
   record_view:['ดูภาพเต็ม','View photo'],record_optional:['ผลวัดที่มี เว้นว่างได้','Measurements, if available'],
 };

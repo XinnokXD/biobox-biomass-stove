@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {portions,rackMesh,crust} from '../src/js/grill-food.js';
+import {portions,rackMesh,crust,grillMist} from '../src/js/grill-food.js';
 import {shotAt} from '../src/js/inside-timeline.js';
 
 for(const [dish,count] of [['beef',2],['chicken',3]]){
@@ -41,5 +41,21 @@ test('the film shows the rack only for the grill selection',()=>{
     assert.equal(shot.open+shot.lift+shot.split,0);
     assert.equal(shotAt(28,lab).grill,undefined);
     assert.equal(shotAt(44,{...lab,part:0}).grill,undefined);
+  }
+});
+
+test('grill mist rises above each dish, including at low detail',()=>{
+  for(const dish of ['beef','chicken','corn']){
+    for(const count of [4,8,12]){
+      const start=grillMist(dish,0,0,count);
+      assert.equal(start.opacity,0);
+      assert.ok(grillMist(dish,.5,0,count).y>start.y);
+      for(let i=0;i<count;i++){
+        const w=grillMist(dish,2.45,i,count);
+        assert.ok(w.y>=start.y&&w.y<=start.y+9.2);
+        assert.ok(Math.hypot(w.x,w.z)<12.2);
+        assert.ok(w.opacity>=0&&w.opacity<=.17);
+      }
+    }
   }
 });

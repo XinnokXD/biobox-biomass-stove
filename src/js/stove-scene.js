@@ -1,4 +1,4 @@
-import {drawRoast} from './grill-food.js';
+import {drawRoast,grillMist,wispTexture} from './grill-food.js';
 import { RenderQuality } from './render-quality.js';
 import { createFireColumn } from './fire-column.js';
 
@@ -402,11 +402,24 @@ export class StoveScene {
       line(bar,'#2a211c',max(1,s*.28));line(bar,'#dbceba',max(.72,s*.13));
     }
     ring(top+.2,12.25,'#eadfcd',max(.9,s*.16));
+    const mist=()=>{
+      if(view.fire<=0 || set<.9)return;
+      const count=view.quality.detail.steam;
+      c.save();
+      for(let i=0;i<count;i++){
+        const w=grillMist(this.food,view.time,i,count);
+        const [x,y]=pos([w.x,top+w.y,w.z]),r=w.size*s;
+        c.save();c.translate(x,y);c.scale(i%2?-1:1,1);
+        c.globalAlpha*=w.opacity*view.fire;
+        c.drawImage(wispTexture(),-r*.69,-r,r*1.38,r*2);c.restore();
+      }
+      c.restore();
+    };
     const set=at(progress,.31,1);
     alpha(set,()=>{
       if(this.food==='beef'||this.food==='chicken'){
         drawRoast(view,this.food,top+.18,set);
-        if(finish)finish.steam(view,[0,top+4.5,0],false);
+        mist();
         return;
       }
       const rand=random(29);
@@ -440,7 +453,7 @@ export class StoveScene {
           }
         }
       }
-      if(finish)finish.steam(view,[0,top+4.5,0],false);
+      mist();
     });
   }
 

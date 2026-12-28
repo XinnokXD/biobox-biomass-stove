@@ -38,8 +38,8 @@
 .record-privacy{font-size:.92rem;margin-top:8px}
 body:has(#record-editor[open],#record-photo[open]){overflow:hidden}
 #record-editor,#record-photo{width:min(92vw,550px);max-height:90dvh;border-radius:26px;background:#10221f;color:white;margin:auto;border:1px solid #d3f2ec8c;box-shadow:inset 0 1px 8px #ffffff28,0 28px 90px #000a;overscroll-behavior:contain}
-#record-photo{width:max-content;max-width:94vw;overflow:hidden;background:#071815}
-#record-photo img{display:block;max-width:93vw;max-height:88dvh;object-fit:contain}
+#record-photo{width:max-content;max-width:94vw;overflow:auto;background:#071815}
+#record-photo img{display:block;max-width:93vw;max-height:calc(88dvh - 66px);object-fit:contain}
 #record-editor::backdrop,#record-photo::backdrop{background:#010d0bc9;backdrop-filter:blur(12px)}
 #entry-form{padding:clamp(18px,5.5vw,34px)}
 #entry-form .record-head{margin:0 0 8px}
@@ -49,8 +49,8 @@ body:has(#record-editor[open],#record-photo[open]){overflow:hidden}
 #entry-form input[type=file]{padding:10px 8px}
 #entry-form input::file-selector-button{color:#ffcd97;background:#253e34;border:none;border-radius:7px;padding:7px 10px}
 #entry-form small{color:#b8cec6;display:block}
-#entry-form button[data-label],#record-photo button{width:42px;height:42px;border-radius:50%;background:#1a302ee0;border:1px solid #f1fffa4d}
-#record-photo button{position:absolute;right:14px;top:14px}
+#entry-form button[data-label],#record-photo button[data-label]{width:42px;height:42px;border-radius:50%;background:#1a302ee0;border:1px solid #f1fffa4d}
+#record-photo button[data-label]{position:absolute;right:14px;top:14px}
 #entry-save{margin-top:16px}
 #entry-error{color:#ffa780}
 .entry-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -58,3 +58,13 @@ body:has(#record-editor[open],#record-photo[open]){overflow:hidden}
 #measurements label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #measurements input{width:39%}
 @media(max-width:470px){.entry-pair{grid-template-columns:100%;gap:0}.entry-pair label{margin-block:4px}#record-new{min-height:42px}}
+
+#record-photo .photo-pair{display:flex;align-items:center;justify-content:center}
+.photo-pair figure{margin:0;min-width:0;position:relative}
+#record-photo:has(#concept-photo:not([hidden])) figure{width:min(46vw,470px)}
+#record-photo:has(#concept-photo:not([hidden])) img{width:100%;height:min(60vw,calc(88dvh - 92px),570px)}
+#record-photo #concept-photo img{object-fit:cover;object-position:84% center}
+.photo-pair figcaption{text-align:center;font-size:.85rem;color:white;background:#071713;padding:6px 4px}
+.photo-pair:has(#concept-photo[hidden]) figcaption{display:none}
+#record-photo button[data-label]{z-index:1}
+#compare-record{width:100%;min-height:54px;padding:10px;color:#ffbc79;background:#162d28;border-top:1px solid #ffffff30}
