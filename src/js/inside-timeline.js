@@ -20,6 +20,11 @@ export function shotAt(t,lab) {
   const push=at(34,37.4);
   const burn=mix(0,.28,at(17,33))+.55*at(37.2,43.8);
   if(t>=44){
+    if(lab.part===4)return {
+      angle:.42,elevation:.46,grill:lab.food,split:0,lift:0,open:0,section:0,
+      flow:0,fuel:1,fire:1,frame:53,center:21,air:lab.air,burn:lab.burn,
+      marks:0,port:0,push:0,focus:lab.part
+    };
     const exploded=lab.part===3;
     const inside=lab.part===0||lab.part===2;
     return {angle:exploded?.41:.16,elevation:exploded?.22:.18,drumOnly:lab.part===2,split:+exploded,lift:+exploded,open:+inside,

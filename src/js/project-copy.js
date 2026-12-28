@@ -1,5 +1,13 @@
 // Text shared by the studio, the presenter, and the project pages.
 export const projectCopy={
+  grill_food:['เลือกอาหารบนตะแกรง','Choose food for the grill'],
+  food_corn:['ข้าวโพด','Corn'],food_beef:['เนื้อย่าง','Beef'],food_chicken:['ไก่ย่าง','Chicken'],
+  beef_lead:['เนื้อย่างสองชิ้นบนตะแกรงยกขา','Two steaks on the raised grill.'],
+  chicken_lead:['น่องไก่สามชิ้นบนตะแกรงยกขา','Three drumsticks on the raised grill.'],
+  beef_alt:['ภาพจำลองเนื้อย่างสองชิ้นบนตะแกรงเหนือเตาปี๊บ','Concept of two grilled steaks on the raised rack above the tin stove'],
+  chicken_alt:['ภาพจำลองน่องไก่ย่างสามชิ้นบนตะแกรงเหนือเตาปี๊บ','Concept of three chicken drumsticks on the raised rack above the tin stove'],
+  j_beef:['ตะแกรงรองเนื้อสองชิ้นเหนือปากเตา ขาตั้งเว้นทางให้แก๊สร้อนออกด้านข้าง','The grate holds two steaks over the opening. The feet leave room for hot gases to exit at the sides.'],
+  j_chicken:['วางน่องไก่บนตะแกรงเดียวกัน ขาตั้งยกซี่ตะแกรงให้พ้นขอบเตาและเว้นทางระบายแก๊สร้อน','Three drumsticks fit on the same rack. Its feet leave a gap for hot gases to escape.'],
   explore:['สำรวจเตา','Explore'],
   lab:['ทดลองเชื้อเพลิง','Fuel lab'],
   lab_sub:['เปลี่ยนชนิดเชื้อเพลิง ระดับกอง และช่องลม แล้วดูภาพตัดขวาง','Change the fuel, fill depth and inlet to explore the cutaway.'],

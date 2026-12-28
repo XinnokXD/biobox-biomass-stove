@@ -128,3 +128,9 @@ input[type=range]::-moz-range-thumb{border:0;border-radius:50%;background:var(--
 .simulation{letter-spacing:0;font-size:.85em;color:#aac5bb;font-weight:500;text-transform:none}
 .simulation::before{content:"·";padding-right:.8em}
 @media(max-width:369px){.chapter{letter-spacing:.08em;gap:6px}.chapter i{width:22px}}
+#parts button{min-width:0}
+#film-food{margin-top:6px}
+@media(max-width:380px),(max-width:850px) and (orientation:landscape){
+  #parts button{font-size:clamp(.71rem,3.38vw,.81rem)}
+  #parts{gap:1px}
+}

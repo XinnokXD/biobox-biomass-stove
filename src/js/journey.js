@@ -1,3 +1,4 @@
+import {grillMenu,currentDish,studioUrl} from './grill-menu.js';
 import { icon } from './icons.js';
 import { translate as t } from './i18n.js';
 import { StoveScene } from './stove-scene.js';
@@ -17,6 +18,7 @@ export function initJourney(){
   const inlet=root.querySelector('#inlet');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const studio=root.querySelector('#open-studio');
+  const menu=grillMenu('#tour-food');
   const script=root.querySelector('.journey-script');
   const top=()=>root.getBoundingClientRect().top+scrollY;
   const span=()=>root.offsetHeight-pin.offsetHeight;
@@ -59,7 +61,10 @@ export function initJourney(){
     root.dataset.chapter=chapter;
     root.querySelector('#chapter-number').textContent='0'+(chapter+1);
     root.querySelector('#journey-title').textContent=t('j_h'+chapter);
-    root.querySelector('#journey-text').textContent=t(chapter===5?'j_'+(selected==='open'?'fire':selected):'j_d'+chapter);
+    const type=selected==='grill'&&currentDish()!=='corn'?currentDish():selected;
+    root.querySelector('#journey-text').textContent=t(chapter===5?'j_'+(type==='open'?'fire':type):'j_d'+chapter);
+    menu(selected==='grill');
+    scene.food=currentDish();
     root.querySelector('#air-control').hidden=chapter!==4;
     root.querySelector('.stream-key').hidden=chapter!==4;
     root.querySelector('#tools-control').hidden=chapter!==5;
@@ -68,7 +73,7 @@ export function initJourney(){
     for(const btn of tools)btn.setAttribute('aria-pressed',selected===btn.dataset.tool);
     root.style.setProperty('--chapter',chapter);
     root.style.setProperty('--tool',tools.findIndex(btn=>btn.dataset.tool===selected));
-    studio.href='./exploded.html?top='+selected;
+    studio.href=studioUrl(selected);
     inletText();
     labelPlay();
   }
@@ -229,6 +234,7 @@ export function initJourney(){
   });
   motion.addEventListener('change',()=>{pause();turn=velocity=0;wake()});
   window.addEventListener('biobox:langchange',refresh);
+  window.addEventListener('biobox:food',()=>{refresh();wake()});
   chapter=0;refresh();
   return {select};
 }

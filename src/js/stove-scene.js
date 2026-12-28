@@ -1,3 +1,4 @@
+import {drawRoast} from './grill-food.js';
 import { RenderQuality } from './render-quality.js';
 import { createFireColumn } from './fire-column.js';
 
@@ -403,6 +404,11 @@ export class StoveScene {
     ring(top+.2,12.25,'#eadfcd',max(.9,s*.16));
     const set=at(progress,.31,1);
     alpha(set,()=>{
+      if(this.food==='beef'||this.food==='chicken'){
+        drawRoast(view,this.food,top+.18,set);
+        if(finish)finish.steam(view,[0,top+4.5,0],false);
+        return;
+      }
       const rand=random(29);
       const ears=[-1,0,1].sort((a,b)=>sin(angle)*(a-b));
       for(const j of ears){

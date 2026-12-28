@@ -1,3 +1,4 @@
+import {grillMenu,currentDish} from './grill-menu.js';
 import {getLang,setLang} from './i18n.js';
 import {icon,renderIcons} from './icons.js';
 import {copy} from './inside-copy.js';
@@ -9,6 +10,8 @@ const $=q=>document.querySelector(q);
 const seek=$('#seek'),play=$('#play'),notes=$('#notes'),air=$('#air'),burn=$('#burn');
 const motion=matchMedia('(prefers-reduced-motion:reduce)');
 const end=cuts.at(-1),lab={air:.75,burn:.45,part:0};
+const menu=grillMenu('#film-food');
+if(new URLSearchParams(location.search).get('top')==='grill')lab.part=4;
 const stills=[7.8,18.6,27,39.8,44];
 const titles=['Anatomy','Ignition','Invisible Flow','Inside the Fire','Experiment'];
 const requested=Number(new URLSearchParams(location.search).get('scene'))-1;
@@ -20,7 +23,7 @@ const buttons=(target,n,fn)=>Array.from({length:n},(_,i)=>{
   const b=document.createElement('button');b.onclick=()=>fn(i);$(target).append(b);return b;
 });
 const tabs=buttons('#chapters',5,i=>go(i));
-const parts=buttons('#parts',4,i=>{lab.part=i;refresh()});
+const parts=buttons('#parts',5,i=>{lab.part=i;refresh()});
 const name=(el,text)=>{el.title=text;el.setAttribute('aria-label',text)};
 const percent=el=>el.style.setProperty('--pct',(el.value-el.min)/(el.max-el.min)*100+'%');
 function controls(){
@@ -44,7 +47,9 @@ function refresh(){
   $('#detail').textContent=active===4?labels.descriptions[lab.part]:labels.captions[active];
   $('#key').hidden=active!==2;$('#lab').hidden=$('#motion-hint').hidden=active!==4;
   $('#reset-camera').hidden=active!==4;
-  $('#lab').querySelectorAll('label').forEach(el=>el.hidden=lab.part===3||(lab.part===1&&el.htmlFor==='burn'));
+  lab.food=currentDish();
+  menu(active===4&&lab.part===4);
+  $('#lab').querySelectorAll('label').forEach(el=>el.hidden=lab.part===3||([1,4].includes(lab.part)&&el.htmlFor==='burn'));
   tabs.forEach((b,i)=>i===active?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   parts.forEach((b,i)=>b.setAttribute('aria-pressed',i===lab.part));
   $('#model').setAttribute('aria-label',labels.titles[active]+' — '+$('#detail').textContent);
@@ -140,3 +145,4 @@ language();
 scene=new FilmScene($('#model'),$('#overlay'),repaint);
 document.fonts.ready.then(repaint);
 window.addEventListener('pageshow',repaint);
+window.addEventListener('biobox:food',refresh);

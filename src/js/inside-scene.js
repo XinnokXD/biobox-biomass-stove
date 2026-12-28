@@ -147,6 +147,8 @@ export class FilmScene {
     const portRadius=h*.078/(zoom*2*Math.tan(camera.fov*PI/360));
     const behind=macro&&portRadius>=Math.hypot(w,h)*.51;
     if(!behind&&gl){
+      m.grill.visible=!!shot.grill;
+      if(shot.grill)m.setFood(shot.grill);
       m.outerGroup.visible=m.lidGroup.visible=!shot.drumOnly;
       m.shadow.position.y=shot.drumOnly?.64:-.015;
       m.innerGroup.position.y=3.15*split;m.lidGroup.position.y=4.1*lift;
@@ -160,7 +162,7 @@ export class FilmScene {
       const u=m.column.material.uniforms;
       u.raySteps.value=quality.detail.raySteps;u.t.value=time;
       u.strength.value=fire*(.55+.48*air);
-      u.height.value=fire*(1.03+1.58*air);
+      u.height.value=fire*(shot.grill?1.18+.31*air:1.03+1.58*air);
       m.fireLight.position.y=2.87;
       m.fireLight.intensity=fire*(.45+air)*(.85+.06*sin(time*10));
       this.heat.position.set(0,.7+front/10,.81);
@@ -169,9 +171,11 @@ export class FilmScene {
     }else if(!behind){
       const stage=renderer.stage;
       const s=min(shotScale,max(w,h)*.6);
-      const frame={...shot,angle,elevation,front,installed:0,open:open*visible,section:section*visible,
+      const frame={...shot,angle,elevation,front,installed:shot.grill?1:0,open:open*visible,section:section*visible,
         flow:0,scale:s,origin:h/2+s*target.y*10*cos(elevation),finish:renderer.finish};
-      stage.draw(4,time,air,'open','open',1,0,frame);
+      const top=shot.grill?'grill':'open';
+      stage.food=shot.grill;
+      stage.draw(4,time,air,top,top,1,0,frame);
       pos=stage.ctx3.pos;
     }
     this.art.draw({shot,time,pos,w,h,front,visible,labels,quality,portRadius,macro,behind});

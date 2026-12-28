@@ -385,3 +385,20 @@ html.lighting:not(:has(#kindle[open])) body.home{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#replay-opening{display:none}}
 @keyframes arrive-after-flame{0%,74%{opacity:0}96%,100%{opacity:1}}
 body:has(#kindle[open]) :is(.site-header,.hero .point,.hero-inner){animation:arrive-after-flame 2.5s both}
+
+/* Food-only crops share the coordinates of the 1672 × 941 grill photograph.
+   Keep the original light, animated fire and every edge of the tin in place. */
+.rack-food{
+  position:absolute;pointer-events:none;left:60.2871%;top:19.9787%;width:23.9234%;height:16.7906%;opacity:0;
+  mask-image:linear-gradient(transparent,#000 22% 95%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);
+  mask-composite:intersect;transition:opacity .32s
+}
+[data-cooking=grill][data-dish=beef] .rack-beef,
+[data-cooking=grill][data-dish=chicken] .rack-chicken{opacity:1}
+#hero-food{align-self:center;width:min(100%,455px);margin-top:12px}
+#hero-food button{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(max-width:740px){
+  .hero[data-cooking=grill] .modes{margin-bottom:0}
+  #hero-food{order:-1;margin:9px auto 22px}
+}
+@media(prefers-reduced-motion:reduce){.rack-food{transition:none}}

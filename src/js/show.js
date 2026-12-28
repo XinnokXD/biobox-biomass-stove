@@ -1,3 +1,4 @@
+import {grillMenu,currentDish,dishes,chooseDish} from './grill-menu.js';
 import { readEstimate, budget, money } from './budget.js';
 import { initNavigation, getLang, setLang, translate as t } from './i18n.js';
 import { icon } from './icons.js';
@@ -33,6 +34,10 @@ let scene,finish,studio,raf=0,origin,pose,previous,slide=0,studioScroll=0;
 let elapsed=0,shotTime=0,clock=0,last=0,playing=false,ended=false;
 let tool='grill',oldTool='grill',swap=1,air=.75,drag=null,turn=0,tilt=0;
 let wipeTouched=false,manualTool=false,transitionTime=0,initial=true;
+let food=currentDish();
+const menu=grillMenu('#show-food',next=>{
+  food=next;chooseDish(food);accessory('grill');
+});
 const label=(el,key)=>{el.title=t(key);el.setAttribute('aria-label',t(key))};
 function playback(){
   label(play,playing?'ps_pause':ended?'ps_again':'ps_play');
@@ -50,6 +55,7 @@ function accessory(next,manual=true){
     tool=next;
     swap=motion.matches||oldTool===tool?1:0;
   }
+  menu(slide===4&&tool==='grill'&&!question,food);
   for(const p of picks)p.setAttribute('aria-pressed',p.dataset.accessory===tool);
   wake();
 }
@@ -72,13 +78,13 @@ function resume(){
   if(!back)return;
   question=null;bookmark=null;
   jump(back.slide);
-  ({elapsed,playing,ended,turn,tilt,air,tool,oldTool,swap,manualTool,wipeTouched,shotTime,previous,transitionTime,initial}=back);
+  ({elapsed,playing,ended,turn,tilt,air,tool,oldTool,food,swap,manualTool,wipeTouched,shotTime,previous,transitionTime,initial}=back);
   inlet.value=back.inlet;reveal.value=back.reveal;
   last=0;refresh();render();wake();
   $('#ask').focus({preventScroll:true});
 }
 function answer(key){
-  bookmark??={slide,elapsed,playing:continueOnClose,ended,turn,tilt,air,tool,oldTool,swap,manualTool,
+  bookmark??={slide,elapsed,playing:continueOnClose,ended,turn,tilt,air,tool,oldTool,food,swap,manualTool,
     wipeTouched,shotTime,previous,transitionTime,initial,inlet:inlet.value,reveal:reveal.value};
   continueOnClose=false;
   questions.close();
@@ -139,7 +145,7 @@ function jump(next,auto=false){
   ended=false;elapsed=shotTime=0;initial=false;wipeTouched=false;
   transitionTime=motion.matches?0:1.42;
   if(slide===0)resetAir();
-  if(slide===4){tool=oldTool='grill';manualTool=false;swap=1}
+  if(slide===4){tool=oldTool='grill';food=currentDish();manualTool=false;swap=1}
   if(slide===2)reveal.value='84';
   refresh();
   if(!motion.matches){
@@ -187,6 +193,7 @@ function render(){
   const settle=motion.matches?1:ease((shotTime-transitionTime*.64)/.66);
   const burn=slide===3?(motion.matches?1:ease((shotTime-.7)/5)):.12;
   const shot={...pose,scale,angle,elevation,origin,finish,burn,notes:slide===1,noteAlpha:settle};
+  scene.food=food;
   const draw=frame=>scene.draw(4,clock,air,tool,oldTool,swap,0,frame);
   draw(shot);
   if(slide===1)measures.style.opacity=settle;
@@ -219,7 +226,12 @@ function frame(now){
   const delta=last?Math.min(now-last,110):0;last=now;
   if(playing){
     elapsed+=delta;
-    if(slide===4&&elapsed>durations[4]*.49&&!manualTool&&tool==='grill')accessory('boil',false);
+    if(slide===4&&!manualTool&&tool==='grill'){
+      const step=elapsed<3100?0:elapsed<5800?1:2;
+      const next=dishes[(dishes.indexOf(currentDish())+step)%dishes.length];
+      if(elapsed>8600)accessory('boil',false);
+      else if(next!==food){food=next;menu(true,food)}
+    }
     if(elapsed>=durations[slide]){
       if(slide===4){ended=true;pause()}
       else jump(slide+1,true);

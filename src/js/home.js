@@ -1,3 +1,4 @@
+import {grillMenu,currentDish,studioUrl} from './grill-menu.js';
 import {initOpening} from './opening.js';
 import { initHearth } from './hearth.js';
 import { initNavigation, translate } from './i18n.js';
@@ -14,7 +15,10 @@ initHearth(hero);
 initOpening();
 const pointCard = document.getElementById('spot-card');
 let currentPoint = null;
-let cooking = 'open';
+const heroFood=grillMenu('#hero-food');
+const initialTop=new URLSearchParams(location.search).get('top');
+let cooking=['grill','boil'].includes(initialTop)?initialTop:'open';
+if(cooking!=='open')journey.select(cooking);
 const lid = hero.querySelector('.point-lid');
 const modes = hero.querySelectorAll('[data-top]');
 const dock=hero.querySelector('.modes');
@@ -57,16 +61,22 @@ function updateView() {
   const image = hero.querySelector('.landscape');
   const active = cooking;
   hero.dataset.cooking = active;
-  image.dataset.alt = active === 'open' ? 'forest_alt' : active + '_alt';
+  const dish=currentDish();
+  hero.dataset.dish=dish;
+  heroFood(active==='grill');
+  const subject=active==='grill'&&dish!=='corn'?dish:active;
+  image.dataset.alt = active === 'open' ? 'forest_alt' : subject + '_alt';
   modes.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.top === active));
   placeLens();
   lid.dataset.spot = active === 'open' ? 'lid' : active;
   lid.dataset.label = 'part_' + lid.dataset.spot + '_name';
   lid.setAttribute('aria-label', translate(lid.dataset.label));
-  firstLine.textContent = translate(active === 'open' ? 'home_lead' : active + '_lead');
+  firstLine.textContent = translate(active === 'open' ? 'home_lead' : subject + '_lead');
   secondLine.textContent = translate(active === 'open' ? 'home_lead_end' : active + '_end');
 
-  document.querySelector('[data-key="exploded"]').href='./exploded.html?top='+active;
+  document.querySelector('[data-key="exploded"]').href=studioUrl(active);
+  document.querySelector('.present-btn').href='./exploded.html?present=1'+(active==='grill'?'&food='+dish:'');
+  hero.querySelector('.film-link').href='./inside.html'+(active==='grill'?'?food='+dish:'');
   image.alt = translate(image.dataset.alt);
   if (currentPoint) showPoint(currentPoint);
 }
@@ -76,6 +86,11 @@ document.getElementById('journey').addEventListener('biobox:tool',event=>{
   updateView();
 });
 window.addEventListener('biobox:langchange', updateView);
+window.addEventListener('biobox:food',()=>{
+  cooking='grill';
+  showPoint(null);
+  updateView();
+});
 updateView();
 document.addEventListener('click', e => {
   const point = e.target.closest('.point');

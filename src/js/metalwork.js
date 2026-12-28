@@ -1,3 +1,4 @@
+import {portions,rackMesh,crust} from './grill-food.js';
 import * as T from 'three';
 
 // Randomness is seeded so the same sheet of tin survives navigation and reloads.
@@ -162,12 +163,15 @@ export function cookware(viewer,add,steel,dark) {
     add(kettle,new T.CylinderGeometry(.075,.075,.04,16),[x,4.55,.23],[Math.PI/2,0,0],dark);
   }
   add(kettle,new T.CircleGeometry(.108,20),[-1.615,4.93,0],[0,-1.57,.1],dark);
+  viewer.meals={corn:new T.Group()};
+  viewer.grill.add(viewer.meals.corn);
+  viewer.state.food='corn';
   const random=randomSource(450);
   const kernel=new T.SphereGeometry(1,7,5);
   const colors=['#fbd36e','#f4aa35','#dc8928','#ffc65a','#993e13'].map(v=>new T.Color(v));
   for(let i=-1;i<=1;i++){
     const cob=new T.Group();cob.position.set(i*.53,3.925,0);cob.rotation.y=.14;
-    viewer.grill.add(cob);
+    viewer.meals.corn.add(cob);
     add(cob,new T.CylinderGeometry(.179,.173,1.61,20),[0,0,0],[Math.PI/2,0,0],new T.MeshStandardMaterial({color:0xab641d}));
     const seeds=new T.InstancedMesh(kernel,new T.MeshStandardMaterial({roughness:.65,envMapIntensity:.32,color:0xb69677}),16*17);
     const point=new T.Object3D();
@@ -180,4 +184,26 @@ export function cookware(viewer,add,steel,dark) {
     }
     cob.add(seeds);
   }
+}
+
+// Build a menu item only when selected. Its local frame moves with the rack.
+export function roast(food){
+  const group=new T.Group();
+  for(const portion of portions(food)){
+    const {xyz,uv,triangles}=rackMesh(portion,68,40);
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    geometry.setIndex(triangles);
+    geometry.computeVertexNormals();
+    const {pixels,width,height}=crust(portion);
+    const map=new T.DataTexture(pixels,width,height);
+    map.colorSpace=T.SRGBColorSpace;
+    map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipMapLinearFilter;
+    map.generateMipmaps=true;map.needsUpdate=true;
+    const material=new T.MeshStandardMaterial({map,roughness:.51,metalness:0,envMapIntensity:.33,color:0xd3b99e});
+    const mesh=new T.Mesh(geometry,material);
+    mesh.position.y=3.701;mesh.scale.setScalar(.1);group.add(mesh);
+  }
+  return group;
 }

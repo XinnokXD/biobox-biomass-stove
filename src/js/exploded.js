@@ -1,3 +1,4 @@
+import {grillMenu,currentDish} from './grill-menu.js';
 import { initLab } from './lab.js';
 import { getLang, TRANSLATIONS, translate } from './i18n.js';
 import { BiomassStoveViewer } from './stove3d.js';
@@ -76,7 +77,10 @@ const viewer = new BiomassStoveViewer(canvasEl, {
 });
 
 const topButtons = Array.from(document.querySelectorAll('[data-top]'));
+const foodMenu=grillMenu('#studio-food');
 function chooseTop(top) {
+  foodMenu(top==='grill');
+  if(top==='grill')viewer.setFood(currentDish());
   viewer.setTop(top);
   document.getElementById('top-desc').textContent = translate(top + '_desc');
   topButtons.forEach(button => {
@@ -85,6 +89,7 @@ function chooseTop(top) {
   });
 }
 topButtons.forEach(button => button.onclick = () => chooseTop(button.dataset.top));
+window.addEventListener('biobox:food',()=>chooseTop(viewer.state.top));
 const params = new URLSearchParams(location.search);
 chooseTop(['grill','boil'].includes(params.get('top')) ? params.get('top') : 'open');
 

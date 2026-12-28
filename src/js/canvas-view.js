@@ -36,6 +36,7 @@ export class CanvasView {
         open:cutaway&&eye.z>0?1:0,flow:airflow&&explode<.03?1:0,
         fire:fire?1:0,fuel:fire?1:0,burn:.4,finish:this.finish
       };
+      this.stage.food=model.state.food;
       this.stage.draw(4,time,model.state.flameLevel===2 ? .86 : .42,model.state.top,model.state.top,1,0,shot);
       return;
     }

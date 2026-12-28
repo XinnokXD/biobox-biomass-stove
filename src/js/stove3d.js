@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-import { tinTexture, flameVolume, foldedEdges, cookware } from './metalwork.js';
+import { tinTexture, flameVolume, foldedEdges, cookware, roast } from './metalwork.js';
 
 function createPerforatedTextures() {
   const w = 1024;
@@ -750,6 +750,16 @@ export class BiomassStoveViewer {
     }
     cookware(this,add,steel,dark);
     this.setTop('open');
+  }
+
+  setFood(food) {
+    if(this.state.food===food)return;
+    if(!this.meals[food]){
+      this.meals[food]=roast(food);
+      this.grill.add(this.meals[food]);
+    }
+    for(const [key,group] of Object.entries(this.meals))group.visible=key===food;
+    this.state.food=food;
   }
 
   setTop(top) {

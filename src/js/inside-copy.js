@@ -11,12 +11,13 @@ export const copy={
     ],
     key:['อากาศเข้า','ลมอุ่น','แก๊สไม้','แนวร้อน'],
     flame:'เปลวไฟ',char:'ถ่าน',front:'แนวร้อน',wood:'ไม้แห้ง',
-    parts:['ทางลม','ตัวปี๊บ','ถังกลม','แยกชิ้น'],
+    parts:['ทางลม','ตัวปี๊บ','ถังกลม','แยกชิ้น','ปิ้งย่าง'],
     descriptions:[
       'ลองหรี่ช่องลมเพื่อดูทิศทางและความเร็วของเส้นลม แล้วเลื่อนระยะเผาเพื่อดูแนวร้อน',
       'ปี๊บกว้างและลึก 24 ซม. สูง 33 ซม. ช่องล่างรับอากาศเข้ามาใต้ถังกลม',
       'ถังกลม Ø 19.6 ซม. สูงราว 26 ซม. เลื่อนระยะเผาเพื่อดูชั้นไม้เปลี่ยนเป็นถ่าน',
-      'ฝาปากกลม Ø 20 ซม. อยู่เหนือถังเจาะรู ใช้นิ้วลากเพื่อดูชิ้นส่วนรอบด้าน'
+      'ฝาปากกลม Ø 20 ซม. อยู่เหนือถังเจาะรู ใช้นิ้วลากเพื่อดูชิ้นส่วนรอบด้าน',
+      'เลือกเมนูแล้วหมุนดูตะแกรง ขารองเว้นช่องให้แก๊สร้อนออกด้านข้าง'
     ],
     rotate:'ลากเพื่อหมุน • จีบนิ้วเพื่อซูม',air:'ช่องลม',burn:'ระยะเผา',seek:'เลื่อนฉาก',lab:'ทดลองปรับต้นแบบ',
     stages:['เริ่มต้น','ช่วงกลาง','ช่วงท้าย'],partsTitle:'เลือกส่วนที่จะสำรวจ',chapter:'เลือกฉาก',
@@ -39,12 +40,13 @@ export const copy={
     ],
     key:['Intake air','Warm air','Wood gas','Hot front'],
     flame:'Flame',char:'Char',front:'Hot front',wood:'Dry wood',
-    parts:['Airflow','Tin','Drum','Parts'],
+    parts:['Airflow','Tin','Drum','Parts','Grill'],
     descriptions:[
       'Narrow the inlet to slow the air trails. Move the burn slider to follow the hot front.',
       'The outer tin measures 24 × 24 × 33 cm. Air enters through the opening below the drum.',
       'The drum is 19.6 cm across and about 26 cm tall. Move the burn slider to see wood turn to char.',
-      'The lid has a 20 cm opening above the drum. Drag to inspect the assembly from all sides.'
+      'The lid has a 20 cm opening above the drum. Drag to inspect the assembly from all sides.',
+      'Choose a dish and turn the rack to see how its feet leave space for hot gases to escape.'
     ],
     rotate:'Drag to turn • Pinch to zoom',air:'Inlet',burn:'Burn stage',seek:'Film position',lab:'Interactive model',
     stages:['Early','Middle','Late'],partsTitle:'Inspect a part',chapter:'Select chapter',
